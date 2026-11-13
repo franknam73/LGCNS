@@ -405,29 +405,53 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 6: PAIR ARENA (6 DIRECT RIRD SAP/ERP SCENARIOS)       -->
+    <!-- TAB 6: PAIR ARENA (6 STRAIGHTFORWARD RIRD SCENARIOS)      -->
     <!-- ========================================================= -->
     <section id="tab-6" class="tab-panel space-y-6">
       <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-[#A50034]">Direct RIRD Practice &middot; 100% Pair Speaking</span>
-            <h2 class="text-2xl font-bold text-slate-900">Pair Role-Play Arena (6 Direct RIRD Cases)</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#A50034]">Straightforward 5-Step Flow &middot; 100% Pair Speaking</span>
+            <h2 class="text-2xl font-bold text-slate-900">Pair Role-Play Arena (6 SAP / ERP Cases)</h2>
             <p class="text-sm text-slate-600 mt-1">
-              Pure RIRD execution with <strong>no complications or push-back</strong>. Partner A delivers Remind &rarr; Impact &rarr; Request &rarr; Deadline; Partner B confirms Who, What, and When. Swap roles after 2 minutes!
+              No negotiating alternatives—just follow the 5-step call arc below, then swap roles after 3 minutes!
             </p>
           </div>
 
-          <!-- 2-Minute Call Timer -->
+          <!-- 3-Minute Call Timer -->
           <div class="flex items-center gap-3 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow">
             <div>
               <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Call Timer</div>
-              <div id="rp-timer-display" class="text-2xl font-mono font-extrabold text-emerald-400">02:00</div>
+              <div id="rp-timer-display" class="text-2xl font-mono font-extrabold text-emerald-400">03:00</div>
             </div>
             <div class="flex gap-1.5">
               <button type="button" id="rp-timer-start" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">Start</button>
               <button type="button" id="rp-timer-reset" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">Reset</button>
             </div>
+          </div>
+        </div>
+
+        <!-- 5-Step Call Flow Guide Banner -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-6 bg-slate-100 p-3 rounded-xl border border-slate-200 text-xs">
+          <div class="bg-white p-2.5 rounded-lg border border-slate-300">
+            <span class="font-extrabold text-[#A50034]">1. A: Remind + Ask</span>
+            <p class="text-slate-700 mt-0.5">Name the case &amp; ask for an update.</p>
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-slate-300">
+            <span class="font-extrabold text-slate-900">2. B: Push Back</span>
+            <p class="text-slate-700 mt-0.5">"We have a big backlog right now."</p>
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-slate-300">
+            <span class="font-extrabold text-[#A50034]">3. A: Impact + Request</span>
+            <p class="text-slate-700 mt-0.5">Explain stakes &amp; ask to raise priority.</p>
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-slate-300">
+            <span class="font-extrabold text-slate-900">4. B: Vague Deadline</span>
+            <p class="text-slate-700 mt-0.5">Agree, but say "by Friday / soon."</p>
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-slate-300 col-span-2 sm:col-span-1">
+            <span class="font-extrabold text-emerald-700">5. A: Nail Deadline</span>
+            <p class="text-slate-700 mt-0.5">Pin down exact time + time zone!</p>
           </div>
         </div>
 
@@ -439,9 +463,9 @@
 
         <!-- Mandatory Say-It-Back Lock-Down -->
         <div class="bg-slate-900 text-white rounded-xl p-5 border-l-4 border-[#A50034]">
-          <div class="text-xs font-bold uppercase tracking-wider text-rose-300 mb-1">Before You Hang Up &middot; Say It Back</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-rose-300 mb-1">Step 5 &middot; Nail Down the Specific Deadline</div>
           <p class="text-sm sm:text-base font-medium text-white">
-            "So, to confirm: <span class="underline decoration-emerald-400 font-bold">[Name]</span> will <span class="underline decoration-emerald-400 font-bold">[Action]</span> by <span class="underline decoration-emerald-400 font-bold">[Time + KST/IST/PST/EST]</span>. Thanks for your help!"
+            "Thanks for agreeing to help. To be exact, we need it <span class="underline decoration-emerald-400 font-bold">by [Exact Day &amp; Time] KST ([Local Time])</span>. So to confirm: <span class="underline decoration-sky-400 font-bold">[Name]</span> will <span class="underline decoration-sky-400 font-bold">[Action]</span> by <span class="underline decoration-emerald-400 font-bold">[Time + Time Zone]</span>. Right?"
           </p>
         </div>
       </div>
@@ -1286,7 +1310,13 @@
     renderQuizQuestion();
 
     // =========================================================================
-    // TAB 6: PAIR ARENA (6 DIRECT RIRD SAP/ERP SCENARIOS - NO PUSH-BACK)
+    // TAB 6: PAIR ARENA (6 STRAIGHTFORWARD RIRD + VAGUE DEADLINE SCENARIOS)
+    // Flow:
+    //   1. Role A makes initial request (Remind)
+    //   2. Role B pushes back (busy / big backlog)
+    //   3. Role A gives Impact + Request
+    //   4. Role B agrees with a vague deadline
+    //   5. Role A nails down specific Deadline + time zone
     // =========================================================================
     const rolePlayScenarios = [
       {
@@ -1296,23 +1326,21 @@
         sub: "Month-End Closing · Order Entry 4x Slower",
         roleA: {
           title: "Role A: LG CNS Ops Lead (Seoul)",
-          facts: [
-            "Remind: Case #4471 (DB trace analysis), opened Monday at 10:00 KST.",
-            "Impact: Month-end closing starts Thursday, and order entry is 4x slower (~8 sec vs. 2 sec).",
-            "Request: Raise priority to High and complete the DB trace analysis.",
-            "Deadline: By tomorrow at 12:00 KST (08:30 IST)."
+          steps: [
+            "<strong>Step 1 (Remind &amp; Ask):</strong> Call about Case #4471 (DB trace analysis, opened Monday) and ask for an update.",
+            "<strong>Step 3 (Impact + Request):</strong> After pushback, explain that <em>month-end closing starts Thursday and order entry is 4x slower</em>. Ask to <em>raise priority to High and analyze the DB traces</em>.",
+            "<strong>Step 5 (Nail Deadline):</strong> When Raj gives a vague time, pin him down to <strong>tomorrow by 12:00 KST (08:30 IST)</strong> and confirm Who-What-When."
           ],
-          goal: "Deliver all 4 RIRD steps clearly without apologizing, then confirm Who-What-When."
+          goal: "Overcome the backlog pushback with Impact, then replace 'by Friday' with 12:00 KST tomorrow."
         },
         roleB: {
           title: "Role B: Raj · Global SAP Support (Bangalore)",
-          facts: [
-            "Acknowledge: Thank Role A for sharing the clear month-end business impact.",
-            "Action: Raise Case #4471 to High priority right away.",
-            "Commitment: You (Raj) will analyze the DB traces and share the report.",
-            "Time Zone Check: Confirm that 12:00 KST is 08:30 IST your time."
+          steps: [
+            "<strong>Step 2 (Push Back):</strong> Say: <em>\"We have a big backlog this week, and Case #4471 is currently Medium priority.\"</em>",
+            "<strong>Step 4 (Agree + Vague Deadline):</strong> Once Role A explains the month-end impact, agree to raise it to High, but say vaguely: <em>\"I'll try to analyze the traces by Friday.\"</em>",
+            "<strong>Step 5 (Confirm):</strong> Agree to <strong>tomorrow at 12:00 KST (08:30 IST)</strong> when Role A pins you down."
           ],
-          goal: "Accept the request smoothly and state Who (Raj), What, and When (12:00 KST / 08:30 IST)."
+          goal: "Push back once on queue volume, then give a vague deadline so Role A must nail it down."
         }
       },
       {
@@ -1322,23 +1350,21 @@
         sub: "US E-Commerce Checkout Timeouts",
         roleA: {
           title: "Role A: LG CNS Integration Lead (Seoul)",
-          facts: [
-            "Remind: Case #5102 (payment gateway API timeouts), opened yesterday morning.",
-            "Impact: 15% of live US customer checkouts are failing right now.",
-            "Request: Restart the stuck API worker node and verify traffic flow.",
-            "Deadline: By 16:00 KST today (23:00 PST)."
+          steps: [
+            "<strong>Step 1 (Remind &amp; Ask):</strong> Follow up on Case #5102 (payment gateway API timeouts, opened yesterday).",
+            "<strong>Step 3 (Impact + Request):</strong> After pushback, state that <em>15% of live US customer checkouts are failing right now</em>. Request a <em>restart of the stuck API worker node</em>.",
+            "<strong>Step 5 (Nail Deadline):</strong> Reject 'later tonight' and lock in <strong>today by 16:00 KST (23:00 PST)</strong>."
           ],
-          goal: "State the live checkout impact clearly and lock in the restart deadline."
+          goal: "Use live checkout failure impact to get priority, then pin down 16:00 KST / 23:00 PST."
         },
         roleB: {
           title: "Role B: Sarah · Cloud Gateway Support (Seattle)",
-          facts: [
-            "Acknowledge: Confirm you see Case #5102 and understand the live checkout impact.",
-            "Action: Perform a rolling restart on API Worker Node #2.",
-            "Commitment: You (Sarah) will complete the restart and post logs in the ticket.",
-            "Time Zone Check: Confirm 16:00 KST is 23:00 PST your time."
+          steps: [
+            "<strong>Step 2 (Push Back):</strong> Say: <em>\"Our queue is pretty full today, so we haven't assigned an engineer yet.\"</em>",
+            "<strong>Step 4 (Agree + Vague Deadline):</strong> After hearing the 15% checkout impact, agree to restart the node, but say vaguely: <em>\"We'll get to it later tonight.\"</em>",
+            "<strong>Step 5 (Confirm):</strong> Confirm you (Sarah) will restart it by <strong>16:00 KST (23:00 PST)</strong>."
           ],
-          goal: "Confirm your name, the exact action, and the dual KST/PST deadline."
+          goal: "Give 'later tonight' first so Role A has to specify the exact hour and time zone."
         }
       },
       {
@@ -1348,23 +1374,21 @@
         sub: "4,000 ERP Users Locked Out Tomorrow",
         roleA: {
           title: "Role A: LG CNS Security Ops (Seoul)",
-          facts: [
-            "Remind: Case #5890 (SAP portal SSO certificate renewal), submitted on Tuesday.",
-            "Impact: The old certificate expires tomorrow at 09:00 KST, which will lock out 4,000 users.",
-            "Request: Approve and issue the renewed SAML certificate file.",
-            "Deadline: By 18:00 KST today (14:30 IST)."
+          steps: [
+            "<strong>Step 1 (Remind &amp; Ask):</strong> Follow up on Case #5890 (SAP portal SSO certificate renewal, submitted Tuesday).",
+            "<strong>Step 3 (Impact + Request):</strong> After pushback, explain that <em>the old certificate expires tomorrow at 09:00 KST, locking out 4,000 users</em>. Ask to <em>approve and send the renewed certificate</em>.",
+            "<strong>Step 5 (Nail Deadline):</strong> Replace 'sometime tomorrow' with <strong>today by 18:00 KST (14:30 IST)</strong>."
           ],
-          goal: "Explain the 4,000-user lockout impact and pin down delivery before 18:00 KST."
+          goal: "Show why tomorrow is too late, and lock in 18:00 KST / 14:30 IST today."
         },
         roleB: {
           title: "Role B: Arjun · Global Identity Support (India)",
-          facts: [
-            "Acknowledge: Recognize the urgency of tomorrow's 09:00 KST certificate expiration.",
-            "Action: Prioritize Case #5890 and generate the signed certificate file.",
-            "Commitment: You (Arjun) will attach the file to the case today.",
-            "Time Zone Check: Confirm 18:00 KST is 14:30 IST your time."
+          steps: [
+            "<strong>Step 2 (Push Back):</strong> Say: <em>\"Standard certificate requests normally take three business days.\"</em>",
+            "<strong>Step 4 (Agree + Vague Deadline):</strong> Once Role A mentions the 4,000-user lockout, agree to expedite it, but say vaguely: <em>\"I should be able to send it sometime tomorrow.\"</em>",
+            "<strong>Step 5 (Confirm):</strong> Agree to send it <strong>today by 18:00 KST (14:30 IST)</strong>."
           ],
-          goal: "Agree directly to the 18:00 KST / 14:30 IST deadline and repeat the action item."
+          goal: "Start with 'sometime tomorrow' so Role A pushes for today at 18:00 KST."
         }
       },
       {
@@ -1374,23 +1398,21 @@
         sub: "200 Shipping Containers Blocked at Port",
         roleA: {
           title: "Role A: LG CNS SCM Lead (Seoul)",
-          facts: [
-            "Remind: Case #6215 (Outbound EDI 856 IDocs stuck in Status 51), opened yesterday.",
-            "Impact: 200 shipping containers at Busan Port cannot clear customs without ASN data.",
-            "Request: Clear the stuck queue and reprocess the failed IDocs.",
-            "Deadline: By 15:00 KST today (11:30 IST)."
+          steps: [
+            "<strong>Step 1 (Remind &amp; Ask):</strong> Call about Case #6215 (Outbound EDI 856 IDocs stuck in Status 51, opened yesterday).",
+            "<strong>Step 3 (Impact + Request):</strong> After pushback, explain that <em>200 shipping containers at Busan Port cannot clear customs</em>. Ask to <em>clear the queue and reprocess the IDocs</em>.",
+            "<strong>Step 5 (Nail Deadline):</strong> Pin down 'this afternoon' to <strong>today by 15:00 KST (11:30 IST)</strong>."
           ],
-          goal: "Deliver a crisp 4-step RIRD call and confirm the exact reprocessing time."
+          goal: "State the port customs delay and convert 'this afternoon' into 15:00 KST."
         },
         roleB: {
           title: "Role B: Priya · SAP EDI Support (Bangalore)",
-          facts: [
-            "Acknowledge: Confirm Case #6215 is assigned to you and note the customs impact.",
-            "Action: Clear the Status 51 queue and reprocess all 200 ASN IDocs.",
-            "Commitment: You (Priya) will finish reprocessing and confirm green status.",
-            "Time Zone Check: Confirm 15:00 KST is 11:30 IST your time."
+          steps: [
+            "<strong>Step 2 (Push Back):</strong> Say: <em>\"Two team members are out today, so our queue is moving slowly.\"</em>",
+            "<strong>Step 4 (Agree + Vague Deadline):</strong> After hearing about the 200 containers, agree to reprocess the IDocs, but say vaguely: <em>\"We'll look into it this afternoon.\"</em>",
+            "<strong>Step 5 (Confirm):</strong> Confirm that you (Priya) will finish by <strong>15:00 KST (11:30 IST)</strong>."
           ],
-          goal: "Confirm Who (Priya), What (reprocess IDocs), and When (15:00 KST / 11:30 IST)."
+          goal: "Say 'we'll look into it this afternoon' so Role A pins down Who (Priya) and When (15:00 KST)."
         }
       },
       {
@@ -1400,23 +1422,21 @@
         sub: "96% RAM Usage · Nightly MRP Job at Risk",
         roleA: {
           title: "Role A: LG CNS Basis Lead (Seoul)",
-          facts: [
-            "Remind: Case #6740 (SAP HANA memory allocation at 96%), opened 6 hours ago.",
-            "Impact: Our nightly MRP batch job starts at 22:00 KST and will fail if memory stays full.",
-            "Request: Run online memory cleanup and raise the allocation limit parameter.",
-            "Deadline: By 20:00 KST today (12:00 CET)."
+          steps: [
+            "<strong>Step 1 (Remind &amp; Ask):</strong> Follow up on Case #6740 (SAP HANA memory at 96%, opened 6 hours ago).",
+            "<strong>Step 3 (Impact + Request):</strong> After pushback, explain that <em>our nightly MRP batch job starts at 22:00 KST and will crash if RAM stays full</em>. Ask to <em>run online memory cleanup</em>.",
+            "<strong>Step 5 (Nail Deadline):</strong> Pin down 'soon' to <strong>today by 20:00 KST (12:00 CET)</strong>."
           ],
-          goal: "Connect the 22:00 KST batch job impact to a clear 20:00 KST deadline."
+          goal: "Use the 22:00 KST batch job deadline to lock in memory cleanup by 20:00 KST."
         },
         roleB: {
           title: "Role B: Lukas · HANA Cloud Ops (Frankfurt)",
-          facts: [
-            "Acknowledge: Confirm you see the 96% memory alert on Case #6740.",
-            "Action: Execute online garbage collection and update the memory parameter.",
-            "Commitment: You (Lukas) will complete the adjustment before the MRP run.",
-            "Time Zone Check: Confirm 20:00 KST is 12:00 CET your time."
+          steps: [
+            "<strong>Step 2 (Push Back):</strong> Say: <em>\"This ticket is only marked Warning, and we are handling Critical alerts first.\"</em>",
+            "<strong>Step 4 (Agree + Vague Deadline):</strong> After hearing the MRP crash risk, agree to run the cleanup, but say vaguely: <em>\"I'll run it soon when my current task finishes.\"</em>",
+            "<strong>Step 5 (Confirm):</strong> Confirm you (Lukas) will complete it by <strong>20:00 KST (12:00 CET)</strong>."
           ],
-          goal: "Accept the request and lock in Who (Lukas), What, and When (20:00 KST / 12:00 CET)."
+          goal: "Use the word 'soon' so Role A replaces it with 20:00 KST / 12:00 CET."
         }
       },
       {
@@ -1426,23 +1446,21 @@
         sub: "US Subsidiary Payday Cutoff Tomorrow",
         roleA: {
           title: "Role A: LG CNS HR-ERP Lead (Seoul)",
-          facts: [
-            "Remind: Case #7088 (US payroll tax calculation error), opened two days ago.",
-            "Impact: US subsidiary payroll runs tomorrow at 09:00 PST, affecting 3,200 employees.",
-            "Request: Release the verified hotfix transport file for QA testing.",
-            "Deadline: By 14:00 KST today (00:00 EST / 21:00 PST)."
+          steps: [
+            "<strong>Step 1 (Remind &amp; Ask):</strong> Follow up on Case #7088 (US payroll tax calculation error, opened two days ago).",
+            "<strong>Step 3 (Impact + Request):</strong> After pushback, explain that <em>US payroll runs tomorrow morning for 3,200 employees</em>. Request the <em>hotfix transport file immediately</em>.",
+            "<strong>Step 5 (Nail Deadline):</strong> Replace 'by the end of the week' with <strong>today by 14:00 KST (00:00 EST)</strong>."
           ],
-          goal: "Use the payday cutoff impact to secure the hotfix release by 14:00 KST."
+          goal: "Explain the 3,200-employee payday impact and pin down 14:00 KST / 00:00 EST."
         },
         roleB: {
           title: "Role B: David · SAP Payroll Support (US East)",
-          facts: [
-            "Acknowledge: Understand the payroll cutoff for all 3,200 US employees.",
-            "Action: Release the hotfix transport file to your download basket.",
-            "Commitment: You (David) will upload the transport and notify you in the ticket.",
-            "Time Zone Check: Confirm 14:00 KST is 00:00 EST your time."
+          steps: [
+            "<strong>Step 2 (Push Back):</strong> Say: <em>\"We are very busy with quarterly updates right now.\"</em>",
+            "<strong>Step 4 (Agree + Vague Deadline):</strong> Once Role A states the payroll cutoff impact, agree to release the hotfix, but say vaguely: <em>\"We can send it by the end of the week.\"</em>",
+            "<strong>Step 5 (Confirm):</strong> Confirm you (David) will upload the hotfix by <strong>14:00 KST (00:00 EST)</strong>."
           ],
-          goal: "Confirm Who (David), What (release hotfix), and When (14:00 KST / 00:00 EST)."
+          goal: "Say 'by the end of the week' so Role A pins down today at 14:00 KST."
         }
       }
     ];
@@ -1467,31 +1485,35 @@
       const active = rolePlayScenarios[activeRpIdx];
       document.getElementById("rp-cards-stage").innerHTML = `
         <!-- Role A Card -->
-        <div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-5">
-          <div class="flex items-center justify-between mb-3">
-            <span class="bg-[#A50034] text-white text-xs font-bold px-2.5 py-1 rounded uppercase">Caller · RIRD Chaser</span>
-            <span class="text-xs font-bold text-slate-600">${active.code}</span>
+        <div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-[#A50034] text-white text-xs font-bold px-2.5 py-1 rounded uppercase">Caller · LG CNS</span>
+              <span class="text-xs font-bold text-slate-600">${active.code}</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-3">${active.roleA.title}</h3>
+            <ul class="space-y-3 text-sm text-slate-800">
+              ${active.roleA.steps.map((s) => `<li class="bg-white border border-slate-200 p-3 rounded-lg">${s}</li>`).join("")}
+            </ul>
           </div>
-          <h3 class="text-lg font-extrabold text-slate-900 mb-3">${active.roleA.title}</h3>
-          <ul class="space-y-2 text-sm text-slate-800 list-disc pl-5">
-            ${active.roleA.facts.map((f) => `<li>${f}</li>`).join("")}
-          </ul>
-          <div class="mt-4 bg-white border border-slate-300 rounded-lg p-3 text-xs font-bold text-slate-900">
+          <div class="mt-4 bg-rose-50 border border-rose-200 rounded-lg p-3 text-xs font-bold text-rose-950">
             Goal: ${active.roleA.goal}
           </div>
         </div>
 
         <!-- Role B Card -->
-        <div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-5">
-          <div class="flex items-center justify-between mb-3">
-            <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded uppercase">Support · Confirms Action</span>
-            <span class="text-xs font-bold text-slate-600">${active.code}</span>
+        <div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded uppercase">Global Support</span>
+              <span class="text-xs font-bold text-slate-600">${active.code}</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-3">${active.roleB.title}</h3>
+            <ul class="space-y-3 text-sm text-slate-800">
+              ${active.roleB.steps.map((s) => `<li class="bg-white border border-slate-200 p-3 rounded-lg">${s}</li>`).join("")}
+            </ul>
           </div>
-          <h3 class="text-lg font-extrabold text-slate-900 mb-3">${active.roleB.title}</h3>
-          <ul class="space-y-2 text-sm text-slate-800 list-disc pl-5">
-            ${active.roleB.facts.map((f) => `<li>${f}</li>`).join("")}
-          </ul>
-          <div class="mt-4 bg-white border border-slate-300 rounded-lg p-3 text-xs font-bold text-slate-900">
+          <div class="mt-4 bg-slate-200 border border-slate-300 rounded-lg p-3 text-xs font-bold text-slate-900">
             Goal: ${active.roleB.goal}
           </div>
         </div>
@@ -1507,8 +1529,8 @@
 
     renderRolePlay();
 
-    // 2-Minute Role-Play Timer
-    let rpSeconds = 120;
+    // 3-Minute Role-Play Timer
+    let rpSeconds = 180;
     let rpInterval = null;
 
     function updateRpTimerDisplay() {
@@ -1516,7 +1538,7 @@
       const s = String(rpSeconds % 60).padStart(2, "0");
       const el = document.getElementById("rp-timer-display");
       el.textContent = `${m}:${s}`;
-      el.className = rpSeconds <= 20
+      el.className = rpSeconds <= 30
         ? "text-2xl font-mono font-extrabold text-rose-400"
         : "text-2xl font-mono font-extrabold text-emerald-400";
     }
@@ -1538,7 +1560,7 @@
           rpInterval = null;
           this.textContent = "Start";
           playTone(440, 0.4, "triangle");
-          showToast("Time's up! Say your Who-What-When confirmation and swap roles.");
+          showToast("Time's up! Confirm Who-What-When and swap roles.");
         }
       }, 1000);
     });
@@ -1546,7 +1568,7 @@
     document.getElementById("rp-timer-reset").addEventListener("click", () => {
       clearInterval(rpInterval);
       rpInterval = null;
-      rpSeconds = 120;
+      rpSeconds = 180;
       document.getElementById("rp-timer-start").textContent = "Start";
       updateRpTimerDisplay();
     });
