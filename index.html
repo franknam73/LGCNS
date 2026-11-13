@@ -405,24 +405,24 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 6: PAIR ARENA (ALL 6 SAP/ERP SCENARIOS)               -->
+    <!-- TAB 6: PAIR ARENA (6 DIRECT RIRD SAP/ERP SCENARIOS)       -->
     <!-- ========================================================= -->
     <section id="tab-6" class="tab-panel space-y-6">
       <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-[#A50034]">Main Role-Play &middot; 100% Pair Speaking</span>
-            <h2 class="text-2xl font-bold text-slate-900">Pair Role-Play Arena (6 SAP / ERP Cases)</h2>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#A50034]">Direct RIRD Practice &middot; 100% Pair Speaking</span>
+            <h2 class="text-2xl font-bold text-slate-900">Pair Role-Play Arena (6 Direct RIRD Cases)</h2>
             <p class="text-sm text-slate-600 mt-1">
-              No silent observers! Partner A chases the case; Partner B pushes back once. Swap roles after 3 minutes.
+              Pure RIRD execution with <strong>no complications or push-back</strong>. Partner A delivers Remind &rarr; Impact &rarr; Request &rarr; Deadline; Partner B confirms Who, What, and When. Swap roles after 2 minutes!
             </p>
           </div>
 
-          <!-- 3-Minute Call Timer -->
+          <!-- 2-Minute Call Timer -->
           <div class="flex items-center gap-3 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow">
             <div>
               <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Call Timer</div>
-              <div id="rp-timer-display" class="text-2xl font-mono font-extrabold text-emerald-400">03:00</div>
+              <div id="rp-timer-display" class="text-2xl font-mono font-extrabold text-emerald-400">02:00</div>
             </div>
             <div class="flex gap-1.5">
               <button type="button" id="rp-timer-start" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">Start</button>
@@ -441,7 +441,7 @@
         <div class="bg-slate-900 text-white rounded-xl p-5 border-l-4 border-[#A50034]">
           <div class="text-xs font-bold uppercase tracking-wider text-rose-300 mb-1">Before You Hang Up &middot; Say It Back</div>
           <p class="text-sm sm:text-base font-medium text-white">
-            "So, to confirm: <span class="underline decoration-emerald-400 font-bold">[Name]</span> will <span class="underline decoration-emerald-400 font-bold">[Action]</span> by <span class="underline decoration-emerald-400 font-bold">[Time + KST/IST/PST]</span>, and I'll <span class="underline decoration-sky-400 font-bold">[Your Action]</span> by <span class="underline decoration-sky-400 font-bold">[Time]</span>. Right?"
+            "So, to confirm: <span class="underline decoration-emerald-400 font-bold">[Name]</span> will <span class="underline decoration-emerald-400 font-bold">[Action]</span> by <span class="underline decoration-emerald-400 font-bold">[Time + KST/IST/PST/EST]</span>. Thanks for your help!"
           </p>
         </div>
       </div>
@@ -1286,7 +1286,7 @@
     renderQuizQuestion();
 
     // =========================================================================
-    // TAB 6: PAIR ARENA (ALL 6 SAP/ERP SCENARIOS)
+    // TAB 6: PAIR ARENA (6 DIRECT RIRD SAP/ERP SCENARIOS - NO PUSH-BACK)
     // =========================================================================
     const rolePlayScenarios = [
       {
@@ -1297,22 +1297,22 @@
         roleA: {
           title: "Role A: LG CNS Ops Lead (Seoul)",
           facts: [
-            "Case #4471 (DB trace analysis), opened Monday 10:00 KST.",
-            "Impact: Month-end closing starts Thursday; order entry takes ~8 sec (normal: 2 sec).",
-            "Need: Priority raised to High + DB analysis by tomorrow 12:00 KST.",
-            "Constraint: Full system logs can only be exported after 18:00 KST."
+            "Remind: Case #4471 (DB trace analysis), opened Monday at 10:00 KST.",
+            "Impact: Month-end closing starts Thursday, and order entry is 4x slower (~8 sec vs. 2 sec).",
+            "Request: Raise priority to High and complete the DB trace analysis.",
+            "Deadline: By tomorrow at 12:00 KST (08:30 IST)."
           ],
-          goal: "Get priority raised to High and lock in Who-What-When with KST/IST."
+          goal: "Deliver all 4 RIRD steps clearly without apologizing, then confirm Who-What-When."
         },
         roleB: {
-          title: "Role B: Global SAP Support (Bangalore)",
+          title: "Role B: Raj · Global SAP Support (Bangalore)",
           facts: [
-            "Queue has a 150-ticket backlog this week; Case #4471 is currently Medium.",
-            "You need application logs before starting the trace review.",
-            "Mandatory Push-Back: Ask Role A to send full logs within 30 minutes.",
-            "Can do: Complete analysis by 12:00 KST (08:30 IST) if logs arrive tonight."
+            "Acknowledge: Thank Role A for sharing the clear month-end business impact.",
+            "Action: Raise Case #4471 to High priority right away.",
+            "Commitment: You (Raj) will analyze the DB traces and share the report.",
+            "Time Zone Check: Confirm that 12:00 KST is 08:30 IST your time."
           ],
-          goal: "Push back once for logs, then agree to the deadline once A offers a realistic log time."
+          goal: "Accept the request smoothly and state Who (Raj), What, and When (12:00 KST / 08:30 IST)."
         }
       },
       {
@@ -1323,22 +1323,22 @@
         roleA: {
           title: "Role A: LG CNS Integration Lead (Seoul)",
           facts: [
-            "Case #5102 (API timeout errors), opened 24 hours ago.",
+            "Remind: Case #5102 (payment gateway API timeouts), opened yesterday morning.",
             "Impact: 15% of live US customer checkouts are failing right now.",
-            "Need: Restart the stuck API worker node by 16:00 KST today.",
-            "Constraint: Cannot take the entire payment portal offline for 2 hours."
+            "Request: Restart the stuck API worker node and verify traffic flow.",
+            "Deadline: By 16:00 KST today (23:00 PST)."
           ],
-          goal: "Reject full downtime politely, push for a rolling node restart, and lock in a time."
+          goal: "State the live checkout impact clearly and lock in the restart deadline."
         },
         roleB: {
-          title: "Role B: Cloud Gateway Engineer (Seattle)",
+          title: "Role B: Sarah · Cloud Gateway Support (Seattle)",
           facts: [
-            "You see memory leaks on Worker Node #2.",
-            "Mandatory Push-Back: Ask for a 2-hour full portal maintenance window right now.",
-            "Alternative you can accept: A 5-minute rolling restart of Node #2 only.",
-            "Time zone: Seattle is PST (17 hours behind KST)."
+            "Acknowledge: Confirm you see Case #5102 and understand the live checkout impact.",
+            "Action: Perform a rolling restart on API Worker Node #2.",
+            "Commitment: You (Sarah) will complete the restart and post logs in the ticket.",
+            "Time Zone Check: Confirm 16:00 KST is 23:00 PST your time."
           ],
-          goal: "Push back for full downtime first, then accept the rolling restart with exact PST/KST times."
+          goal: "Confirm your name, the exact action, and the dual KST/PST deadline."
         }
       },
       {
@@ -1349,22 +1349,22 @@
         roleA: {
           title: "Role A: LG CNS Security Ops (Seoul)",
           facts: [
-            "Case #5890 (SSO SAML certificate renewal), submitted last week.",
-            "Impact: Old certificate expires tomorrow at 09:00 KST—4,000 users will be locked out.",
-            "Need: Security team approval and signed cert file by 18:00 KST today.",
-            "Offer: You can join a 5-minute screen-share to verify the CSR immediately."
+            "Remind: Case #5890 (SAP portal SSO certificate renewal), submitted on Tuesday.",
+            "Impact: The old certificate expires tomorrow at 09:00 KST, which will lock out 4,000 users.",
+            "Request: Approve and issue the renewed SAML certificate file.",
+            "Deadline: By 18:00 KST today (14:30 IST)."
           ],
-          goal: "Escalate urgency using user lockout impact and get a named owner + deadline."
+          goal: "Explain the 4,000-user lockout impact and pin down delivery before 18:00 KST."
         },
         roleB: {
-          title: "Role B: Global Identity Support (India)",
+          title: "Role B: Arjun · Global Identity Support (India)",
           facts: [
-            "Standard certificate turnaround is 3 business days.",
-            "Mandatory Push-Back: Tell Role A standard SLA is Friday.",
-            "Can do: Expedite approval today by 17:30 KST (14:00 IST) if Priority is raised to High.",
-            "You need Role A to confirm the SHA-256 fingerprint by email."
+            "Acknowledge: Recognize the urgency of tomorrow's 09:00 KST certificate expiration.",
+            "Action: Prioritize Case #5890 and generate the signed certificate file.",
+            "Commitment: You (Arjun) will attach the file to the case today.",
+            "Time Zone Check: Confirm 18:00 KST is 14:30 IST your time."
           ],
-          goal: "Quote standard SLA first, then commit to 17:30 KST once Role A states the lockout impact."
+          goal: "Agree directly to the 18:00 KST / 14:30 IST deadline and repeat the action item."
         }
       },
       {
@@ -1375,48 +1375,48 @@
         roleA: {
           title: "Role A: LG CNS SCM Lead (Seoul)",
           facts: [
-            "Case #6215 (Outbound EDI 856 IDocs stuck in Status 51), opened yesterday.",
+            "Remind: Case #6215 (Outbound EDI 856 IDocs stuck in Status 51), opened yesterday.",
             "Impact: 200 shipping containers at Busan Port cannot clear customs without ASN data.",
-            "Need: Clear the stuck queue and reprocess IDocs by 15:00 KST today.",
-            "Offer: Can send the sample failing IDoc payload numbers right away."
+            "Request: Clear the stuck queue and reprocess the failed IDocs.",
+            "Deadline: By 15:00 KST today (11:30 IST)."
           ],
-          goal: "Explain customs delay impact and pin down a specific engineer and KST/IST time."
+          goal: "Deliver a crisp 4-step RIRD call and confirm the exact reprocessing time."
         },
         roleB: {
-          title: "Role B: SAP EDI Support (Bangalore)",
+          title: "Role B: Priya · SAP EDI Support (Bangalore)",
           facts: [
-            "Two engineers are out sick today; queue is moving slowly.",
-            "Mandatory Push-Back: Say 'We will try to check it sometime this afternoon.'",
-            "Can do: Assign senior engineer Priya to reprocess by 14:30 KST (11:00 IST).",
-            "Need: Role A must pause automatic batch retries for 15 minutes during the fix."
+            "Acknowledge: Confirm Case #6215 is assigned to you and note the customs impact.",
+            "Action: Clear the Status 51 queue and reprocess all 200 ASN IDocs.",
+            "Commitment: You (Priya) will finish reprocessing and confirm green status.",
+            "Time Zone Check: Confirm 15:00 KST is 11:30 IST your time."
           ],
-          goal: "Start vague ('sometime this afternoon'), then commit when Role A pins you down."
+          goal: "Confirm Who (Priya), What (reprocess IDocs), and When (15:00 KST / 11:30 IST)."
         }
       },
       {
         id: 4,
         code: "CASE #6740",
         title: "Cloud HANA Memory Spike",
-        sub: "96% RAM Usage · Crash Risk Tonight",
+        sub: "96% RAM Usage · Nightly MRP Job at Risk",
         roleA: {
           title: "Role A: LG CNS Basis Lead (Seoul)",
           facts: [
-            "Case #6740 (SAP HANA memory allocation at 96%), opened 6 hours ago.",
-            "Impact: Nightly MRP run starts at 22:00 KST and will crash the DB if RAM isn't cleared.",
-            "Need: Approval for emergency memory garbage collection + parameter tune by 20:00 KST.",
-            "Constraint: Cannot reboot the primary HANA node before 23:00 KST."
+            "Remind: Case #6740 (SAP HANA memory allocation at 96%), opened 6 hours ago.",
+            "Impact: Our nightly MRP batch job starts at 22:00 KST and will fail if memory stays full.",
+            "Request: Run online memory cleanup and raise the allocation limit parameter.",
+            "Deadline: By 20:00 KST today (12:00 CET)."
           ],
-          goal: "Get parameter tuning approved before 20:00 KST without a premature reboot."
+          goal: "Connect the 22:00 KST batch job impact to a clear 20:00 KST deadline."
         },
         roleB: {
-          title: "Role B: HANA Cloud Ops (Frankfurt / CET)",
+          title: "Role B: Lukas · HANA Cloud Ops (Frankfurt)",
           facts: [
-            "Alert is marked Warning (Medium), not Critical.",
-            "Mandatory Push-Back: Recommend rebooting the HANA server immediately.",
-            "Can do: Apply online memory limit parameter by 19:30 KST (11:30 CET).",
-            "Need: Role A to monitor the 22:00 KST MRP job and update the ticket."
+            "Acknowledge: Confirm you see the 96% memory alert on Case #6740.",
+            "Action: Execute online garbage collection and update the memory parameter.",
+            "Commitment: You (Lukas) will complete the adjustment before the MRP run.",
+            "Time Zone Check: Confirm 20:00 KST is 12:00 CET your time."
           ],
-          goal: "Push for immediate reboot, accept online parameter fix, and confirm 19:30 KST."
+          goal: "Accept the request and lock in Who (Lukas), What, and When (20:00 KST / 12:00 CET)."
         }
       },
       {
@@ -1427,22 +1427,22 @@
         roleA: {
           title: "Role A: LG CNS HR-ERP Lead (Seoul)",
           facts: [
-            "Case #7088 (US federal/state tax calculation error in SAP PY), opened 2 days ago.",
-            "Impact: US subsidiary payroll runs tomorrow at 09:00 PST—3,200 employees affected.",
-            "Need: Hotfix transport file released by 14:00 KST today.",
-            "Offer: QA test environment is ready to validate within 30 minutes of delivery."
+            "Remind: Case #7088 (US payroll tax calculation error), opened two days ago.",
+            "Impact: US subsidiary payroll runs tomorrow at 09:00 PST, affecting 3,200 employees.",
+            "Request: Release the verified hotfix transport file for QA testing.",
+            "Deadline: By 14:00 KST today (00:00 EST / 21:00 PST)."
           ],
-          goal: "Use payday cutoff impact to get the hotfix released by 14:00 KST."
+          goal: "Use the payday cutoff impact to secure the hotfix release by 14:00 KST."
         },
         roleB: {
-          title: "Role B: SAP Payroll Localization (US East)",
+          title: "Role B: David · SAP Payroll Support (US East)",
           facts: [
-            "Hotfix is in final QA sign-off.",
-            "Mandatory Push-Back: Ask Role A to wait for the regular monthly patch next Tuesday.",
-            "Can do: Release an early pilot note by 13:30 KST (23:30 EST) if Role A agrees to test immediately.",
-            "Need: Written confirmation of QA test results in the ticket."
+            "Acknowledge: Understand the payroll cutoff for all 3,200 US employees.",
+            "Action: Release the hotfix transport file to your download basket.",
+            "Commitment: You (David) will upload the transport and notify you in the ticket.",
+            "Time Zone Check: Confirm 14:00 KST is 00:00 EST your time."
           ],
-          goal: "Suggest waiting till Tuesday first, then release early pilot note with clear Who-What-When."
+          goal: "Confirm Who (David), What (release hotfix), and When (14:00 KST / 00:00 EST)."
         }
       }
     ];
@@ -1469,7 +1469,7 @@
         <!-- Role A Card -->
         <div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-5">
           <div class="flex items-center justify-between mb-3">
-            <span class="bg-[#A50034] text-white text-xs font-bold px-2.5 py-1 rounded uppercase">Caller · Chaser</span>
+            <span class="bg-[#A50034] text-white text-xs font-bold px-2.5 py-1 rounded uppercase">Caller · RIRD Chaser</span>
             <span class="text-xs font-bold text-slate-600">${active.code}</span>
           </div>
           <h3 class="text-lg font-extrabold text-slate-900 mb-3">${active.roleA.title}</h3>
@@ -1484,7 +1484,7 @@
         <!-- Role B Card -->
         <div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-5">
           <div class="flex items-center justify-between mb-3">
-            <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded uppercase">Support · Pushes Back</span>
+            <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded uppercase">Support · Confirms Action</span>
             <span class="text-xs font-bold text-slate-600">${active.code}</span>
           </div>
           <h3 class="text-lg font-extrabold text-slate-900 mb-3">${active.roleB.title}</h3>
@@ -1507,8 +1507,8 @@
 
     renderRolePlay();
 
-    // 3-Minute Role-Play Timer
-    let rpSeconds = 180;
+    // 2-Minute Role-Play Timer
+    let rpSeconds = 120;
     let rpInterval = null;
 
     function updateRpTimerDisplay() {
@@ -1516,7 +1516,7 @@
       const s = String(rpSeconds % 60).padStart(2, "0");
       const el = document.getElementById("rp-timer-display");
       el.textContent = `${m}:${s}`;
-      el.className = rpSeconds <= 30
+      el.className = rpSeconds <= 20
         ? "text-2xl font-mono font-extrabold text-rose-400"
         : "text-2xl font-mono font-extrabold text-emerald-400";
     }
@@ -1546,7 +1546,7 @@
     document.getElementById("rp-timer-reset").addEventListener("click", () => {
       clearInterval(rpInterval);
       rpInterval = null;
-      rpSeconds = 180;
+      rpSeconds = 120;
       document.getElementById("rp-timer-start").textContent = "Start";
       updateRpTimerDisplay();
     });
