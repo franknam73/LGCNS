@@ -16,7 +16,8 @@
       background-color: #F8FAFC;
       color: #0F172A;
     }
-    /* Explicit High-Contrast Tab & Card States (Zero white-on-white risk) */
+
+    /* High-contrast navigation buttons */
     .main-tab-btn {
       background-color: #FFFFFF;
       color: #1E293B;
@@ -36,6 +37,7 @@
       box-shadow: 0 2px 6px rgba(165, 0, 52, 0.25);
     }
 
+    /* High-contrast Pair Arena scenario cards (never white-on-white) */
     .rp-scenario-btn {
       background-color: #FFFFFF !important;
       color: #0F172A !important;
@@ -72,10 +74,12 @@
       color: #FFE4E6 !important;
     }
 
+    /* Filter pills */
     .pill-btn {
       background-color: #FFFFFF;
       color: #1E293B;
       border: 1px solid #CBD5E1;
+      transition: all 0.15s ease;
     }
     .pill-btn:hover {
       background-color: #F1F5F9;
@@ -363,7 +367,7 @@
 
         <!-- POS Filter Buttons -->
         <div class="flex flex-wrap gap-2 mb-6" id="vocab-filters">
-          <button type="button" class="pill-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer" data-pos="all">All Items</button>
+          <button type="button" class="pill-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer" data-pos="all">All Items (14)</button>
           <button type="button" class="pill-btn px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer" data-pos="Expression">Key Expressions (RIRD)</button>
           <button type="button" class="pill-btn px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer" data-pos="Verb">Action Verbs</button>
           <button type="button" class="pill-btn px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer" data-pos="Adverb">Adverbs</button>
@@ -401,7 +405,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 6: PAIR ARENA (6 SAP/ERP SCENARIOS)                   -->
+    <!-- TAB 6: PAIR ARENA (ALL 6 SAP/ERP SCENARIOS)               -->
     <!-- ========================================================= -->
     <section id="tab-6" class="tab-panel space-y-6">
       <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
@@ -540,7 +544,7 @@
 
   <script>
     // =========================================================================
-    // AUDIO SYNTHESIZER (Zero external sound files needed)
+    // AUDIO & CLIPBOARD UTILITIES
     // =========================================================================
     function playTone(freq = 520, duration = 0.15, type = "sine") {
       try {
@@ -558,7 +562,7 @@
         osc.start();
         osc.stop(ctx.currentTime + duration);
       } catch (e) {
-        // Ignore if browser blocks audio prior to gesture
+        // Ignore audio context block before user gesture
       }
     }
 
@@ -1149,7 +1153,7 @@
 
     renderVocabGrid();
 
-    // Randomized Quiz Engine (Never always A!)
+    // Randomized Quiz Engine
     const rawQuizData = [
       {
         q: "Which phrase replaces 'Sorry to bother you' when starting a follow-up call?",
@@ -1282,7 +1286,7 @@
     renderQuizQuestion();
 
     // =========================================================================
-    // TAB 6: PAIR ARENA (6 SAP/ERP SCENARIOS + HIGH-CONTRAST NAV)
+    // TAB 6: PAIR ARENA (ALL 6 SAP/ERP SCENARIOS)
     // =========================================================================
     const rolePlayScenarios = [
       {
