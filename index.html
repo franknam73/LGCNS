@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LG CNS • Global Meeting Day 5 Speaking Lab</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+      <!-- Navigation Tabs (8 Complete Sections with data-tab-target) -->
+      <nav id="tabsNav" class="flex space-x-1.5 overflow-x-auto py-2 no-scrollbar border-t border-slate-800/70 text-xs sm:text-sm font-semibold">
+        <button data-tab-target="tab-diagnosis" class="tab-trigger active whitespace-nowrap px-3.5 py-2 rounded-lg flex items-center space-x-2 transition text-slate-400 hover:text-white hover:bg-slate-800">
+          <i class="fa-solid fa-stethoscope"></i>
+          <span>1. The Polite Wait</span>
+        </button>
+        <button data-tab-target="tab-rird" class="tab-trigger whitespace-nowrap px-3.5 py-2 rounded-lg flex items-center space-x-2 transition text-slate-400 hover:text-white hover:bg-slate-800">
+          <i class="fa-solid fa-cubes-stacked"></i>
+          <span>2. RIRD Engine</span>
+        </button>
+        <button data-tab-target="tab-vocab" class="tab-trigger whitespace-nowrap px-3.5 py-2 rounded-lg flex items-center space-x-2 transition text-slate-400 hover:text-white hover:bg-slate-800">
+          <i class="fa-solid fa-book-open text-pink-400"></i>
+          <span>3. RIRD Vocab &amp; Grammar</span>
+        </button>
+        <button data-tab-target="tab-commitment" class="tab-trigger whitespace-nowrap px-3.5 py-2 rounded-lg flex items-center space-x-2 transition text-slate-400 hover:text-white hover:bg-slate-800">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>4. Commitment Meter</span>
+        </button>
+        <button data-tab-target="tab-pushback" class="tab-trigger whitespace-nowrap px-3.5 py-2 rounded-lg flex items-center space-x-2 transition text-slate-400 hover:text-white hover:bg-slate-800">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>5. Guilt-Free No (10 US)</span>
+        </button>
+        <button data-tab-target="tab-roleplay" class="tab-trigger whitespace-nowrap px-3.5 py-2 rounded-lg flex items-center space-x-2 transition text-slate-400 hover:text-white hover:bg-slate-800">
+          <i class="fa-solid fa-users"></i>
+          <span>6. Pair Arena (3 Cases)</span>
+        </button>
+        <button data-tab-target="tab-hotseat" class="tab-trigger whitespace-nowrap px-3.5 py-2 rounded-lg flex items-center space-x-2 transition text-slate-400 hover:text-white hover:bg-slate-800">
+          <i class="fa-solid fa-fire text-amber-500"></i>
+          <span>7. 15s Hot Seat</span>
+        </button>
+        <button data-tab-target="tab-desk" class="tab-trigger whitespace-nowrap px-3.5 py-2 rounded-lg flex items-center space-x-2 transition text-slate-400 hover:text-white hover:bg-slate-800">
+          <i class="fa-solid fa-clock"></i>
+          <span>8. Desk &amp; Time Zones</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT AREA ================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-grow">
+
+    <!-- ================= TAB 1: DIAGNOSIS (THE POLITE WAIT) ================= -->
+    <section id="tab-diagnosis" class="tab-content block space-y-6">
+      <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-slate-800 p-6 rounded-2xl shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center space-x-2 px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-mono font-bold mb-2">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span>Why Tickets Get Stuck</span>
+          </div>
+          <h2 class="text-2xl font-black text-white">Why Do Polite Follow-ups Fail?</h2>
+          <p class="text-slate-400 text-sm max-w-2xl mt-1">
+            A follow-up without business impact is just a reminder. A follow-up with clear impact makes people act. Compare the two calls below.
+          </p>
+        </div>
+        <button onclick="switchTab('tab-rird')" class="shrink-0 bg-lg-red hover:bg-lg-crimson text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center space-x-2 transition shadow-lg shadow-lg-red/20">
+          <span>Try RIRD Builder</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- The Polite Wait (Bad) -->
+        <div class="bg-slate-900/90 rounded-2xl border border-red-900/40 p-6 flex flex-col justify-between shadow-xl relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-red-600"></div>
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-lg bg-red-950 text-red-400 border border-red-800/60 font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-ban"></i> Weak Follow-up (Gets Ignored)
+              </span>
+              <span class="text-xs text-slate-500 font-mono">LG Case Example</span>
+            </div>
+
+            <div class="space-y-3 font-sans text-sm">
+              <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+                <div class="flex items-center gap-2 text-xs font-bold text-red-400 mb-1">
+                  <i class="fa-regular fa-circle-user"></i> Minsu (LG CNS Ops)
+                </div>
+                <p class="text-slate-300">"Hi Raj, <mark class="bg-red-900/60 text-red-200 px-1 rounded">sorry to bother you</mark>. Is there <mark class="bg-red-900/60 text-red-200 px-1 rounded">any update</mark> on my case?"</p>
+              </div>
+
+              <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+                <div class="flex items-center gap-2 text-xs font-bold text-slate-400 mb-1">
+                  <i class="fa-solid fa-globe"></i> Raj (Global SAP Support)
+                </div>
+                <p class="text-slate-400">"Hi Minsu. Which case is it? We are very busy this week."</p>
+              </div>
+
+              <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+                <div class="flex items-center gap-2 text-xs font-bold text-red-400 mb-1">
+                  <i class="fa-regular fa-circle-user"></i> Minsu
+                </div>
+                <p class="text-slate-300">"The DB one... the slow one. <mark class="bg-red-900/60 text-red-200 px-1 rounded">No hurry, but if possible</mark>."</p>
+              </div>
+
+              <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+                <div class="flex items-center gap-2 text-xs font-bold text-slate-400 mb-1">
+                  <i class="fa-solid fa-globe"></i> Raj
+                </div>
+                <p class="text-slate-400">"Sure, we will check it when we have time."</p>
+              </div>
+
+              <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+                <div class="flex items-center gap-2 text-xs font-bold text-red-400 mb-1">
+                  <i class="fa-regular fa-circle-user"></i> Minsu
+                </div>
+                <p class="text-slate-300">"Okay, thank you. <mark class="bg-red-900/60 text-red-200 px-1 rounded">Sorry</mark>."</p>
+              </div>
+            </div>
+
+            <div class="mt-4 p-3 bg-red-950/40 border border-red-900/50 rounded-xl text-xs text-red-300 flex items-start gap-2">
+              <i class="fa-solid fa-skull-crossbones text-red-400 mt-0.5"></i>
+              <div>
+                <strong>Result:</strong> Two more days passed with zero progress. Month-end closing started, and order entry latency remained 4x slow.
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Diagnosis Checklist -->
+          <div class="mt-5 pt-4 border-t border-slate-800">
+            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Check the 4 Mistakes Minsu Made:</h4>
+            <div class="space-y-2 text-xs">
+              <label class="flex items-center space-x-2 text-slate-300 cursor-pointer bg-slate-950/50 p-2 rounded-lg border border-slate-800 hover:border-slate-700">
+                <input type="checkbox" onchange="checkFatalMistakes()" class="accent-lg-red h-4 w-4 rounded">
+                <span>He said "Sorry" twice for doing his normal job.</span>
+              </label>
+              <label class="flex items-center space-x-2 text-slate-300 cursor-pointer bg-slate-950/50 p-2 rounded-lg border border-slate-800 hover:border-slate-700">
+                <input type="checkbox" onchange="checkFatalMistakes()" class="accent-lg-red h-4 w-4 rounded">
+                <span>He gave no case number or start date.</span>
+              </label>
+              <label class="flex items-center space-x-2 text-slate-300 cursor-pointer bg-slate-950/50 p-2 rounded-lg border border-slate-800 hover:border-slate-700">
+                <input type="checkbox" onchange="checkFatalMistakes()" class="accent-lg-red h-4 w-4 rounded">
+                <span>He said "No hurry," so Raj put it at the bottom.</span>
+              </label>
+              <label class="flex items-center space-x-2 text-slate-300 cursor-pointer bg-slate-950/50 p-2 rounded-lg border border-slate-800 hover:border-slate-700">
+                <input type="checkbox" onchange="checkFatalMistakes()" class="accent-lg-red h-4 w-4 rounded">
+                <span>He set no clear deadline or time zone.</span>
+              </label>
+            </div>
+            <div id="mistakeFeedback" class="hidden mt-2 p-2 bg-emerald-950/60 border border-emerald-800 text-emerald-300 rounded-lg text-xs font-medium text-center">
+              🎉 Great job! Support teams sort tickets by impact and deadline. Without both, your case waits.
+            </div>
+          </div>
+        </div>
+
+        <!-- The Upgraded Impact Request (Good) -->
+        <div class="bg-slate-900/90 rounded-2xl border border-emerald-800/40 p-6 flex flex-col justify-between shadow-xl relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-emerald-500"></div>
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-lg bg-emerald-950 text-emerald-400 border border-emerald-800/60 font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-check-double"></i> Strong RIRD Request (Gets Action)
+              </span>
+              <span class="text-xs text-emerald-500 font-mono font-semibold">Moves the Queue</span>
+            </div>
+
+            <div class="space-y-3 font-sans text-sm">
+              <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+                <div class="flex items-center gap-2 text-xs font-bold text-emerald-400 mb-1">
+                  <i class="fa-solid fa-user-check"></i> Minsu (Strong)
+                </div>
+                <p class="text-slate-200">"Hi Raj, <span class="text-emerald-400 font-semibold">[Remind]</span> I'm following up on <span class="underline decoration-emerald-500 font-mono">case #4471</span>. We opened this DB trace analysis on Monday."</p>
+              </div>
+
+              <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+                <div class="flex items-center gap-2 text-xs font-bold text-slate-400 mb-1">
+                  <i class="fa-solid fa-globe"></i> Raj (Global Support)
+                </div>
+                <p class="text-slate-400">"Right, it is in our queue. We have a big backlog this week."</p>
+              </div>
+
+              <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+                <div class="flex items-center gap-2 text-xs font-bold text-emerald-400 mb-1">
+                  <i class="fa-solid fa-user-check"></i> Minsu (Strong)
+                </div>
+                <p class="text-slate-200">"<span class="text-emerald-400 font-semibold">[Impact]</span> I understand. Month-end closing starts Thursday, and order entry latency is 4x slower. <span class="text-amber-300 font-semibold">Given that impact, could we raise this to High?</span>"</p>
+              </div>
+
+              <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+                <div class="flex items-center gap-2 text-xs font-bold text-slate-400 mb-1">
+                  <i class="fa-solid fa-globe"></i> Raj
+                </div>
+                <p class="text-slate-400">"Okay. Please send the application logs today, and I will analyze them."</p>
+              </div>
+
+              <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800">
+                <div class="flex items-center gap-2 text-xs font-bold text-emerald-400 mb-1">
+                  <i class="fa-solid fa-user-check"></i> Minsu (Strong)
+                </div>
+                <p class="text-slate-200">"<span class="text-emerald-400 font-semibold">[Confirm]</span> So to confirm: <span class="font-bold text-white">I will send the logs by 5 PM KST</span>, and <span class="font-bold text-white">you will share the analysis by 12:00 PM tomorrow KST (8:30 AM IST)</span>. Right? Thanks for your help!"</p>
+              </div>
+            </div>
+
+            <div class="mt-4 p-3 bg-emerald-950/40 border border-emerald-900/50 rounded-xl text-xs text-emerald-300 flex items-start gap-2">
+              <i class="fa-solid fa-rocket text-emerald-400 mt-0.5"></i>
+              <div>
+                <strong>Result:</strong> Priority moved to High. Both sides agreed on Who, What, and When with clear time zones.
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+            <span class="flex items-center gap-2"><i class="fa-solid fa-lightbulb text-amber-400"></i> No apologies. Clear facts and business impact.</span>
+            <button onclick="showToast('Formula: Remind -> Impact -> Request -> Deadline!')" class="text-xs text-emerald-400 hover:text-emerald-300 underline font-semibold flex items-center gap-1">
+              <i class="fa-solid fa-volume-high"></i> Quick Tip
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: RIRD BUILDER ================= -->
+    <section id="tab-rird" class="tab-content hidden space-y-6">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-slate-900 p-4 rounded-2xl border border-slate-800 gap-4">
+        <div>
+          <span class="text-xs font-mono text-lg-red font-bold uppercase tracking-wider">Step-by-Step Practice</span>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <span>RIRD Sentence Builder</span>
+            <span id="domainBadge" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">US Casual Sandbox</span>
+          </h2>
+        </div>
+
+        <div class="inline-flex p-1 bg-slate-950 rounded-xl border border-slate-800">
+          <button id="btnModeCasual" onclick="setRirdDomain('casual')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-amber-500 text-slate-950 shadow">
+            🇺🇸 US Travel Sandbox (Easy Warm-up)
+          </button>
+          <button id="btnModeWork" onclick="setRirdDomain('work')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">
+            💼 LG CNS Work Bridge (SAP / ERP)
+          </button>
+        </div>
+      </div>
+
+      <!-- Presets Selector -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="rirdPresetsContainer"></div>
+
+      <!-- Step-by-Step Form & Interactive Output Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-slate-900/90 rounded-2xl border border-slate-800 p-6 space-y-5">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold font-mono text-emerald-400 flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-950 text-emerald-400 flex items-center justify-center border border-emerald-800 text-[10px]">1</span>
+                [R] REMIND: Which case, and since when?
+              </label>
+              <span class="text-[11px] text-slate-500">Do not say "sorry"</span>
+            </div>
+            <input type="text" id="rirdRemindInput" oninput="updateRirdPreview()" class="w-full bg-slate-950 border border-slate-800 focus:border-lg-red focus:ring-1 focus:ring-lg-red rounded-xl p-3 text-sm text-slate-100 placeholder-slate-600 transition">
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold font-mono text-amber-400 flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-amber-950 text-amber-400 flex items-center justify-center border border-amber-800 text-[10px]">2</span>
+                [I] IMPACT: Why does it matter now?
+              </label>
+              <span class="text-[11px] text-slate-500">Explain the business problem</span>
+            </div>
+            <textarea id="rirdImpactInput" oninput="updateRirdPreview()" rows="2" class="w-full bg-slate-950 border border-slate-800 focus:border-lg-red focus:ring-1 focus:ring-lg-red rounded-xl p-3 text-sm text-slate-100 placeholder-slate-600 transition"></textarea>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold font-mono text-cyan-400 flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-cyan-950 text-cyan-400 flex items-center justify-center border border-cyan-800 text-[10px]">3</span>
+                [R] REQUEST: What exact action do you need?
+              </label>
+              <span class="text-[11px] text-slate-500">Use a clear verb</span>
+            </div>
+            <input type="text" id="rirdRequestInput" oninput="updateRirdPreview()" class="w-full bg-slate-950 border border-slate-800 focus:border-lg-red focus:ring-1 focus:ring-lg-red rounded-xl p-3 text-sm text-slate-100 placeholder-slate-600 transition">
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold font-mono text-purple-400 flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-purple-950 text-purple-400 flex items-center justify-center border border-purple-800 text-[10px]">4</span>
+                [D] DEADLINE: Exact time + time zone
+              </label>
+              <span class="text-[11px] text-slate-500">Add KST / IST or US time</span>
+            </div>
+            <input type="text" id="rirdDeadlineInput" oninput="updateRirdPreview()" class="w-full bg-slate-950 border border-slate-800 focus:border-lg-red focus:ring-1 focus:ring-lg-red rounded-xl p-3 text-sm text-slate-100 placeholder-slate-600 transition">
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col justify-between bg-gradient-to-br from-slate-900 to-slate-950 rounded-2xl border border-slate-800 p-6 shadow-2xl">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
+                <i class="fa-solid fa-terminal text-lg-red"></i> Your Spoken Script
+              </span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold uppercase">Short &amp; Clear</span>
+            </div>
+
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3 font-sans text-sm leading-relaxed min-h-[220px]">
+              <p id="outRemind" class="text-emerald-300 font-medium">I'm following up on...</p>
+              <p id="outImpact" class="text-amber-200">The issue is that...</p>
+              <p id="outRequest" class="text-cyan-200">Could you please...</p>
+              <p id="outDeadline" class="text-purple-300 font-semibold">Ideally by...</p>
+              <p class="text-slate-400 text-xs italic pt-2 border-t border-slate-800">"Thanks for your help with this."</p>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800 flex items-center gap-3">
+            <button onclick="copyRirdScript()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition border border-slate-700">
+              <i class="fa-regular fa-copy"></i>
+              <span>Copy Script</span>
+            </button>
+            <button onclick="showToast('Practice reading these 4 lines out loud smoothly!')" class="flex-1 bg-lg-red hover:bg-lg-crimson text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition shadow-lg shadow-lg-red/20">
+              <i class="fa-solid fa-microphone"></i>
+              <span>Speak Practice</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: NEW RIRD VOCAB & GRAMMAR BANK ================= -->
+    <section id="tab-vocab" class="tab-content hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono text-pink-400 font-bold uppercase tracking-wider">RIRD Language Toolkit</span>
+          <h2 class="text-2xl font-black text-white">RIRD Expressions, Words &amp; Prepositions</h2>
+          <p class="text-slate-400 text-sm max-w-2xl mt-1">
+            Use these high-frequency expressions, verbs, adverbs, adjectives, and prepositions to sound confident and clear on global SAP support calls.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-1.5 bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-xs font-bold">
+          <button onclick="setVocabCategory('expressions')" id="vocabBtn-expressions" class="vocab-cat-btn px-3 py-1.5 rounded-lg bg-lg-red text-white transition">Expressions</button>
+          <button onclick="setVocabCategory('verbs')" id="vocabBtn-verbs" class="vocab-cat-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">Verbs</button>
+          <button onclick="setVocabCategory('adverbs')" id="vocabBtn-adverbs" class="vocab-cat-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">Adverbs</button>
+          <button onclick="setVocabCategory('adjectives')" id="vocabBtn-adjectives" class="vocab-cat-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">Adjectives</button>
+          <button onclick="setVocabCategory('prepositions')" id="vocabBtn-prepositions" class="vocab-cat-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">Prepositions</button>
+        </div>
+      </div>
+
+      <!-- Vocab Cards Display Area -->
+      <div id="vocabCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Interactive Fill-in-the-Blank Preposition & Word Quiz -->
+      <div class="bg-slate-900 rounded-2xl border border-pink-900/40 p-6 shadow-xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <span class="text-xs font-mono text-pink-400 uppercase font-bold">Quick Grammar Check</span>
+            <h3 class="text-lg font-extrabold text-white">Fill-in-the-Blank: RIRD Words &amp; Prepositions</h3>
+          </div>
+          <div class="text-xs font-mono bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800 text-slate-300">
+            Quiz Score: <span id="vocabQuizScore" class="text-emerald-400 font-bold">0 / 0</span>
+          </div>
+        </div>
+
+        <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4">
+          <div class="flex items-center justify-between">
+            <span id="vocabQuizCounter" class="text-xs font-mono text-slate-500">Question 1 of 6</span>
+            <span id="vocabQuizTopicTag" class="text-[11px] font-mono px-2 py-0.5 rounded bg-pink-950 text-pink-300 border border-pink-800/60">Time Preposition</span>
+          </div>
+
+          <p id="vocabQuizSentence" class="text-base sm:text-lg font-bold text-white">
+            "Please share the DB trace analysis ______ 12:00 PM KST tomorrow."
+          </p>
+
+          <div id="vocabQuizOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+          <div id="vocabQuizFeedback" class="hidden p-3 rounded-xl text-xs font-medium flex items-center justify-between">
+            <span id="vocabQuizFeedbackText"></span>
+            <button onclick="nextVocabQuizQuestion()" class="underline font-bold ml-3 shrink-0">Next Question &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: COMMITMENT METER ================= -->
+    <section id="tab-commitment" class="tab-content hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono text-purple-400 font-bold uppercase tracking-wider">Check Their Words</span>
+          <h2 class="text-2xl font-black text-white">How Strong Is That Promise?</h2>
+          <p class="text-slate-400 text-sm max-w-xl mt-1">
+            Support engineers often give soft answers. Do not confuse a "maybe" with a real promise. Rate each sentence below!
+          </p>
+        </div>
+        <div class="flex items-center space-x-3 bg-slate-950 px-4 py-2 rounded-xl border border-slate-800">
+          <div class="text-right">
+            <div class="text-[10px] text-slate-500 uppercase font-bold">Score</div>
+            <div id="meterScore" class="text-lg font-black text-emerald-400 font-mono">0 / 0</div>
+          </div>
+          <i class="fa-solid fa-trophy text-amber-400 text-xl"></i>
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto bg-slate-900 rounded-3xl border border-slate-800 p-8 shadow-2xl relative">
+        <div class="text-center space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-mono">
+            <span id="meterCardNum">Card 1 of 6</span>
+          </div>
+
+          <div class="py-6 px-4 bg-slate-950 rounded-2xl border border-slate-800/80 my-4">
+            <p class="text-xs text-slate-500 uppercase font-mono tracking-wider mb-2">Support Engineer says:</p>
+            <h3 id="targetPhrase" class="text-2xl sm:text-3xl font-extrabold text-white">"We should be able to finish by Friday."</h3>
+          </div>
+
+          <p class="text-sm text-slate-400 font-medium">How strong is this commitment?</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
+          <button onclick="handleCommitmentGuess(1)" class="p-4 rounded-2xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-left transition group">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-amber-400 font-mono">LEVEL 1</span>
+              <span class="text-base">💭</span>
+            </div>
+            <div class="font-bold text-sm text-slate-200">Weak Guess</div>
+            <p class="text-[11px] text-slate-500 mt-1">Just a hope or rough plan.</p>
+          </button>
+
+          <button onclick="handleCommitmentGuess(2)" class="p-4 rounded-2xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-left transition group">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-cyan-400 font-mono">LEVEL 2</span>
+              <span class="text-base">🤞</span>
+            </div>
+            <div class="font-bold text-sm text-slate-200">Good Estimate</div>
+            <p class="text-[11px] text-slate-500 mt-1">Likely, but not 100% sure.</p>
+          </button>
+
+          <button onclick="handleCommitmentGuess(3)" class="p-4 rounded-2xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-left transition group">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-emerald-400 font-mono">LEVEL 3</span>
+              <span class="text-base">🔒</span>
+            </div>
+            <div class="font-bold text-sm text-slate-200">Solid Promise</div>
+            <p class="text-[11px] text-slate-500 mt-1">Clear, locked-in action.</p>
+          </button>
+        </div>
+
+        <div id="meterFeedback" class="hidden mt-6 p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <span id="feedbackVerdict" class="text-xs font-bold font-mono px-2 py-0.5 rounded">Correct</span>
+            <button onclick="nextCommitmentCard()" class="text-xs font-bold text-slate-300 hover:text-white underline">Next Card &rarr;</button>
+          </div>
+          <p id="feedbackExplanation" class="text-sm text-slate-300"></p>
+          <div class="p-2.5 bg-slate-900 rounded-xl text-xs text-amber-300 font-mono border border-amber-900/40 flex items-start gap-2">
+            <i class="fa-solid fa-wrench text-amber-400 mt-0.5"></i>
+            <div>
+              <span class="font-bold">How to Lock It In:</span>
+              <span id="feedbackPinDown" class="text-slate-300 ml-1">"Can you confirm Friday?"</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: GUILT-FREE NO (10 US SCENARIOS) ================= -->
+    <section id="tab-pushback" class="tab-content hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">Polite Push-Back in the US</span>
+          <h2 class="text-2xl font-black text-white">The 'Guilt-Free No' (10 US Trip Scenarios)</h2>
+          <p class="text-slate-400 text-sm max-w-xl mt-1">
+            When someone in the US asks for something difficult, do not say "Sorry, I can't." Use 4 easy steps: <strong>Acknowledge &rarr; Constraint &rarr; Alternative &rarr; Confirm</strong>.
+          </p>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-slate-400 font-mono">Filter:</span>
+          <select id="pushbackCategoryFilter" onchange="filterPushbackScenarios()" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-slate-200 font-semibold focus:border-emerald-500 focus:outline-none">
+            <option value="all">All 10 US Scenarios</option>
+            <option value="colleagues">US Colleagues</option>
+            <option value="travel">Flights &amp; Hotels</option>
+            <option value="personal">Favors &amp; Money</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 10 Scenario Selector Strip -->
+      <div class="bg-slate-900/60 p-3 rounded-2xl border border-slate-800">
+        <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800 text-xs font-mono text-slate-400">
+          <span>CHOOSE A US SCENARIO:</span>
+          <span id="scenarioCounterDisplay" class="text-emerald-400 font-bold">Scenario 1 of 10</span>
+        </div>
+        <div id="scenarioPillList" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar text-xs font-medium"></div>
+      </div>
+
+      <!-- Interactive 4-Beat Builder -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Situation Card (5 cols) -->
+        <div class="lg:col-span-5 bg-slate-900 rounded-2xl border border-slate-800 p-6 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span id="pushScenarioTag" class="text-[11px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/80 px-2.5 py-0.5 rounded-full uppercase font-bold">US Business Trip</span>
+              <button onclick="nextPushbackScenario()" class="text-xs text-slate-400 hover:text-white font-semibold flex items-center gap-1">
+                <span>Next</span> <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 mb-4">
+              <div class="text-xs font-bold text-amber-400 mb-1 flex items-center gap-1.5">
+                <i class="fa-solid fa-bullhorn"></i> <span id="pushSender">US Colleague</span> asks:
+              </div>
+              <p id="pushDemandText" class="text-slate-200 text-base font-semibold italic"></p>
+            </div>
+
+            <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800 text-xs text-slate-400 space-y-1.5">
+              <p class="font-bold text-slate-300"><i class="fa-solid fa-triangle-exclamation text-amber-400 mr-1"></i> Your Problem:</p>
+              <p id="pushConstraintContext" class="text-slate-400"></p>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span class="text-emerald-400">1. Acknowledge</span> &rarr;
+              <span class="text-amber-400">2. Constraint</span> &rarr;
+              <span class="text-cyan-400">3. Alternative</span> &rarr;
+              <span class="text-purple-400">4. Confirm</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Beat Response (7 cols) -->
+        <div class="lg:col-span-7 bg-slate-900 rounded-2xl border border-slate-800 p-6 space-y-4 shadow-xl">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-microphone-lines text-emerald-400"></i>
+              <span>Easy, Polite Push-Back Script</span>
+            </h3>
+            <span class="text-[11px] font-mono text-slate-400">Zero apologies</span>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+            <span class="text-xs font-mono font-bold text-emerald-400">1. ACKNOWLEDGE (Show you understand)</span>
+            <p id="pushBeat1" class="text-sm text-slate-200 font-medium"></p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+            <span class="text-xs font-mono font-bold text-amber-400">2. CONSTRAINT (State your clear reason)</span>
+            <p id="pushBeat2" class="text-sm text-slate-200 font-medium"></p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+            <span class="text-xs font-mono font-bold text-cyan-400">3. ALTERNATIVE (Offer another way to help)</span>
+            <p id="pushBeat3" class="text-sm text-slate-200 font-medium"></p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
+            <span class="text-xs font-mono font-bold text-purple-400">4. CONFIRM (Ask if they agree)</span>
+            <p id="pushBeat4" class="text-sm text-slate-200 font-medium"></p>
+          </div>
+
+          <div class="pt-2 flex items-center gap-3">
+            <button onclick="showToast('Say it calmly with a friendly tone!')" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-200 py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition border border-slate-700">
+              <i class="fa-solid fa-volume-high text-emerald-400"></i>
+              <span>Speaking Tip</span>
+            </button>
+            <button onclick="copyCurrentPushback()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-900/30">
+              <i class="fa-regular fa-copy"></i>
+              <span>Copy Full Script</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 6: PAIR ROLE-PLAY ARENA (3 FULL SCENARIOS) ================= -->
+    <section id="tab-roleplay" class="tab-content hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider">Live Pair Practice</span>
+          <h2 class="text-2xl font-black text-white">Pair Arena: 3-Minute Chaser Call</h2>
+          <p class="text-slate-400 text-sm max-w-xl mt-1">
+            Work in pairs (Role A &amp; Role B). Role A chases the ticket. Role B pushes back once. Lock in Who, What, and When before the timer ends!
+          </p>
+        </div>
+
+        <!-- 3-Minute Call Timer -->
+        <div class="flex items-center space-x-3 bg-slate-950 px-5 py-3 rounded-2xl border border-slate-800">
+          <div class="text-right">
+            <div class="text-[10px] text-slate-500 uppercase font-bold">Call Clock</div>
+            <div id="callTimerDisplay" class="text-2xl font-black text-emerald-400 font-mono tracking-wider">03:00</div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <button id="callTimerToggleBtn" onclick="toggleCallTimer()" class="w-7 h-7 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs flex items-center justify-center transition">
+              <i id="callTimerIcon" class="fa-solid fa-play"></i>
+            </button>
+            <button onclick="resetCallTimer()" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs flex items-center justify-center transition">
+              <i class="fa-solid fa-rotate-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Scenario Switcher Bar -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="roleplayScenarioSelector">
+        <button onclick="selectRoleplayScenario(0)" id="rpBtn-0" class="rp-scenario-btn p-4 rounded-2xl bg-lg-red text-white border border-lg-red text-left transition shadow-lg">
+          <div class="text-[11px] font-mono uppercase opacity-80">Scenario 1 • Case #4471</div>
+          <div class="font-extrabold text-sm mt-0.5">Stalled DB Trace Analysis</div>
+          <div class="text-xs opacity-90 mt-1">Order entry 8s vs 2s • Month-end closing</div>
+        </button>
+
+        <button onclick="selectRoleplayScenario(1)" id="rpBtn-1" class="rp-scenario-btn p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 text-left transition">
+          <div class="text-[11px] font-mono uppercase text-amber-400">Scenario 2 • Case #5102</div>
+          <div class="font-extrabold text-sm text-white mt-0.5">Blocked SAP API / Payment Gateway</div>
+          <div class="text-xs text-slate-400 mt-1">Stuck 4 days • Midday restart push-back</div>
+        </button>
+
+        <button onclick="selectRoleplayScenario(2)" id="rpBtn-2" class="rp-scenario-btn p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 text-left transition">
+          <div class="text-[11px] font-mono uppercase text-cyan-400">Scenario 3 • Case #5890</div>
+          <div class="font-extrabold text-sm text-white mt-0.5">Expiring SSO Security Certificate</div>
+          <div class="text-xs text-slate-400 mt-1">400 warehouse users • Big backlog delay</div>
+        </button>
+      </div>
+
+      <!-- Dynamic Role Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Role A: Ops Lead -->
+        <div class="bg-slate-900 rounded-2xl border border-lg-red/40 p-6 shadow-xl relative overflow-hidden flex flex-col justify-between">
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-lg-red"></div>
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-lg bg-red-950 text-red-300 border border-red-800/80 font-bold text-xs uppercase font-mono">
+                ROLE A • LG CNS Ops Lead
+              </span>
+              <span class="text-xs text-amber-400 font-semibold">Caller / Chaser</span>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                <span class="text-xs text-slate-500 uppercase font-mono font-bold block mb-1">1. Ticket Info (Remind):</span>
+                <p id="rpRoleAContext" class="text-slate-200"></p>
+              </div>
+              <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                <span class="text-xs text-slate-500 uppercase font-mono font-bold block mb-1">2. Business Problem (Impact):</span>
+                <p id="rpRoleAImpact" class="text-slate-200"></p>
+              </div>
+              <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                <span class="text-xs text-slate-500 uppercase font-mono font-bold block mb-1">3. Your Goal (Request &amp; Deadline):</span>
+                <p id="rpRoleAGoal" class="text-emerald-300 font-semibold"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-300 italic bg-slate-950/60 p-3 rounded-xl">
+            <span class="text-emerald-400 font-bold not-italic">Model Confirmation: </span>
+            <span id="rpRoleAConfirm"></span>
+          </div>
+        </div>
+
+        <!-- Role B: Global SAP Support -->
+        <div class="bg-slate-900 rounded-2xl border border-blue-900/40 p-6 shadow-xl relative overflow-hidden flex flex-col justify-between">
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-blue-500"></div>
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-lg bg-blue-950 text-blue-300 border border-blue-800/80 font-bold text-xs uppercase font-mono">
+                ROLE B • Global Support Engineer
+              </span>
+              <span class="text-xs text-blue-400 font-semibold">Receiver</span>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                <span class="text-xs text-slate-500 uppercase font-mono font-bold block mb-1">1. Your Situation:</span>
+                <p id="rpRoleBContext" class="text-slate-200"></p>
+              </div>
+              <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                <span class="text-xs text-slate-500 uppercase font-mono font-bold block mb-1">2. Mandatory Push-Back (Say this!):</span>
+                <p id="rpRoleBPushback" class="text-amber-300 font-semibold"></p>
+              </div>
+              <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+                <span class="text-xs text-slate-500 uppercase font-mono font-bold block mb-1">3. When to Agree:</span>
+                <p id="rpRoleBFlexibility" class="text-slate-200"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-800 text-xs text-slate-300 italic bg-slate-950/60 p-3 rounded-xl">
+            <span class="text-blue-400 font-bold not-italic">Model Agreement: </span>
+            <span id="rpRoleBAgree"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Who-What-When Verification Checklist -->
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 p-6 space-y-4">
+        <h3 class="text-sm font-bold text-white uppercase font-mono tracking-wider flex items-center gap-2">
+          <i class="fa-solid fa-list-check text-emerald-400"></i>
+          <span>Partner Check: Did Role A Hit All 4 Points?</span>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+          <label class="flex items-center space-x-2 bg-slate-950 p-3 rounded-xl border border-slate-800 cursor-pointer">
+            <input type="checkbox" class="accent-emerald-500 h-4 w-4 rounded">
+            <span>Said the exact Case ID and open date</span>
+          </label>
+          <label class="flex items-center space-x-2 bg-slate-950 p-3 rounded-xl border border-slate-800 cursor-pointer">
+            <input type="checkbox" class="accent-emerald-500 h-4 w-4 rounded">
+            <span>Explained the business impact clearly</span>
+          </label>
+          <label class="flex items-center space-x-2 bg-slate-950 p-3 rounded-xl border border-slate-800 cursor-pointer">
+            <input type="checkbox" class="accent-emerald-500 h-4 w-4 rounded">
+            <span>Pushed back politely with zero apologies</span>
+          </label>
+          <label class="flex items-center space-x-2 bg-slate-950 p-3 rounded-xl border border-slate-800 cursor-pointer">
+            <input type="checkbox" class="accent-emerald-500 h-4 w-4 rounded">
+            <span>Locked in Who, What, When + Time Zone</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 7: 15-SECOND HOT SEAT ================= -->
+    <section id="tab-hotseat" class="tab-content hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono text-amber-500 font-bold uppercase tracking-wider">Fast Speaking Game</span>
+          <h2 class="text-2xl font-black text-white">The 15-Second Hot Seat</h2>
+          <p class="text-slate-400 text-sm max-w-xl mt-1">
+            Read the emergency card. You have 15 seconds to say all 4 RIRD lines before the buzzer rings!
+          </p>
+        </div>
+
+        <button onclick="randomizeHotseatScenario()" class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center space-x-2 transition shadow-lg shadow-amber-900/30">
+          <i class="fa-solid fa-shuffle"></i>
+          <span>New Emergency</span>
+        </button>
+      </div>
+
+      <!-- Hotseat Countdown Arena -->
+      <div class="max-w-3xl mx-auto bg-slate-900 rounded-3xl border border-slate-800 p-8 shadow-2xl text-center space-y-6">
+        <div class="bg-slate-950 p-6 rounded-2xl border border-amber-900/40 space-y-2">
+          <span id="hotseatTag" class="text-xs font-mono font-bold text-amber-400 px-2.5 py-0.5 rounded-full bg-amber-950/80 border border-amber-800 uppercase">
+            Emergency 1 of 5
+          </span>
+          <h3 id="hotseatTitle" class="text-xl sm:text-2xl font-black text-white">
+            "Batch jobs failed at 6:00 AM. Our warehouse in Poland cannot ship orders."
+          </h3>
+          <p id="hotseatHint" class="text-xs text-slate-400 font-mono">
+            Goal: Call Bangalore support &rarr; Ask for immediate check &rarr; Deadline: 2:00 PM KST.
+          </p>
+        </div>
+
+        <div class="flex flex-col items-center justify-center">
+          <div id="hotseatTimerDisplay" class="text-7xl sm:text-8xl font-black font-mono text-white tracking-widest my-2">
+            15
+          </div>
+          <span class="text-xs font-mono uppercase text-slate-500">Seconds Left</span>
+        </div>
+
+        <div class="flex justify-center gap-3">
+          <button id="hotseatStartBtn" onclick="startHotseatTimer()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3 rounded-2xl text-sm font-bold flex items-center space-x-2 transition shadow-lg shadow-emerald-900/30">
+            <i class="fa-solid fa-play"></i>
+            <span>START 15s TIMER</span>
+          </button>
+          <button onclick="resetHotseatTimer()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-5 py-3 rounded-2xl text-sm font-bold flex items-center space-x-2 transition border border-slate-700">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>Reset</span>
+          </button>
+        </div>
+
+        <div class="pt-4 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono text-slate-400">
+          <div class="bg-slate-950 p-2 rounded-lg border border-slate-800 text-emerald-400">1. REMIND: Case #</div>
+          <div class="bg-slate-950 p-2 rounded-lg border border-slate-800 text-amber-400">2. IMPACT: Work stopped</div>
+          <div class="bg-slate-950 p-2 rounded-lg border border-slate-800 text-cyan-400">3. REQUEST: One action</div>
+          <div class="bg-slate-950 p-2 rounded-lg border border-slate-800 text-purple-400">4. DEADLINE: Exact time</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 8: DESK & TIME ZONES ================= -->
+    <section id="tab-desk" class="tab-content hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono text-purple-400 font-bold uppercase tracking-wider">Daily Work Tool</span>
+          <h2 class="text-2xl font-black text-white">Desk Toolkit &amp; Time Zone Helper</h2>
+          <p class="text-slate-400 text-sm max-w-xl mt-1">
+            Use this tool on real calls. Convert KST to IST (IST = KST - 3.5 hrs) and copy easy sentences in one click.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 bg-slate-950 px-4 py-2.5 rounded-2xl border border-slate-800">
+          <div class="text-right">
+            <div class="text-[10px] text-slate-500 font-mono font-bold uppercase">Seoul (KST)</div>
+            <div id="clockKST" class="text-sm font-bold font-mono text-white">--:--:--</div>
+          </div>
+          <div class="text-slate-700">|</div>
+          <div class="text-right">
+            <div class="text-[10px] text-slate-500 font-mono font-bold uppercase">India (IST)</div>
+            <div id="clockIST" class="text-sm font-bold font-mono text-emerald-400">--:--:--</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="md:col-span-5 bg-slate-900 rounded-2xl border border-slate-800 p-6 space-y-4">
+          <h3 class="text-sm font-bold text-white font-mono uppercase tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-calculator text-emerald-400"></i>
+            <span>KST to IST Time Converter</span>
+          </h3>
+          <p class="text-xs text-slate-400">
+            Never say "by tomorrow." Always give both KST and IST times so there is zero confusion.
+          </p>
+
+          <div class="space-y-3 pt-2">
+            <div>
+              <label class="text-xs font-mono text-slate-400 block mb-1">Select Korea Time (KST):</label>
+              <input type="time" id="kstTimePicker" onchange="convertKstToIst()" value="12:00" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white text-base font-mono font-bold focus:border-lg-red focus:outline-none">
+            </div>
+
+            <div class="p-4 bg-slate-950 rounded-xl border border-emerald-900/50 space-y-1">
+              <span class="text-[10px] text-emerald-400 font-mono uppercase font-bold">India Time (IST):</span>
+              <div id="calcIstResult" class="text-2xl font-black text-emerald-300 font-mono">08:30 AM IST</div>
+              <span class="text-[11px] text-slate-500 font-mono block">India is 3 hours 30 minutes behind Korea</span>
+            </div>
+
+            <button onclick="copyDualTimeText()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 border border-slate-700">
+              <i class="fa-regular fa-copy"></i>
+              <span>Copy Dual-Time Phrase</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 bg-slate-900 rounded-2xl border border-slate-800 p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white font-mono uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-layer-group text-lg-red"></i>
+              <span>14 Easy Desk Phrases (Click to Copy)</span>
+            </h3>
+            <span class="text-xs text-slate-500">Quick Reference</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <button onclick="copySnippet(this)" class="p-2.5 bg-slate-950 hover:bg-slate-800 text-left rounded-xl border border-slate-800 transition flex items-center justify-between group">
+              <span class="text-slate-300 group-hover:text-white">"I'm following up on case..."</span>
+              <i class="fa-regular fa-copy text-slate-600 group-hover:text-emerald-400 text-xs"></i>
+            </button>
+            <button onclick="copySnippet(this)" class="p-2.5 bg-slate-950 hover:bg-slate-800 text-left rounded-xl border border-slate-800 transition flex items-center justify-between group">
+              <span class="text-slate-300 group-hover:text-white">"Could you let me know where this stands?"</span>
+              <i class="fa-regular fa-copy text-slate-600 group-hover:text-emerald-400 text-xs"></i>
+            </button>
+            <button onclick="copySnippet(this)" class="p-2.5 bg-slate-950 hover:bg-slate-800 text-left rounded-xl border border-slate-800 transition flex items-center justify-between group">
+              <span class="text-slate-300 group-hover:text-white">"This is blocking our production work."</span>
+              <i class="fa-regular fa-copy text-slate-600 group-hover:text-emerald-400 text-xs"></i>
+            </button>
+            <button onclick="copySnippet(this)" class="p-2.5 bg-slate-950 hover:bg-slate-800 text-left rounded-xl border border-slate-800 transition flex items-center justify-between group">
+              <span class="text-slate-300 group-hover:text-white">"Given the impact, could we raise this to High?"</span>
+              <i class="fa-regular fa-copy text-slate-600 group-hover:text-emerald-400 text-xs"></i>
+            </button>
+            <button onclick="copySnippet(this)" class="p-2.5 bg-slate-950 hover:bg-slate-800 text-left rounded-xl border border-slate-800 transition flex items-center justify-between group">
+              <span class="text-slate-300 group-hover:text-white">"Could you escalate this to your lead?"</span>
+              <i class="fa-regular fa-copy text-slate-600 group-hover:text-emerald-400 text-xs"></i>
+            </button>
+            <button onclick="copySnippet(this)" class="p-2.5 bg-slate-950 hover:bg-slate-800 text-left rounded-xl border border-slate-800 transition flex items-center justify-between group">
+              <span class="text-slate-300 group-hover:text-white">"Let me know if more logs will help."</span>
+              <i class="fa-regular fa-copy text-slate-600 group-hover:text-emerald-400 text-xs"></i>
+            </button>
+            <button onclick="copySnippet(this)" class="p-2.5 bg-slate-950 hover:bg-slate-800 text-left rounded-xl border border-slate-800 transition flex items-center justify-between group">
+              <span class="text-slate-300 group-hover:text-white">"I understand why you need..."</span>
+              <i class="fa-regular fa-copy text-slate-600 group-hover:text-emerald-400 text-xs"></i>
+            </button>
+            <button onclick="copySnippet(this)" class="p-2.5 bg-slate-950 hover:bg-slate-800 text-left rounded-xl border border-slate-800 transition flex items-center justify-between group">
+              <span class="text-slate-300 group-hover:text-white">"We can only export logs after 6:00 PM KST."</span>
+              <i class="fa-regular fa-copy text-slate-600 group-hover:text-emerald-400 text-xs"></i>
+            </button>
+            <button onclick="copySnippet(this)" class="p-2.5 bg-slate-950 hover:bg-slate-800 text-left rounded-xl border border-slate-800 transition flex items-center justify-between group">
+              <span class="text-slate-300 group-hover:text-white">"I can send the last 24 hours now instead."</span>
+              <i class="fa-regular fa-copy text-slate-600 group-hover:text-emerald-400 text-xs"></i>
+            </button>
+            <button onclick="copySnippet(this)" class="p-2.5 bg-slate-950 hover:bg-slate-800 text-left rounded-xl border border-slate-800 transition flex items-center justify-between group">
+              <span class="text-slate-300 group-hover:text-white">"Would that work for you?"</span>
+              <i class="fa-regular fa-copy text-slate-600 group-hover:text-emerald-400 text-xs"></i>
+            </button>
+            <button onclick="copySnippet(this)" class="p-2.5 bg-slate-950 hover:bg-slate-800 text-left rounded-xl border border-slate-800 transition flex items-center justify-between group">
+              <span class="text-slate-300 group-hover:text-white">"So to confirm: [Name] will [Action] by..."</span>
+              <i class="fa-regular fa-copy text-slate-600 group-hover:text-emerald-400 text-xs"></i>
+            </button>
+            <button onclick="copySnippet(this)" class="p-2.5 bg-slate-950 hover:bg-slate-800 text-left rounded-xl border border-slate-800 transition flex items-center justify-between group">
+              <span class="text-slate-300 group-hover:text-white">"Is that 8:30 AM your time in India?"</span>
+              <i class="fa-regular fa-copy text-slate-600 group-hover:text-emerald-400 text-xs"></i>
+            </button>
+            <button onclick="copySnippet(this)" class="p-2.5 bg-slate-950 hover:bg-slate-800 text-left rounded-xl border border-slate-800 transition flex items-center justify-between group">
+              <span class="text-slate-300 group-hover:text-white">"Can you confirm Friday as the final date?"</span>
+              <i class="fa-regular fa-copy text-slate-600 group-hover:text-emerald-400 text-xs"></i>
+            </button>
+            <button onclick="copySnippet(this)" class="p-2.5 bg-slate-950 hover:bg-slate-800 text-left rounded-xl border border-slate-800 transition flex items-center justify-between group">
+              <span class="text-slate-300 group-hover:text-white">"Thanks for your help with this."</span>
+              <i class="fa-regular fa-copy text-slate-600 group-hover:text-emerald-400 text-xs"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= NOTIFICATION TOAST ================= -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-slate-900 border border-slate-700 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center space-x-3 text-xs font-semibold pointer-events-none">
+    <i id="toastIcon" class="fa-solid fa-check text-emerald-400 text-sm"></i>
+    <span id="toastMsg">Action completed!</span>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-4 px-6 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div>LG CNS ERP Solution Service Center • Global Meeting Workshop Series</div>
+    <div class="flex items-center space-x-4">
+      <span class="text-slate-400 font-mono">Day 5: Chasing Stalled Cases</span>
+      <span>•</span>
+      <span class="text-emerald-400">70%+ Student Talk Time Goal</span>
+    </div>
+  </footer>
+
+  <!-- ================= CORE JAVASCRIPT ENGINE ================= -->
+  <script>
+    /* ================= AUDIO ENGINE ================= */
+    let audioContext = null;
+    let audioEnabled = true;
+
+    function initAudio() {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const icon = document.getElementById('soundIcon');
+      const label = document.getElementById('soundLabel');
+      if (audioEnabled) {
+        icon.className = 'fa-solid fa-volume-high text-emerald-400';
+        label.innerText = 'Audio ON';
+        playSound('pop');
+      } else {
+        icon.className = 'fa-solid fa-volume-xmark text-slate-500';
+        label.innerText = 'Audio OFF';
+      }
+    }
+
+    function playSound(type) {
+      if (!audioEnabled) return;
+      try {
+        initAudio();
+        const ctx = audioContext;
+        const now = ctx.currentTime;
+
+        if (type === 'pop') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(450, now);
+          osc.frequency.exponentialRampToValueAtTime(800, now + 0.08);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'success') {
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.1, now + idx * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.06);
+            osc.stop(now + 0.35);
+          });
+        } else if (type === 'buzzer') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.setValueAtTime(100, now + 0.15);
+          gain.gain.setValueAtTime(0.25, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.4);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.4);
+        }
+      } catch (e) {
+        console.warn('Audio API unavailable', e);
+      }
+    }
+
+    /* ================= BULLETPROOF TAB MANAGEMENT ================= */
+    function switchTab(tabId) {
+      playSound('pop');
+
+      // Hide all tabs
+      document.querySelectorAll('.tab-content').forEach(section => {
+        section.classList.add('hidden');
+        section.classList.remove('block');
+      });
+
+      // Show targeted tab
+      const targetSection = document.getElementById(tabId);
+      if (targetSection) {
+        targetSection.classList.remove('hidden');
+        targetSection.classList.add('block');
+      }
+
+      // Update button highlights
+      document.querySelectorAll('.tab-trigger').forEach(btn => {
+        if (btn.getAttribute('data-tab-target') === tabId) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Attach delegated click listener to all tab-trigger buttons
+    document.addEventListener('click', function (e) {
+      const trigger = e.target.closest('.tab-trigger');
+      if (trigger) {
+        const targetTab = trigger.getAttribute('data-tab-target');
+        if (targetTab) {
+          switchTab(targetTab);
+        }
+      }
+    });
+
+    /* ================= TOAST NOTIFICATION ================= */
+    function showToast(msg, icon = 'fa-check text-emerald-400') {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      const toastIcon = document.getElementById('toastIcon');
+
+      toastMsg.innerText = msg;
+      toastIcon.className = `fa-solid ${icon}`;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2500);
+    }
+
+    function copySnippet(btn) {
+      const text = btn.querySelector('span').innerText.replace(/"/g, '');
+      copyTextToClipboard(text);
+      playSound('pop');
+      showToast('Copied to clipboard!');
+    }
+
+    function copyTextToClipboard(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+    }
+
+    /* ================= TAB 1: DIAGNOSIS CHECKLIST ================= */
+    function checkFatalMistakes() {
+      playSound('pop');
+      const checkedCount = document.querySelectorAll('#tab-diagnosis input[type="checkbox"]:checked').length;
+      const feedback = document.getElementById('mistakeFeedback');
+      if (checkedCount === 4) {
+        playSound('success');
+        feedback.classList.remove('hidden');
+      } else {
+        feedback.classList.add('hidden');
+      }
+    }
+
+    /* ================= TAB 2: RIRD BUILDER ================= */
+    let currentRirdDomain = 'casual';
+
+    const rirdCasualPresets = [
+      {
+        name: '🍔 DoorDash Late to Chicago Hotel',
+        remind: "I'm calling about DoorDash order #4192 from Shake Shack. I ordered it 50 minutes ago.",
+        impact: "My team meeting starts in the hotel lobby in 20 minutes, and I haven't eaten yet.",
+        request: "Could you call the driver and bring the food to the front desk?",
+        deadline: "I need it delivered by 7:45 AM CST."
+      },
+      {
+        name: '🚗 Hertz Rental Counter (SFO Airport)',
+        remind: "I'm checking on Hertz booking #H8912 for a sedan under LG CNS.",
+        impact: "I have waited in line for 45 minutes, and our client meeting in San Jose starts in 1 hour.",
+        request: "Could you assign any ready car in the lot right now?",
+        deadline: "I must leave the airport by 9:30 AM PST."
+      },
+      {
+        name: '📦 Amazon Package at Seattle Hotel',
+        remind: "I'm asking about Amazon package #9948. Tracking says it arrived at the front desk yesterday.",
+        impact: "It has my laptop charger, and my flight to Incheon leaves in 3 hours.",
+        request: "Could you check the back storage room right now?",
+        deadline: "I need to leave for the airport by 11:15 AM PST."
+      }
+    ];
+
+    const rirdWorkPresets = [
+      {
+        name: '📊 DB Trace Analysis #4471',
+        remind: "I'm following up on case #4471. We opened this DB trace analysis on Monday.",
+        impact: "Month-end closing starts Thursday, and order entry latency is 4x slower than normal.",
+        request: "Could you analyze the DB traces and raise the priority to High?",
+        deadline: "Ideally by 12:00 PM tomorrow KST (8:30 AM IST)."
+      },
+      {
+        name: '☁️ SAP API / Payment Gateway #5102',
+        remind: "I'm checking on ticket #5102 for the SAP API gateway.",
+        impact: "This issue is blocking our QA team from testing before Friday's go-live.",
+        request: "Could you check the gateway logs and restart the service after hours?",
+        deadline: "We need this fixed by 4:00 PM KST today."
+      },
+      {
+        name: '🛡️ SSO Certificate Expiring #5890',
+        remind: "I'm following up on ticket #5890 submitted last Friday.",
+        impact: "The SSO certificate expires tomorrow, and 400 warehouse users will lose portal access.",
+        request: "Could your security lead deploy the new certificate to the production environment?",
+        deadline: "By 6:00 PM KST today (2:30 PM IST)."
+      }
+    ];
+
+    function setRirdDomain(domain) {
+      currentRirdDomain = domain;
+      playSound('pop');
+
+      const btnCasual = document.getElementById('btnModeCasual');
+      const btnWork = document.getElementById('btnModeWork');
+      const domainBadge = document.getElementById('domainBadge');
+
+      if (domain === 'casual') {
+        btnCasual.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-amber-500 text-slate-950 shadow";
+        btnWork.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white";
+        domainBadge.className = "text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20";
+        domainBadge.innerText = "US Casual Sandbox";
+        renderRirdPresets(rirdCasualPresets);
+        applyRirdPreset(rirdCasualPresets[0]);
+      } else {
+        btnWork.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-emerald-500 text-slate-950 shadow";
+        btnCasual.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white";
+        domainBadge.className = "text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20";
+        domainBadge.innerText = "LG CNS Work Bridge";
+        renderRirdPresets(rirdWorkPresets);
+        applyRirdPreset(rirdWorkPresets[0]);
+      }
+    }
+
+    function renderRirdPresets(presets) {
+      const container = document.getElementById('rirdPresetsContainer');
+      container.innerHTML = '';
+      presets.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = "bg-slate-950 hover:bg-slate-800 text-left p-3 rounded-xl border border-slate-800 transition text-xs font-bold text-slate-300 hover:text-white flex items-center justify-between";
+        btn.innerHTML = `<span>${p.name}</span> <i class="fa-solid fa-arrow-turn-down text-slate-600 text-[10px]"></i>`;
+        btn.onclick = () => {
+          playSound('pop');
+          applyRirdPreset(p);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function applyRirdPreset(data) {
+      document.getElementById('rirdRemindInput').value = data.remind;
+      document.getElementById('rirdImpactInput').value = data.impact;
+      document.getElementById('rirdRequestInput').value = data.request;
+      document.getElementById('rirdDeadlineInput').value = data.deadline;
+      updateRirdPreview();
+    }
+
+    function updateRirdPreview() {
+      const r = document.getElementById('rirdRemindInput').value.trim() || "I'm following up on...";
+      const i = document.getElementById('rirdImpactInput').value.trim() || "The issue is that...";
+      const req = document.getElementById('rirdRequestInput').value.trim() || "Could you please...";
+      const d = document.getElementById('rirdDeadlineInput').value.trim() || "Ideally by...";
+
+      document.getElementById('outRemind').innerText = r;
+      document.getElementById('outImpact').innerText = i;
+      document.getElementById('outRequest').innerText = req;
+      document.getElementById('outDeadline').innerText = d;
+    }
+
+    function copyRirdScript() {
+      const r = document.getElementById('outRemind').innerText;
+      const i = document.getElementById('outImpact').innerText;
+      const req = document.getElementById('outRequest').innerText;
+      const d = document.getElementById('outDeadline').innerText;
+      const fullText = `${r} ${i} ${req} ${d} Thanks for your help with this.`;
+
+      copyTextToClipboard(fullText);
+      playSound('success');
+      showToast('RIRD script copied to clipboard!');
+    }
+
+    /* ================= TAB 3: RIRD VOCAB & GRAMMAR BANK ================= */
+    const rirdVocabData = {
+      expressions: [
+        {
+          term: "[R] I'm following up on case #4471...",
+          badge: "Remind",
+          badgeColor: "text-emerald-400 bg-emerald-950 border-emerald-800",
+          meaning: "Polite, direct way to start a follow-up call without saying 'sorry'.",
+          example: "\"Hi Raj, I'm following up on case #4471, which we opened on Monday.\""
+        },
+        {
+          term: "[R] Could you let me know where this stands?",
+          badge: "Remind",
+          badgeColor: "text-emerald-400 bg-emerald-950 border-emerald-800",
+          meaning: "Better than 'Any update?' — asks for current progress clearly.",
+          example: "\"We haven't heard back since Tuesday. Could you let me know where this stands?\""
+        },
+        {
+          term: "[I] This is blocking / delaying...",
+          badge: "Impact",
+          badgeColor: "text-amber-400 bg-amber-950 border-amber-800",
+          meaning: "Shows that work cannot move forward until this ticket is fixed.",
+          example: "\"This API error is blocking our QA testing in the production environment.\""
+        },
+        {
+          term: "[R] Given the impact on..., could we...?",
+          badge: "Request",
+          badgeColor: "text-cyan-400 bg-cyan-950 border-cyan-800",
+          meaning: "Connects your business reason directly to your request.",
+          example: "\"Given the impact on month-end closing, could we raise this ticket to High?\""
+        },
+        {
+          term: "[D] Needed by [Time] KST ([Time] IST)",
+          badge: "Deadline",
+          badgeColor: "text-purple-400 bg-purple-950 border-purple-800",
+          meaning: "Sets a clear finish time with both time zones.",
+          example: "\"Analysis needed by 12:00 PM KST (8:30 AM IST) tomorrow.\""
+        },
+        {
+          term: "[Confirm] So to confirm: [Who] will [What] by [When].",
+          badge: "Lock-In",
+          badgeColor: "text-pink-400 bg-pink-950 border-pink-800",
+          meaning: "Repeats the agreement at the end of the call so nobody forgets.",
+          example: "\"So to confirm: Raj will check the logs by 5 PM KST. Right?\""
+        }
+      ],
+      verbs: [
+        { term: "follow up on", badge: "R", badgeColor: "text-emerald-400 bg-emerald-950 border-emerald-800", meaning: "Check progress on an earlier request or ticket.", example: "\"I'm calling to follow up on the DB trace analysis.\"" },
+        { term: "escalate", badge: "R", badgeColor: "text-cyan-400 bg-cyan-950 border-cyan-800", meaning: "Move an urgent ticket to a manager or higher support level.", example: "\"Could you escalate this issue to the L2 team lead?\"" },
+        { term: "resolve", badge: "R", badgeColor: "text-cyan-400 bg-cyan-950 border-cyan-800", meaning: "Fix a problem completely and close the ticket.", example: "\"We need to resolve this batch job failure before 6 PM.\"" },
+        { term: "analyze", badge: "R", badgeColor: "text-cyan-400 bg-cyan-950 border-cyan-800", meaning: "Study data or logs carefully to find the root cause.", example: "\"Could you analyze the attached application logs today?\"" },
+        { term: "prioritize", badge: "R", badgeColor: "text-cyan-400 bg-cyan-950 border-cyan-800", meaning: "Treat a task as more important than other tasks.", example: "\"Please prioritize this case ahead of month-end closing.\"" },
+        { term: "block / delay", badge: "I", badgeColor: "text-amber-400 bg-amber-950 border-amber-800", meaning: "Stop work or make it happen later than planned.", example: "\"Missing logs are delaying our root cause check.\"" },
+        { term: "confirm / verify", badge: "D", badgeColor: "text-purple-400 bg-purple-950 border-purple-800", meaning: "Check that a time, plan, or fix is 100% true.", example: "\"Can you verify the exact time in India time?\"" },
+        { term: "expedite", badge: "R", badgeColor: "text-cyan-400 bg-cyan-950 border-cyan-800", meaning: "Make a process or ticket move faster.", example: "\"Is there any way to expedite this SSO certificate approval?\"" }
+      ],
+      adverbs: [
+        { term: "urgently", badge: "Impact / Request", badgeColor: "text-amber-400 bg-amber-950 border-amber-800", meaning: "Needing immediate attention right away.", example: "\"We urgently need the DB trace results today.\"" },
+        { term: "currently", badge: "Remind / Impact", badgeColor: "text-emerald-400 bg-emerald-950 border-emerald-800", meaning: "Happening right now at this moment.", example: "\"Order entry latency is currently 4 times slower.\"" },
+        { term: "seriously", badge: "Impact", badgeColor: "text-amber-400 bg-amber-950 border-amber-800", meaning: "In a bad or dangerous way for the business.", example: "\"This bug is seriously affecting our warehouse shipments.\"" },
+        { term: "directly", badge: "Impact", badgeColor: "text-amber-400 bg-amber-950 border-amber-800", meaning: "With nothing in between; straight to the problem.", example: "\"This outage directly impacts 400 factory users.\"" },
+        { term: "temporarily", badge: "Impact / Plan", badgeColor: "text-cyan-400 bg-cyan-950 border-cyan-800", meaning: "Only for a short time, not forever.", example: "\"We can temporarily pause batch jobs during the restart.\"" },
+        { term: "tentatively", badge: "Deadline", badgeColor: "text-purple-400 bg-purple-950 border-purple-800", meaning: "Planned, but not 100% confirmed yet.", example: "\"They tentatively scheduled the patch for Thursday.\"" },
+        { term: "promptly", badge: "Request", badgeColor: "text-cyan-400 bg-cyan-950 border-cyan-800", meaning: "Quickly and without delay.", example: "\"I will upload the extra logs promptly after this call.\"" },
+        { term: "completely", badge: "Impact", badgeColor: "text-amber-400 bg-amber-950 border-amber-800", meaning: "100%; totally.", example: "\"The payment gateway is completely down right now.\"" }
+      ],
+      adjectives: [
+        { term: "critical", badge: "Impact", badgeColor: "text-amber-400 bg-amber-950 border-amber-800", meaning: "Extremely important; business cannot run without it.", example: "\"Month-end closing is a critical deadline for finance.\"" },
+        { term: "delayed", badge: "Remind / Impact", badgeColor: "text-emerald-400 bg-emerald-950 border-emerald-800", meaning: "Happening later than the expected time.", example: "\"This ticket has been delayed for three business days.\"" },
+        { term: "stuck", badge: "Remind / Impact", badgeColor: "text-emerald-400 bg-emerald-950 border-emerald-800", meaning: "Unable to move or make progress.", example: "\"Our deployment is stuck in the support queue.\"" },
+        { term: "urgent", badge: "Impact", badgeColor: "text-amber-400 bg-amber-950 border-amber-800", meaning: "Must be handled before normal tasks.", example: "\"This is an urgent issue for our European hub.\"" },
+        { term: "sluggish", badge: "Impact", badgeColor: "text-amber-400 bg-amber-950 border-amber-800", meaning: "Moving or responding much slower than usual.", example: "\"System response is very sluggish during peak hours.\"" },
+        { term: "blocked", badge: "Impact", badgeColor: "text-amber-400 bg-amber-950 border-amber-800", meaning: "Stopped by another missing step or error.", example: "\"Our QA team is completely blocked until you reply.\"" },
+        { term: "high-priority", badge: "Request", badgeColor: "text-cyan-400 bg-cyan-950 border-cyan-800", meaning: "Marked as High importance in the ticket system.", example: "\"Could we mark this as a high-priority case?\"" },
+        { term: "pending", badge: "Remind", badgeColor: "text-emerald-400 bg-emerald-950 border-emerald-800", meaning: "Waiting for someone to act or approve.", example: "\"Case #4471 is still pending analysis.\"" }
+      ],
+      prepositions: [
+        { term: "by [deadline]", badge: "Deadline", badgeColor: "text-purple-400 bg-purple-950 border-purple-800", meaning: "At or before a specific time (no later than).", example: "\"Please send the report by 12:00 PM KST tomorrow.\"" },
+        { term: "until [time]", badge: "Duration", badgeColor: "text-purple-400 bg-purple-950 border-purple-800", meaning: "Continuing up to a specific time, then stopping.", example: "\"We cannot restart the server until 7:00 PM KST.\"" },
+        { term: "since [Monday]", badge: "Remind", badgeColor: "text-emerald-400 bg-emerald-950 border-emerald-800", meaning: "From a past point in time up to now.", example: "\"The case has been stalled since Monday morning.\"" },
+        { term: "for [3 days]", badge: "Remind", badgeColor: "text-emerald-400 bg-emerald-950 border-emerald-800", meaning: "Used with a length/amount of time.", example: "\"We have waited for 3 days with no reply.\"" },
+        { term: "on [ticket #4471]", badge: "Remind", badgeColor: "text-emerald-400 bg-emerald-950 border-emerald-800", meaning: "Used after 'follow up' or 'update' + case number.", example: "\"I'm following up on ticket #4471.\"" },
+        { term: "ahead of [event]", badge: "Impact", badgeColor: "text-amber-400 bg-amber-950 border-amber-800", meaning: "Before an important upcoming business event.", example: "\"We need this fixed ahead of month-end closing.\"" },
+        { term: "within [2 hours]", badge: "Deadline", badgeColor: "text-purple-400 bg-purple-950 border-purple-800", meaning: "Inside a specific period of time.", example: "\"I can upload the application logs within 2 hours.\"" },
+        { term: "in [the queue]", badge: "Remind", badgeColor: "text-emerald-400 bg-emerald-950 border-emerald-800", meaning: "Inside a list, system, or environment.", example: "\"Our ticket is still sitting in your support queue.\"" }
+      ]
+    };
+
+    function setVocabCategory(cat) {
+      playSound('pop');
+      document.querySelectorAll('.vocab-cat-btn').forEach(btn => {
+        btn.className = "vocab-cat-btn px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition";
+      });
+      const activeBtn = document.getElementById(`vocabBtn-${cat}`);
+      if (activeBtn) {
+        activeBtn.className = "vocab-cat-btn px-3 py-1.5 rounded-lg bg-lg-red text-white transition shadow";
+      }
+
+      const grid = document.getElementById('vocabCardsGrid');
+      grid.innerHTML = '';
+      (rirdVocabData[cat] || []).forEach(item => {
+        const card = document.createElement('div');
+        card.className = "bg-slate-900 rounded-2xl border border-slate-800 p-4 flex flex-col justify-between hover:border-slate-700 transition";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-bold text-white text-sm">${item.term}</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded border ${item.badgeColor} shrink-0">${item.badge}</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-3">${item.meaning}</p>
+          </div>
+          <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800/80 flex items-center justify-between gap-2">
+            <span class="text-xs text-slate-200 italic">${item.example}</span>
+            <button onclick="copyTextToClipboard('${item.example.replace(/"/g, '').replace(/'/g, "\\'")}'); playSound('pop'); showToast('Example copied!');" class="text-slate-500 hover:text-emerald-400 shrink-0" title="Copy example">
+              <i class="fa-regular fa-copy text-xs"></i>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    /* Interactive Vocab & Preposition Quiz */
+    const vocabQuizQuestions = [
+      {
+        tag: "Time Preposition (Deadline)",
+        sentence: '"Please share the DB trace analysis ______ 12:00 PM KST tomorrow."',
+        options: ["by", "until", "since"],
+        correct: 0,
+        explanation: "Use 'by' for a deadline (at or before 12:00 PM)."
+      },
+      {
+        tag: "Duration Preposition (Remind)",
+        sentence: '"This SAP API ticket has been stuck in the queue ______ Monday."',
+        options: ["for", "since", "within"],
+        correct: 1,
+        explanation: "Use 'since' + a specific start day (Monday)."
+      },
+      {
+        tag: "Action Verb (Request)",
+        sentence: '"Given the impact on month-end closing, could you ______ this case to your manager?"',
+        options: ["delay", "escalate", "block"],
+        correct: 1,
+        explanation: "'Escalate' means moving an urgent issue to a higher support level."
+      },
+      {
+        tag: "Impact Adjective",
+        sentence: '"Our QA testing is completely ______ until the SSO certificate is updated."',
+        options: ["tentative", "blocked", "prompt"],
+        correct: 1,
+        explanation: "'Blocked' means work cannot continue because of a missing step."
+      },
+      {
+        tag: "Case Preposition (Remind)",
+        sentence: '"Hi Raj, I\'m calling to follow up ______ ticket #5102."',
+        options: ["on", "at", "until"],
+        correct: 0,
+        explanation: "Always say 'follow up on + [case/ticket]'."
+      },
+      {
+        tag: "Commitment Adverb",
+        sentence: '"They ______ scheduled the restart for Thursday, so it might still change."',
+        options: ["completely", "tentatively", "urgently"],
+        correct: 1,
+        explanation: "'Tentatively' means planned, not 100% confirmed yet."
+      }
+    ];
+
+    let vocabQuizIdx = 0;
+    let vocabQuizCorrect = 0;
+    let vocabQuizTotal = 0;
+    let vocabQuizAnswered = false;
+
+    function renderVocabQuiz() {
+      const q = vocabQuizQuestions[vocabQuizIdx];
+      vocabQuizAnswered = false;
+      document.getElementById('vocabQuizCounter').innerText = `Question ${vocabQuizIdx + 1} of ${vocabQuizQuestions.length}`;
+      document.getElementById('vocabQuizTopicTag').innerText = q.tag;
+      document.getElementById('vocabQuizSentence').innerText = q.sentence;
+      document.getElementById('vocabQuizFeedback').classList.add('hidden');
+
+      const optsContainer = document.getElementById('vocabQuizOptions');
+      optsContainer.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = "p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-sm font-bold text-slate-200 transition text-center";
+        btn.innerText = opt;
+        btn.onclick = () => checkVocabQuizAnswer(idx, btn);
+        optsContainer.appendChild(btn);
+      });
+    }
+
+    function checkVocabQuizAnswer(selectedIdx, btnEl) {
+      if (vocabQuizAnswered) return;
+      vocabQuizAnswered = true;
+      vocabQuizTotal++;
+
+      const q = vocabQuizQuestions[vocabQuizIdx];
+      const fbBox = document.getElementById('vocabQuizFeedback');
+      const fbText = document.getElementById('vocabQuizFeedbackText');
+
+      if (selectedIdx === q.correct) {
+        vocabQuizCorrect++;
+        playSound('success');
+        btnEl.className = "p-3 rounded-xl bg-emerald-950 border border-emerald-500 text-sm font-bold text-emerald-300 text-center";
+        fbBox.className = "p-3 rounded-xl text-xs font-medium flex items-center justify-between bg-emerald-950/60 border border-emerald-800 text-emerald-300";
+        fbText.innerText = `✓ Correct! ${q.explanation}`;
+      } else {
+        playSound('buzzer');
+        btnEl.className = "p-3 rounded-xl bg-red-950 border border-red-500 text-sm font-bold text-red-300 text-center";
+        fbBox.className = "p-3 rounded-xl text-xs font-medium flex items-center justify-between bg-red-950/60 border border-red-800 text-red-300";
+        fbText.innerText = `✗ Answer: "${q.options[q.correct]}". ${q.explanation}`;
+      }
+
+      document.getElementById('vocabQuizScore').innerText = `${vocabQuizCorrect} / ${vocabQuizTotal}`;
+      fbBox.classList.remove('hidden');
+    }
+
+    function nextVocabQuizQuestion() {
+      playSound('pop');
+      vocabQuizIdx = (vocabQuizIdx + 1) % vocabQuizQuestions.length;
+      renderVocabQuiz();
+    }
+
+    /* ================= TAB 4: COMMITMENT METER ================= */
+    const commitmentCards = [
+      {
+        phrase: '"We should be able to finish by Friday."',
+        level: 2,
+        title: "Level 2: Good Estimate",
+        explanation: "'Should be able to' means likely, but it is NOT a 100% promise.",
+        pindown: 'Ask: "Can you confirm Friday as the final date?"'
+      },
+      {
+        phrase: '"I will send the logs today by 5:00 PM KST."',
+        level: 3,
+        title: "Level 3: Solid Promise",
+        explanation: "'Will' is a direct promise with an exact time and time zone.",
+        pindown: 'Say: "Great, I will check for them at 5:00 PM KST."'
+      },
+      {
+        phrase: '"Tentatively Thursday."',
+        level: 1,
+        title: "Level 1: Weak Guess",
+        explanation: "'Tentatively' means the date can easily change later.",
+        pindown: 'Ask: "What do you need to make Thursday 100% sure?"'
+      },
+      {
+        phrase: '"We expect to have the analysis tomorrow."',
+        level: 1,
+        title: "Level 1: Weak Guess",
+        explanation: "'Expect to' is just a guess. Busy queues can delay it.",
+        pindown: 'Ask: "What exact time tomorrow can you share it?"'
+      },
+      {
+        phrase: '"Raj will restart the server by 11:30 AM."',
+        level: 3,
+        title: "Level 3: Solid Promise",
+        explanation: "Has Who ('Raj'), What ('restart the server'), and When ('by 11:30 AM').",
+        pindown: 'Say: "Perfect, we will test logins at 11:35 AM."'
+      },
+      {
+        phrase: '"We are going to deploy the patch tonight."',
+        level: 3,
+        title: "Level 3: Solid Promise",
+        explanation: "'Going to' shows a plan that is already scheduled.",
+        pindown: 'Ask: "Will users lose access during the patch?"'
+      }
+    ];
+
+    let meterIdx = 0;
+    let meterCorrect = 0;
+    let meterAttempts = 0;
+
+    function renderCommitmentCard() {
+      const card = commitmentCards[meterIdx];
+      document.getElementById('meterCardNum').innerText = `Card ${meterIdx + 1} of ${commitmentCards.length}`;
+      document.getElementById('targetPhrase').innerText = card.phrase;
+      document.getElementById('meterFeedback').classList.add('hidden');
+    }
+
+    function handleCommitmentGuess(userLevel) {
+      const card = commitmentCards[meterIdx];
+      meterAttempts++;
+      const feedback = document.getElementById('meterFeedback');
+      const verdict = document.getElementById('feedbackVerdict');
+      const expl = document.getElementById('feedbackExplanation');
+      const pin = document.getElementById('feedbackPinDown');
+
+      if (userLevel === card.level) {
+        meterCorrect++;
+        playSound('success');
+        verdict.className = "text-xs font-bold font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
+        verdict.innerText = "✓ Correct!";
+      } else {
+        playSound('buzzer');
+        verdict.className = "text-xs font-bold font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30";
+        verdict.innerText = `Not quite (This is ${card.title})`;
+      }
+
+      expl.innerText = card.explanation;
+      pin.innerText = card.pindown;
+      feedback.classList.remove('hidden');
+
+      document.getElementById('meterScore').innerText = `${meterCorrect} / ${meterAttempts}`;
+    }
+
+    function nextCommitmentCard() {
+      playSound('pop');
+      meterIdx = (meterIdx + 1) % commitmentCards.length;
+      renderCommitmentCard();
+    }
+
+    /* ================= TAB 5: GUILT-FREE NO (10 US SCENARIOS) ================= */
+    const allPushbackScenarios = [
+      {
+        id: 1,
+        category: 'colleagues',
+        tag: 'US Business Trip • Los Angeles',
+        sender: 'US Colleague',
+        demand: '"Hey, can you drive me 2 hours in LA traffic to LAX airport this afternoon?"',
+        context: 'You have a big client presentation at 9:00 AM tomorrow. Driving to LAX takes 4 hours round-trip.',
+        beat1: "I understand getting to LAX in heavy traffic is stressful...",
+        beat2: "...however, I must prepare for my 9:00 AM client meeting tomorrow and cannot leave the hotel.",
+        beat3: "I can help you book an Uber right now, or walk you to the airport shuttle bus downstairs.",
+        beat4: "Would that work for you?"
+      },
+      {
+        id: 2,
+        category: 'colleagues',
+        tag: 'US Team Dinner • Chicago',
+        sender: 'US Teammate',
+        demand: '"Our team is going to four bars in downtown Chicago until midnight! Come with us!"',
+        context: 'You are leading an 8:00 AM workshop tomorrow morning and need good sleep.',
+        beat1: "I understand everyone wants to celebrate after a busy project week...",
+        beat2: "...however, I am leading our 8:00 AM workshop tomorrow and need to rest tonight.",
+        beat3: "I can join you for one drink and dinner until 7:30 PM, and then head back to my room.",
+        beat4: "Does that sound good to everyone?"
+      },
+      {
+        id: 3,
+        category: 'personal',
+        tag: 'Airport Favor • California',
+        sender: 'Korean Friend in the US',
+        demand: '"Can you take my extra 50lb bag of electronics on your flight back to Incheon?"',
+        context: 'Airport security rules forbid carrying other people\'s bags, and your ticket has no extra bag allowance.',
+        beat1: "I understand you want to save money on shipping your gear back to Korea...",
+        beat2: "...however, airline security rules strictly forbid checking someone else's bag.",
+        beat3: "I can drive you to the FedEx or DHL office near our hotel tomorrow morning.",
+        beat4: "Would that help you out?"
+      },
+      {
+        id: 4,
+        category: 'colleagues',
+        tag: 'Rental Car • San Jose',
+        sender: 'Coworker on Trip',
+        demand: '"Can I borrow your company rental car this weekend to drive to Las Vegas?"',
+        context: 'Only you are listed on the company car insurance. Another driver is against company policy.',
+        beat1: "I understand you want to visit Las Vegas during our free weekend...",
+        beat2: "...however, company insurance only covers me as the driver for work travel.",
+        beat3: "I can share our LG CNS discount code so you can rent your own car at San Jose airport.",
+        beat4: "Shall I send you that booking link?"
+      },
+      {
+        id: 5,
+        category: 'travel',
+        tag: 'Airbnb Stay • Seattle',
+        sender: 'Airbnb Host',
+        demand: '"Hi! Could you check out at 8:00 AM tomorrow instead of 11:00 AM? My cleaners are busy."',
+        context: 'You have online meetings with Seoul until 10:00 AM and paid until 11:00 AM.',
+        beat1: "I understand your cleaning team has a tight schedule tomorrow morning...",
+        beat2: "...however, I have video calls with Seoul until 10:00 AM and booked until 11:00 AM.",
+        beat3: "I can pack my bags tonight and leave the apartment promptly at 10:15 AM.",
+        beat4: "Would 10:15 AM work for your cleaners?"
+      },
+      {
+        id: 6,
+        category: 'colleagues',
+        tag: 'Weekend Trip • California',
+        sender: 'US Coworker',
+        demand: '"Let\'s go camping in Yosemite this weekend! There is zero phone signal, so we can truly relax!"',
+        context: 'You are on-call for an ERP database cutover this weekend and must stay online.',
+        beat1: "I understand Yosemite is amazing and it would be fun to go with the team...",
+        beat2: "...however, I am on-call for our ERP database cutover this weekend and need strong Wi-Fi.",
+        beat3: "I can join you for dinner on Friday night, or do a short local hike near San Francisco.",
+        beat4: "Could we plan a local dinner instead?"
+      },
+      {
+        id: 7,
+        category: 'personal',
+        tag: 'Dinner Bill • Texas',
+        sender: 'Project Peer',
+        demand: '"I left my company card at the hotel. Can you pay this $1,800 team dinner on your personal card?"',
+        context: 'Your personal credit card has a low overseas limit and cannot cover $1,800.',
+        beat1: "I understand leaving your company card in the room was an accident...",
+        beat2: "...however, my personal card has a strict daily limit and cannot pay $1,800.",
+        beat3: "We can ask the restaurant to split the bill onto the other team members' company cards.",
+        beat4: "Shall I ask the server to split the check?"
+      },
+      {
+        id: 8,
+        category: 'personal',
+        tag: 'Hotel Room • Atlanta',
+        sender: 'Acquaintance in Atlanta',
+        demand: '"Can I store four big suitcases in your hotel room for one month while I move apartments?"',
+        context: 'Your hotel room is small, and hotel rules do not allow storing outside boxes.',
+        beat1: "I understand moving apartments is hard and storage in Atlanta is expensive...",
+        beat2: "...however, my hotel room is very small and hotel rules forbid storing extra luggage.",
+        beat3: "I can help you check prices at the self-storage building two blocks down the street.",
+        beat4: "Would you like to walk over there together?"
+      },
+      {
+        id: 9,
+        category: 'travel',
+        tag: 'Flight Seat • Delta Air Lines',
+        sender: 'Passenger on Plane',
+        demand: '"Excuse me, can we trade seats so I can sit with my friend? You can take my middle seat in the back."',
+        context: 'You paid extra for a front aisle seat to work on your laptop during the 5-hour flight.',
+        beat1: "I understand you want to sit next to your friend during the flight...",
+        beat2: "...however, I paid extra for this aisle seat so I can work on my laptop.",
+        beat3: "You can ask the flight attendant if there are two open seats together in another row.",
+        beat4: "Thank you for understanding."
+      },
+      {
+        id: 10,
+        category: 'travel',
+        tag: 'Hotel Night • New York City',
+        sender: 'Hotel Front Desk',
+        demand: '"Sorry, we need you to pack up and move to a different room right now at 10:30 PM."',
+        context: 'It is 10:30 PM, you are ready for sleep, and you have an 8:00 AM client meeting tomorrow.',
+        beat1: "I understand your team needs to check the water pipes on this floor...",
+        beat2: "...however, it is 10:30 PM, and I have an important 8:00 AM meeting tomorrow.",
+        beat3: "If the room is safe tonight, I can move tomorrow morning at 7:30 AM before my meeting.",
+        beat4: "Can we wait until 7:30 AM to move my room?"
+      }
+    ];
+
+    let currentPushbackList = [...allPushbackScenarios];
+    let pushbackCurrentIndex = 0;
+
+    function filterPushbackScenarios() {
+      const cat = document.getElementById('pushbackCategoryFilter').value;
+      if (cat === 'all') {
+        currentPushbackList = [...allPushbackScenarios];
+      } else {
+        currentPushbackList = allPushbackScenarios.filter(s => s.category === cat);
+      }
+      pushbackCurrentIndex = 0;
+      renderPushbackPillList();
+      renderPushbackUI();
+    }
+
+    function renderPushbackPillList() {
+      const container = document.getElementById('scenarioPillList');
+      container.innerHTML = '';
+      currentPushbackList.forEach((s, idx) => {
+        const btn = document.createElement('button');
+        const isActive = idx === pushbackCurrentIndex;
+        btn.className = `px-3 py-1.5 rounded-xl whitespace-nowrap text-xs font-semibold transition flex items-center gap-1.5 ${
+          isActive 
+            ? 'bg-emerald-600 text-white shadow-md' 
+            : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
+        }`;
+        btn.innerHTML = `<span class="font-mono text-[10px]">#${s.id}</span> <span>${s.sender}</span>`;
+        btn.onclick = () => {
+          playSound('pop');
+          pushbackCurrentIndex = idx;
+          renderPushbackPillList();
+          renderPushbackUI();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderPushbackUI() {
+      if (currentPushbackList.length === 0) return;
+      const data = currentPushbackList[pushbackCurrentIndex];
+
+      document.getElementById('scenarioCounterDisplay').innerText = `Scenario ${pushbackCurrentIndex + 1} of ${currentPushbackList.length}`;
+      document.getElementById('pushScenarioTag').innerText = data.tag;
+      document.getElementById('pushSender').innerText = data.sender;
+      document.getElementById('pushDemandText').innerText = data.demand;
+      document.getElementById('pushConstraintContext').innerText = data.context;
+      document.getElementById('pushBeat1').innerText = `"${data.beat1}"`;
+      document.getElementById('pushBeat2').innerText = `"${data.beat2}"`;
+      document.getElementById('pushBeat3').innerText = `"${data.beat3}"`;
+      document.getElementById('pushBeat4').innerText = `"${data.beat4}"`;
+    }
+
+    function nextPushbackScenario() {
+      playSound('pop');
+      pushbackCurrentIndex = (pushbackCurrentIndex + 1) % currentPushbackList.length;
+      renderPushbackPillList();
+      renderPushbackUI();
+    }
+
+    function copyCurrentPushback() {
+      const data = currentPushbackList[pushbackCurrentIndex];
+      const fullText = `${data.beat1} ${data.beat2} ${data.beat3} ${data.beat4}`;
+      copyTextToClipboard(fullText);
+      playSound('success');
+      showToast('Push-back script copied!');
+    }
+
+    /* ================= TAB 6: PAIR ROLE-PLAY ARENA (3 FULL SCENARIOS) ================= */
+    const roleplayScenarios = [
+      {
+        roleAContext: "You opened Case #4471 (DB trace analysis) on Monday at 10:00 AM KST. No reply for 3 days.",
+        roleAImpact: "Order entry latency is 8 seconds (normal is 2 seconds). Month-end closing starts Thursday.",
+        roleAGoal: "Raise priority to High, and get the DB trace analysis by Wednesday 12:00 PM KST (8:30 AM IST).",
+        roleAConfirm: "\"So to confirm: you will share the DB trace analysis by 12:00 PM tomorrow KST, and I'll send the logs by 5 PM today. Right?\"",
+        roleBContext: "You have a big backlog this week (150+ tickets). Case #4471 is currently Medium priority.",
+        roleBPushback: "Tell Role A: \"We need the application logs within 1 hour before we can start the DB trace analysis.\"",
+        roleBFlexibility: "If Role A promises to send logs today by 5:00 PM KST, agree to raise priority to High and finish by 12:00 PM KST tomorrow.",
+        roleBAgree: "\"8:30 AM India time works for me. Send the logs by 5 PM KST, and I'll share the analysis tomorrow at noon KST.\""
+      },
+      {
+        roleAContext: "You opened Case #5102 (SAP API / payment gateway error) 4 days ago. Status is still 'In Process'.",
+        roleAImpact: "Deployment from sandbox to the production environment is blocked. Our go-live is this Friday.",
+        roleAGoal: "Get the API gateway checked today, and keep the system restart after Korean business hours (after 7:00 PM KST).",
+        roleAConfirm: "\"So to confirm: you will check the API logs by 4:00 PM KST, and we will restart the gateway at 7:30 PM KST. Right?\"",
+        roleBContext: "Case #5102 is marked as Low priority in your queue. You think it is just a minor test issue.",
+        roleBPushback: "Tell Role A: \"This looks like a Low priority ticket. Also, we need to restart the production server right now at 2:00 PM KST.\"",
+        roleBFlexibility: "If Role A explains the Friday go-live impact and pushes back politely on the 2:00 PM restart, agree to restart at 7:30 PM KST (4:00 PM IST).",
+        roleBAgree: "\"I see the impact on Friday's go-live. I'll check the logs now and join your restart at 7:30 PM KST (4:00 PM IST).\""
+      },
+      {
+        roleAContext: "You submitted Case #5890 last Friday to renew an expiring SSO security certificate.",
+        roleAImpact: "The SSO certificate expires tomorrow at 6:00 PM KST. It will lock out 400 warehouse users.",
+        roleAGoal: "Escalate the ticket today and confirm deployment before tomorrow 2:00 PM KST (10:30 AM IST).",
+        roleAConfirm: "\"So to confirm: your lead will approve Case #5890 today, and you will deploy the SSO certificate by 2:00 PM KST tomorrow. Right?\"",
+        roleBContext: "Your security team has a huge backlog and normally takes 5 business days for certificate requests.",
+        roleBPushback: "Tell Role A: \"Our normal turnaround is 5 days. We have a big backlog, so we can only do this next Monday.\"",
+        roleBFlexibility: "If Role A states that 400 warehouse users will be locked out tomorrow, agree to escalate to your lead and deploy by 2:00 PM KST tomorrow.",
+        roleBAgree: "\"If 400 warehouse users will lose access, we must expedite this. I'll escalate it now and deploy by 2:00 PM KST (10:30 AM IST) tomorrow.\""
+      }
+    ];
+
+    function selectRoleplayScenario(index) {
+      playSound('pop');
+      const s = roleplayScenarios[index];
+
+      // Update button active styling
+      document.querySelectorAll('.rp-scenario-btn').forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = "rp-scenario-btn p-4 rounded-2xl bg-lg-red text-white border border-lg-red text-left transition shadow-lg";
+        } else {
+          btn.className = "rp-scenario-btn p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 text-left transition";
+        }
+      });
+
+      // Populate Role A & Role B cards
+      document.getElementById('rpRoleAContext').innerText = s.roleAContext;
+      document.getElementById('rpRoleAImpact').innerText = s.roleAImpact;
+      document.getElementById('rpRoleAGoal').innerText = s.roleAGoal;
+      document.getElementById('rpRoleAConfirm').innerText = s.roleAConfirm;
+
+      document.getElementById('rpRoleBContext').innerText = s.roleBContext;
+      document.getElementById('rpRoleBPushback').innerText = s.roleBPushback;
+      document.getElementById('rpRoleBFlexibility').innerText = s.roleBFlexibility;
+      document.getElementById('rpRoleBAgree').innerText = s.roleBAgree;
+
+      resetCallTimer();
+    }
+
+    let callTimerInterval = null;
+    let callTimeLeft = 180; // 3 minutes
+    let callTimerRunning = false;
+
+    function toggleCallTimer() {
+      initAudio();
+      const icon = document.getElementById('callTimerIcon');
+      const btn = document.getElementById('callTimerToggleBtn');
+
+      if (callTimerRunning) {
+        clearInterval(callTimerInterval);
+        callTimerRunning = false;
+        icon.className = 'fa-solid fa-play';
+        btn.className = 'w-7 h-7 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs flex items-center justify-center transition';
+      } else {
+        callTimerRunning = true;
+        icon.className = 'fa-solid fa-pause';
+        btn.className = 'w-7 h-7 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs flex items-center justify-center transition';
+        playSound('pop');
+
+        callTimerInterval = setInterval(() => {
+          if (callTimeLeft > 0) {
+            callTimeLeft--;
+            updateCallTimerDisplay();
+          } else {
+            clearInterval(callTimerInterval);
+            callTimerRunning = false;
+            icon.className = 'fa-solid fa-play';
+            btn.className = 'w-7 h-7 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs flex items-center justify-center transition';
+            playSound('buzzer');
+            showToast('Time is up! Confirm Who, What, and When!', 'fa-bell text-amber-400');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetCallTimer() {
+      clearInterval(callTimerInterval);
+      callTimerRunning = false;
+      callTimeLeft = 180;
+      updateCallTimerDisplay();
+      const icon = document.getElementById('callTimerIcon');
+      const btn = document.getElementById('callTimerToggleBtn');
+      if (icon) icon.className = 'fa-solid fa-play';
+      if (btn) btn.className = 'w-7 h-7 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs flex items-center justify-center transition';
+    }
+
+    function updateCallTimerDisplay() {
+      const minutes = Math.floor(callTimeLeft / 60);
+      const seconds = callTimeLeft % 60;
+      const disp = document.getElementById('callTimerDisplay');
+      if (disp) {
+        disp.innerText = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      }
+    }
+
+    /* ================= TAB 7: 15-SECOND HOT SEAT ================= */
+    const hotseatScenarios = [
+      {
+        tag: "Emergency 1 of 5",
+        title: '"Batch jobs failed at 6:00 AM. Our warehouse in Poland cannot ship orders."',
+        hint: "Goal: Call Bangalore support -> Ask for immediate check -> Deadline: 2:00 PM KST."
+      },
+      {
+        tag: "Emergency 2 of 5",
+        title: '"The QA server crashed 3 hours before client testing in Germany."',
+        hint: "Goal: Call Cloud support -> Request a database restore -> Deadline: 1:00 PM KST."
+      },
+      {
+        tag: "Emergency 3 of 5",
+        title: '"The SSO certificate expired. 1,500 sales users cannot log into the portal."',
+        hint: "Goal: Call Security Ops -> Escalate to Very High -> Deadline: Within 30 minutes."
+      },
+      {
+        tag: "Emergency 4 of 5",
+        title: '"SAP invoice sync is stuck with 40,000 pending orders in the queue."',
+        hint: "Goal: Call Basis Lead -> Raise priority to High -> Deadline: By 5:00 PM KST today."
+      },
+      {
+        tag: "Emergency 5 of 5",
+        title: '"A slow DB query is locking inventory tables across 6 US warehouses."',
+        hint: "Goal: Call DBA team -> Ask to stop the query -> Deadline: Within 10 minutes."
+      }
+    ];
+
+    let hotseatIdx = 0;
+    let hotseatInterval = null;
+    let hotseatTimeLeft = 15;
+    let hotseatRunning = false;
+
+    function randomizeHotseatScenario() {
+      playSound('pop');
+      hotseatIdx = (hotseatIdx + 1) % hotseatScenarios.length;
+      const s = hotseatScenarios[hotseatIdx];
+      document.getElementById('hotseatTag').innerText = s.tag;
+      document.getElementById('hotseatTitle').innerText = s.title;
+      document.getElementById('hotseatHint').innerText = s.hint;
+      resetHotseatTimer();
+    }
+
+    function startHotseatTimer() {
+      initAudio();
+      if (hotseatRunning) return;
+      hotseatRunning = true;
+      hotseatTimeLeft = 15;
+      document.getElementById('hotseatTimerDisplay').innerText = hotseatTimeLeft;
+      document.getElementById('hotseatTimerDisplay').className = "text-7xl sm:text-8xl font-black font-mono text-emerald-400 tracking-widest my-2";
+      playSound('pop');
+
+      hotseatInterval = setInterval(() => {
+        hotseatTimeLeft--;
+        const disp = document.getElementById('hotseatTimerDisplay');
+        disp.innerText = hotseatTimeLeft;
+
+        if (hotseatTimeLeft <= 5 && hotseatTimeLeft > 0) {
+          disp.className = "text-7xl sm:text-8xl font-black font-mono text-red-500 animate-pulse tracking-widest my-2";
+          playSound('pop');
+        } else if (hotseatTimeLeft <= 0) {
+          clearInterval(hotseatInterval);
+          hotseatRunning = false;
+          disp.className = "text-7xl sm:text-8xl font-black font-mono text-red-600 tracking-widest my-2";
+          playSound('buzzer');
+          showToast('Time is up! Did you say all 4 RIRD lines?', 'fa-fire text-amber-500');
+        }
+      }, 1000);
+    }
+
+    function resetHotseatTimer() {
+      clearInterval(hotseatInterval);
+      hotseatRunning = false;
+      hotseatTimeLeft = 15;
+      const disp = document.getElementById('hotseatTimerDisplay');
+      disp.innerText = "15";
+      disp.className = "text-7xl sm:text-8xl font-black font-mono text-white tracking-widest my-2";
+    }
+
+    /* ================= TAB 8: DESK CLOCKS & DUAL CALCULATOR ================= */
+    function updateWorldClocks() {
+      const now = new Date();
+      const kstFormatter = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Seoul',
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hour12: false
+      });
+      const istFormatter = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hour12: false
+      });
+
+      const elKst = document.getElementById('clockKST');
+      const elIst = document.getElementById('clockIST');
+      if (elKst) elKst.innerText = kstFormatter.format(now);
+      if (elIst) elIst.innerText = istFormatter.format(now);
+    }
+
+    function convertKstToIst() {
+      const picker = document.getElementById('kstTimePicker');
+      if (!picker) return;
+      const [hStr, mStr] = picker.value.split(':');
+      let hours = parseInt(hStr, 10);
+      let minutes = parseInt(mStr, 10);
+
+      let totalMins = hours * 60 + minutes - 210;
+      if (totalMins < 0) totalMins += 24 * 60;
+
+      const istHours = Math.floor(totalMins / 60);
+      const istMins = totalMins % 60;
+
+      const period = istHours >= 12 ? 'PM' : 'AM';
+      const displayHours = istHours % 12 === 0 ? 12 : istHours % 12;
+      const displayMins = String(istMins).padStart(2, '0');
+
+      const resultText = `${String(displayHours).padStart(2, '0')}:${displayMins} ${period} IST`;
+      document.getElementById('calcIstResult').innerText = resultText;
+    }
+
+    function copyDualTimeText() {
+      const kstTime = document.getElementById('kstTimePicker').value;
+      const istText = document.getElementById('calcIstResult').innerText;
+      const textToCopy = `Needed by: ${kstTime} KST (${istText}).`;
+      copyTextToClipboard(textToCopy);
+      playSound('success');
+      showToast(`Copied: "${textToCopy}"`);
+    }
+
+    /* ================= APP STARTUP ================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      setRirdDomain('casual');
+      setVocabCategory('expressions');
+      renderVocabQuiz();
+      renderCommitmentCard();
+      renderPushbackPillList();
+      renderPushbackUI();
+      selectRoleplayScenario(0);
+      updateWorldClocks();
+      setInterval(updateWorldClocks, 1000);
+      convertKstToIst();
+    });
+  </script>
+</body>
+</html>
