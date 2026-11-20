@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LG CNS · Day 6: Urgent Incident Call</title>
+  <!-- Google Fonts: Inter for crisp corporate presentation legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lgred: '#A50034',
+            lgdark: '#820029',
+            lgblush: '#FDF2F5',
+            daily: '#0F766E',
+            dailydark: '#115E59',
+            dailymint: '#F0FDFA',
+            surface: '#F4F5F7',
+            ink: '#1A1D24',
+            muted: '#4A5568',
+            borderline: '#E2E8F0'
+          },
+          fontFamily: {
+            sans: ['Inter', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F4F5F7;
+      color: #1A1D24;
+      font-family: 'Inter', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .script-blur {
+      filter: blur(7px);
+      user-select: none;
+      transition: filter 0.25s ease;
+    }
+    .script-clear {
+      filter: blur(0);
+      transition: filter 0.25s ease;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view {
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- PERSISTENT TOP HEADER                                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white border-b border-borderline shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left: LG CNS / Carrot Global Branding & Title -->
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 bg-lgred text-white px-3 py-1.5 rounded-lg font-extrabold text-sm tracking-tight shadow-sm">
+          <span>LG CNS</span>
+          <span class="opacity-50 font-normal">|</span>
+          <span class="font-semibold text-xs tracking-wide opacity-95">CARROT GLOBAL</span>
+        </div>
+        <div class="hidden sm:block h-6 w-px bg-borderline"></div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-sm sm:text-base font-extrabold text-ink tracking-tight">LG CNS · Day 6: Urgent Incident Call</h1>
+            <span class="hidden md:inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-dailymint text-daily border border-teal-200">
+              Work + Daily Life Edition
+            </span>
+          </div>
+          <p class="text-xs text-muted hidden md:block">ERP Solution Service Center Global Meeting · Whole-Group Speaking (4–6 Students)</p>
+        </div>
+      </div>
+
+      <!-- Right: Support / Challenge Mode Toggle & Phrase Card Button -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="inline-flex items-center bg-surface border border-borderline rounded-xl p-1" role="group" aria-label="Level Scaffolding Mode">
+          <button
+            id="btn-mode-support"
+            onclick="setMode('support')"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5"
+          >
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>Support Mode <span class="hidden sm:inline font-normal opacity-80">· Low Int.</span></span>
+          </button>
+          <button
+            id="btn-mode-challenge"
+            onclick="setMode('challenge')"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5"
+          >
+            <span class="w-2 h-2 rounded-full bg-lgred"></span>
+            <span>Challenge Mode <span class="hidden sm:inline font-normal opacity-80">· High Int.</span></span>
+          </button>
+        </div>
+
+        <button
+          onclick="togglePhraseModal(true)"
+          class="px-3.5 py-2 rounded-xl bg-ink hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm flex items-center gap-2"
+        >
+          <svg class="w-4 h-4 text-rose-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>Phrase Card</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PERSISTENT 9-STEP NAVIGATION BAR                                    -->
+    <!-- =================================================================== -->
+    <nav class="bg-surface border-t border-borderline" aria-label="Lesson Sections">
+      <div id="nav-bar" class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <!-- Populated dynamically -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT WORKSPACE                                                -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div id="app-content" class="animate-view">
+      <!-- Active section rendered dynamically -->
+    </div>
+
+    <!-- Bottom Previous / Next Controls -->
+    <div class="mt-10 pt-6 border-t border-borderline flex items-center justify-between gap-4">
+      <button
+        id="btn-prev-part"
+        onclick="navigatePart(-1)"
+        class="px-5 py-3 rounded-xl bg-white border border-borderline text-ink font-semibold text-sm hover:bg-surface transition-colors flex items-center gap-2 shadow-sm disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span id="prev-label">Previous</span>
+      </button>
+
+      <div id="bottom-progress-text" class="text-xs sm:text-sm font-semibold text-muted hidden sm:block">
+        Part 01 of 09
+      </div>
+
+      <button
+        id="btn-next-part"
+        onclick="navigatePart(1)"
+        class="px-5 py-3 rounded-xl bg-lgred hover:bg-lgdark text-white font-semibold text-sm transition-colors flex items-center gap-2 shadow-sm disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        <span id="next-label">Next</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- DAY 6 PHRASE CARD MODAL OVERLAY                                       -->
+  <!-- ===================================================================== -->
+  <div
+    id="phrase-modal"
+    class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
+    onclick="if(event.target === this) togglePhraseModal(false)"
+  >
+    <div class="bg-white rounded-2xl border border-borderline shadow-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 animate-view">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-borderline">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-lgred bg-lgblush px-2.5 py-1 rounded-md">DESK REFERENCE · 15 PHRASES</span>
+          <h2 class="text-2xl font-extrabold text-ink mt-2">Day 6 Phrase Card</h2>
+          <p class="text-sm text-muted mt-0.5">Works for both urgent ERP outages and weekend disasters. Read aloud before speaking.</p>
+        </div>
+        <button
+          onclick="togglePhraseModal(false)"
+          class="p-2 rounded-xl bg-surface hover:bg-borderline text-ink transition-colors"
+          aria-label="Close Phrase Card"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-phrase-grid" class="mt-6"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & LOGIC                                              -->
+  <!-- ===================================================================== -->
+  <script>
+    /* =====================================================================
+     * 1. LESSON DATA (LG CNS Day 6 PDF + Fun Daily Life Parallels)
+     * ===================================================================== */
+    const PARTS = [
+      { id: 1, code: '01', label: 'Overview', fullTitle: 'Overview & Mission Share', duration: '7 min', format: 'Round-Robin Chain' },
+      { id: 2, code: '02', label: 'Essentials', fullTitle: 'Meeting Essentials', duration: '8 min', format: 'Table Read & 5-Step Relay' },
+      { id: 3, code: '03', label: 'Strategies', fullTitle: 'Key Strategies', duration: '10 min', format: '6-Step Relay & Ladder Cold-Call' },
+      { id: 4, code: '04', label: 'Expressions', fullTitle: 'Key Expressions', duration: '10 min', format: 'Pass-the-Mic Upgrade' },
+      { id: 5, code: '05', label: 'Words', fullTitle: 'Word Network', duration: '5 min', format: 'Outage Story Chain' },
+      { id: 6, code: '06', label: 'Drill #1', fullTitle: 'Practice Drill #1', duration: '15 min', format: 'Hot-Seat & Rotating Recap' },
+      { id: 7, code: '07', label: 'Real-world', fullTitle: 'Real-world Strategies', duration: '10 min', format: 'Table Read & Curveball Hot-Seat' },
+      { id: 8, code: '08', label: 'Drill #2', fullTitle: 'Fishbowl Incident Simulation', duration: '20 min', format: 'Whole-Group Fishbowl' },
+      { id: 9, code: '09', label: 'Wrap-up', fullTitle: 'Wrap-up & Mission', duration: '5 min', format: 'Roundtable Checkout' }
+    ];
+
+    const DAY5_LINES = [
+      { num: '01', tag: 'Remind', text: 'I\'m following up on ____.' },
+      { num: '02', tag: 'Impact', text: 'This is affecting ____.' },
+      { num: '03', tag: 'Request', text: 'Could you ____ by ____ KST?' },
+      { num: '04', tag: 'Raise', text: 'Given the impact, could we raise this to High?' },
+      { num: '05', tag: 'Confirm', text: 'So, to confirm: ____ will ____ by ____.' }
+    ];
+
+    // Part 1: 6 Backup Mini-Case Cards (3 WORK + 3 DAILY LIFE)
+    const BACKUP_CASES = [
+      {
+        id: 1, domain: 'work', title: 'Delayed SAP Patch Approval', ref: 'INC-4012',
+        impact: 'QA testing for 15 consultants is completely blocked',
+        ask: 'approve the SAP patch transport', deadline: '14:00 KST',
+        starter: 'I\'m following up on INC-4012. This is affecting our QA team—15 consultants are blocked. Could you approve the SAP patch by 14:00 KST?'
+      },
+      {
+        id: 2, domain: 'daily', title: 'Jeju Weekend Airbnb Not Booked', ref: 'TRIP-01',
+        impact: 'All the ocean-view houses for our 5 friends are selling out fast',
+        ask: 'confirm the reservation and send the link', deadline: '7:00 PM tonight',
+        starter: 'I\'m following up on the Jeju Airbnb. This is affecting our whole weekend trip—good places are selling out. Could you book it by 7:00 PM tonight?'
+      },
+      {
+        id: 3, domain: 'work', title: 'Missing Vendor Invoice', ref: 'FIN-208',
+        impact: 'Finance cannot close the month-end books on time',
+        ask: 're-send the signed vendor invoice', deadline: '11:30 KST',
+        starter: 'I\'m following up on the missing vendor invoice. This is blocking month-end close for Finance. Could you re-send it by 11:30 KST?'
+      },
+      {
+        id: 4, domain: 'daily', title: 'Leaking Kitchen Sink Plumber', ref: 'HOME-02',
+        impact: 'Water is dripping into the cabinet and we can\'t wash dishes',
+        ask: 'confirm what time you can visit today', deadline: '3:00 PM',
+        starter: 'I\'m following up on our leaking kitchen sink. We can\'t use the kitchen properly right now. Could you confirm your visit time by 3:00 PM?'
+      },
+      {
+        id: 5, domain: 'work', title: 'Slow Overnight Sales Batch', ref: 'INC-4142',
+        impact: 'Regional directors don\'t have their morning sales dashboard',
+        ask: 'check the batch runtime logs', deadline: '10:30 KST',
+        starter: 'I\'m following up on the slow overnight sales batch. Directors are missing their morning dashboard. Could you check the logs by 10:30 KST?'
+      },
+      {
+        id: 6, domain: 'daily', title: 'Fragile Package at Wrong Building', ref: 'DEL-904',
+        impact: 'A fragile birthday gift is sitting outside Building 108 in the rain',
+        ask: 'move it to Building 103 or call me back', deadline: '6:00 PM',
+        starter: 'I\'m following up on my fragile package. It was left at Building 108 in the rain. Could you move it to Building 103 by 6:00 PM?'
+      }
+    ];
+
+    // Part 2: Wall of Detail (Work vs Daily Life)
+    const WALL_CASES = {
+      work: {
+        domain: 'work',
+        title: 'The Wall of Detail (Production DB Outage)',
+        meta: 'Monday 08:40 KST · Minsu (Ops Lead) & Raj (Global Support)',
+        context: 'The production DB did not start after weekend maintenance. Raj joins the call.',
+        lines: [
+          { speaker: 'Raj', role: 'B', text: 'Hi Minsu, I\'ve just joined. What\'s going on?' },
+          { speaker: 'Minsu', role: 'A', text: 'So, the maintenance finished Sunday at 11, then we tried to start the DB at 7, and the log shows error 4031, then we checked the disk, and the disk is fine, and memory...' },
+          { speaker: 'Raj', role: 'B', text: 'Okay... is the system down for users?' },
+          { speaker: 'Minsu', role: 'A', text: 'Yes, yes. Sorry. I think maybe the memory or the parameter, or the disk.' },
+          { speaker: 'Raj', role: 'B', text: 'Right. What do you need from us?' }
+        ],
+        result: 'Ten minutes were spent on log details. Nobody said that 300 users could not log in, or asked Raj for anything specific.',
+        missing: [
+          { id: 1, label: 'Business Impact', detail: '300 users cannot log in and order entry is completely stopped.' },
+          { id: 2, label: 'Priority / Severity', detail: 'Why this is logged as Very High priority.' },
+          { id: 3, label: 'Confirmed vs. Guess', detail: 'Disk is confirmed fine; memory setting is only a hypothesis.' },
+          { id: 4, label: 'Specific Action Request', detail: 'Asking Raj\'s team to check the startup trace right now.' },
+          { id: 5, label: 'Update Rhythm', detail: 'Agreeing on a 30-minute update schedule with time zone.' }
+        ],
+        relay60: [
+          { time: '0–10 sec', step: 'Situation', line: 'The production DB will not start.', role: 'Student 1' },
+          { time: '10–20 sec', step: 'Impact', line: 'About 300 users cannot log in; order entry is stopped.', role: 'Student 2' },
+          { time: '20–40 sec', step: 'What we know', line: 'Error 4031 at startup. Disk is fine.', role: 'Student 3' },
+          { time: '40–50 sec', step: 'Action', line: 'We need your team to check the startup trace now.', role: 'Student 4' },
+          { time: '50–60 sec', step: 'Update', line: 'Let\'s update every 30 minutes.', role: 'Student 5 (+6 confirms)' }
+        ]
+      },
+      daily: {
+        domain: 'daily',
+        title: 'The Monday Coffee Crisis (Wall of Detail)',
+        meta: 'Monday 08:40 AM · Minji (Office Kitchen) & Kevin (Walking to Work)',
+        context: 'The office espresso machine died right before the 9 AM team meeting. Kevin calls from downstairs.',
+        lines: [
+          { speaker: 'Kevin', role: 'B', text: 'Hey Minji, I\'m just walking past Mega Coffee. What\'s going on?' },
+          { speaker: 'Minji', role: 'A', text: 'So, I filled the water tank at 8:15, and then I noticed we got the new Ethiopian beans on Friday, and the power cord was slightly bent behind the fridge, and the green light blinked twice...' },
+          { speaker: 'Kevin', role: 'B', text: 'Wait... does the coffee machine work or not?' },
+          { speaker: 'Minji', role: 'A', text: 'No, no! Sorry. I think maybe the filter, or the beans, or the wall outlet.' },
+          { speaker: 'Kevin', role: 'B', text: 'Okay... so what do you need me to do?' }
+        ],
+        result: 'Kevin already walked past the café! Nobody told him 4 sleepy teammates have zero caffeine and he needs to buy iced Americanos right now.',
+        missing: [
+          { id: 1, label: 'Human Impact', detail: '4 teammates are half-asleep before a 9:00 AM client presentation.' },
+          { id: 2, label: 'Urgency', detail: 'Kevin is literally passing the café right now—this can\'t wait.' },
+          { id: 3, label: 'Confirmed vs. Guess', detail: 'Power cord is confirmed plugged in; maybe the water pump is jammed.' },
+          { id: 4, label: 'Specific Action Request', detail: 'Asking Kevin to grab 4 iced Americanos immediately.' },
+          { id: 5, label: 'Update Rhythm', detail: 'Agreeing to text in 5 minutes when he\'s in the elevator.' }
+        ],
+        relay60: [
+          { time: '0–10 sec', step: 'Situation', line: 'The office coffee machine won\'t turn on.', role: 'Student 1' },
+          { time: '10–20 sec', step: 'Impact', line: 'Four of us have zero caffeine before our 9 AM client meeting.', role: 'Student 2' },
+          { time: '20–40 sec', step: 'What we know', line: 'The red light blinks twice. We checked the outlet—power is fine.', role: 'Student 3' },
+          { time: '40–50 sec', step: 'Action', line: 'Could you grab four iced Americanos on your way up right now?', role: 'Student 4' },
+          { time: '50–60 sec', step: 'Update', line: 'Text me in 5 minutes when you\'re in the elevator.', role: 'Student 5 (+6 confirms)' }
+        ]
+      }
+    };
+
+    // Part 3: SIIA + Cause + Update (Work vs Daily Life)
+    const SIIA_SETS = {
+      work: [
+        { num: '01', name: 'Situation', prompt: 'What is down', example: 'The production DB will not start.' },
+        { num: '02', name: 'Symptoms', prompt: 'What you see', example: 'Startup stops with error 4031.' },
+        { num: '03', name: 'Impact', prompt: 'Who is affected', example: 'Around 300 users cannot log in.' },
+        { num: '04', name: 'Possible cause', prompt: 'Your best hypothesis', example: 'It might be the memory setting changed on Sunday.' },
+        { num: '05', name: 'Action', prompt: 'What you need now', example: 'Could your team check the startup trace?' },
+        { num: '06', name: 'Update', prompt: 'When you talk next', example: 'Let\'s update at 09:30 Korea time.' }
+      ],
+      daily: [
+        { num: '01', name: 'Situation', prompt: 'What is down', example: 'Our apartment boiler won\'t start.' },
+        { num: '02', name: 'Symptoms', prompt: 'What you see', example: 'The control panel flashes Error 03 and it\'s -10°C outside.' },
+        { num: '03', name: 'Impact', prompt: 'Who is affected', example: 'The whole family has no hot water or floor heating.' },
+        { num: '04', name: 'Possible cause', prompt: 'Your best hypothesis', example: 'It might be a frozen water pipe on the balcony.' },
+        { num: '05', name: 'Action', prompt: 'What you need now', example: 'Could you call the 24-hour repair center right now?' },
+        { num: '06', name: 'Update', prompt: 'When you talk next', example: 'Let\'s touch base at 8:00 PM after they give us an ETA.' }
+      ]
+    };
+
+    const CERTAINTY_RUNGS = [
+      {
+        level: 4, label: 'Confirmed', stem: 'We have confirmed that ...',
+        meaning: 'You checked it directly and have proof.',
+        workEx: 'We\'ve confirmed the disk is fine.',
+        dailyEx: 'We\'ve confirmed the fridge is plugged in.',
+        badgeColor: 'bg-emerald-600'
+      },
+      {
+        level: 3, label: 'Likely', stem: 'It looks like ...',
+        meaning: 'Strong evidence points here, not yet 100% proven.',
+        workEx: 'It looks like the memory setting we changed on Sunday.',
+        dailyEx: 'It looks like the delivery app glitched again.',
+        badgeColor: 'bg-blue-600'
+      },
+      {
+        level: 2, label: 'Possible', stem: 'It might be ...',
+        meaning: 'One of several open hypotheses.',
+        workEx: 'It might be the parameter or the patch.',
+        dailyEx: 'It might be the router or the building internet.',
+        badgeColor: 'bg-amber-500'
+      },
+      {
+        level: 1, label: 'Unknown', stem: 'We don\'t know yet whether ...',
+        meaning: 'No evidence either way — nobody has checked yet.',
+        workEx: 'We don\'t know yet whether it\'s the network.',
+        dailyEx: 'We don\'t know yet whether the restaurant is open.',
+        badgeColor: 'bg-slate-500'
+      }
+    ];
+
+    // Part 4: Key Expressions (PDF Core + Upgrade + Daily Life Twist)
+    const EXPRESSIONS_DATA = {
+      state: {
+        title: 'Describing System State',
+        keySentence: 'The DB won\'t start.',
+        note: '"won\'t" for repeated failure — shorter and clearer than "is not starting". Works for cars, boilers, and Wi-Fi too!',
+        tip: 'Add the timestamp: "as of 09:10".',
+        rows: [
+          { label: 'Down', core: 'The DB is down.', upgrade: 'The production DB is unavailable.', daily: 'The apartment Wi-Fi is completely down.' },
+          { label: 'Won\'t start', core: 'The DB won\'t start.', upgrade: 'The DB fails to start after maintenance.', daily: 'My car won\'t start in the parking garage.' },
+          { label: 'Hanging', core: 'The startup is stuck.', upgrade: 'The startup hangs at the same step every time.', daily: 'The washing machine is stuck on the spin cycle.' },
+          { label: 'Partial', core: 'Some users can\'t log in.', upgrade: 'We\'re running in a degraded state.', daily: 'We\'re in a degraded state—the microwave works, but the stove doesn\'t.' },
+          { label: 'Back', core: 'The DB is up again.', upgrade: 'Service has been restored as of 10:15.', daily: 'Hot water has been restored as of 8:30 PM!' }
+        ]
+      },
+      certainty: {
+        title: 'Speculating Carefully',
+        keySentence: 'It might be the memory setting.',
+        note: 'A hypothesis is only useful with a next check. Pair every "might be" with "to confirm, we\'ll...".',
+        tip: '"rule out" is recycled from Day 2.',
+        rows: [
+          { label: 'Likely', core: 'It looks like ...', upgrade: 'Everything points to ...', daily: 'Everything points to a dead car battery.' },
+          { label: 'Possible', core: 'It might be ...', upgrade: 'We can\'t rule out ...', daily: 'We can\'t rule out a bad HDMI cable.' },
+          { label: 'Ruled out', core: 'It isn\'t ...', upgrade: 'We\'ve ruled out ...', daily: 'We\'ve ruled out the power strip—my phone charges fine.' },
+          { label: 'Unknown', core: 'We don\'t know yet.', upgrade: 'We haven\'t been able to confirm yet.', daily: 'We haven\'t been able to confirm yet if the café is open.' },
+          { label: 'Next check', core: 'We\'ll check ...', upgrade: 'To confirm, we need to check ...', daily: 'To confirm, we need to check the breaker box in the hallway.' }
+        ]
+      },
+      urgency: {
+        title: 'Urgency & Updates',
+        keySentence: 'Let\'s update every 30 minutes.',
+        note: 'Whoever sets the next update time controls the pace of the call. Say it early.',
+        tip: 'Very High priority always needs a clear reason.',
+        rows: [
+          { label: 'Justify priority', core: 'This is Very High: production is down.', upgrade: 'We logged it as Very High because production is down.', daily: 'This is urgent: our flight boards in 50 minutes!' },
+          { label: 'Urgent request', core: 'We need this now.', upgrade: 'We need someone on this immediately.', daily: 'We need a plumber here immediately.' },
+          { label: 'Push gently', core: 'Is there any progress?', upgrade: 'Where are we on the trace analysis?', daily: 'Where are we on the pizza delivery?' },
+          { label: 'Set updates', core: 'Let\'s update every 30 minutes.', upgrade: 'Let\'s touch base again at 09:30 KST.', daily: 'Let\'s touch base at 7 PM before we order chicken.' },
+          { label: 'Give an update', core: 'As of 09:30, ...', upgrade: 'Quick update: as of 09:30, ...', daily: 'Quick update: as of 6:15, I\'m finally on the subway.' }
+        ]
+      }
+    };
+
+    // Part 5: 16-Word Network with Work + Daily Life Examples
+    const INCIDENT_WORDS = [
+      { word: 'outage', def: 'A period when service is down', work: 'The outage started at 07:05.', daily: 'Our neighborhood had a 2-hour power outage last night.' },
+      { word: 'root cause', def: 'The underlying reason', work: 'We haven\'t found the root cause yet.', daily: 'The root cause of the burnt dinner was a broken oven timer.' },
+      { word: 'failover', def: 'Switch to a backup system', work: 'Can we fail over to the standby DB?', daily: 'The sushi place is closed—let\'s fail over to our backup ramen shop!' },
+      { word: 'roll back', def: 'Undo a recent change', work: 'Let\'s roll back Sunday\'s memory change.', daily: 'I hate this phone update—I wish I could roll it back.' },
+      { word: 'workaround', def: 'Temporary way to keep working', work: 'Users can export to Excel as a workaround.', daily: 'I\'m using my phone hotspot as a workaround because Wi-Fi died.' },
+      { word: 'restore', def: 'Bring service back', work: 'Our priority is to restore service first.', daily: 'The technician restored our internet 5 minutes before kickoff.' },
+      { word: 'recover', def: 'Return to normal', work: 'The DB recovered right after the restart.', daily: 'Traffic finally recovered after the rain stopped.' },
+      { word: 'downtime', def: 'Time unavailable', work: 'Total downtime was three hours.', daily: 'The elevator was out of service—three hours of downtime on the 18th floor!' }
+    ];
+
+    const UPDATE_WORDS = [
+      { word: 'as of', def: 'At this moment in time', work: 'As of 09:30, the DB is still down.', daily: 'As of 7:10 PM, nobody has reached the restaurant yet.' },
+      { word: 'ongoing', def: 'Still happening', work: 'The trace investigation is ongoing.', daily: 'My battle with this IKEA bookshelf is still ongoing.' },
+      { word: 'ETA', def: 'Expected time of arrival', work: 'What\'s the ETA for the fix?', daily: 'What\'s your ETA? We\'re already sitting at the table!' },
+      { word: 'touch base', def: 'Talk briefly again', work: 'Let\'s touch base at 10:00 KST.', daily: 'Let\'s touch base at noon to decide on lunch.' },
+      { word: 'on track', def: 'Going to plan', work: 'The service restore is on track.', daily: 'Dinner prep is on track—guests can arrive at 7.' },
+      { word: 'next steps', def: 'What happens next', work: 'Let me summarize our next steps.', daily: 'Okay, next steps: you grab ice, I\'ll call the restaurant.' },
+      { word: 'bridge', def: 'An open incident call', work: 'I\'ll stay on the bridge until it\'s fixed.', daily: 'Stay on the group call while I check the fuse box.' },
+      { word: 'stand down', def: 'End the emergency response', work: 'Service is stable—we can stand down at 11.', daily: 'False alarm, the oven works! Stand down on the pizza order!' }
+    ];
+
+    // Part 6A: 12 Evidence Cards (6 WORK from PDF + 6 DAILY LIFE)
+    const EVIDENCE_CARDS = [
+      // 6 Work (PDF)
+      { id: 1, domain: 'work', tag: 'PDF #1', evidence: 'You checked: the disk is fine.', rung: 'Level 4 · Confirmed', hint: 'We\'ve confirmed ...', core: 'We\'ve confirmed the disk is fine.', upgrade: 'We\'ve confirmed that disk space and I/O are normal.' },
+      { id: 2, domain: 'work', tag: 'PDF #2', evidence: 'Same error every time; memory changed Sunday.', rung: 'Level 3 · Likely', hint: 'It looks like ...', core: 'It looks like the memory setting.', upgrade: 'Everything points to the memory setting changed on Sunday.' },
+      { id: 3, domain: 'work', tag: 'PDF #3', evidence: 'Network? Nobody has checked.', rung: 'Level 1 · Unknown', hint: 'We don\'t know yet whether ...', core: 'We don\'t know yet whether it\'s the network.', upgrade: 'We haven\'t been able to confirm whether the network is involved.' },
+      { id: 4, domain: 'work', tag: 'PDF #4', evidence: 'Logs show no network errors.', rung: 'Ruled Out (Level 4)', hint: 'We\'ve ruled out ...', core: 'We\'ve ruled out the network.', upgrade: 'Based on the logs, we\'ve ruled out any network issue.' },
+      { id: 5, domain: 'work', tag: 'PDF #5', evidence: 'Could be the parameter, or the patch.', rung: 'Level 2 · Possible', hint: 'It might be ...', core: 'It might be the parameter or the patch.', upgrade: 'We can\'t rule out either the parameter or Sunday\'s patch.' },
+      { id: 6, domain: 'work', tag: 'PDF #6', evidence: 'Two causes still open. Need to test.', rung: 'Next Check', hint: 'To confirm, we need to ...', core: 'To confirm, we need to check the trace.', upgrade: 'To narrow this down, we need to analyze the startup trace.' },
+      // 6 Daily Life
+      { id: 7, domain: 'daily', tag: 'LIFE #7', evidence: 'You tested it: the car battery is 100% charged.', rung: 'Level 4 · Confirmed', hint: 'We\'ve confirmed ...', core: 'We\'ve confirmed the car battery is fine.', upgrade: 'I tested it and ruled out a dead battery—it\'s 100% charged.' },
+      { id: 8, domain: 'daily', tag: 'LIFE #8', evidence: 'The living room Wi-Fi died right after the thunderstorm hit.', rung: 'Level 3 · Likely', hint: 'It looks like ...', core: 'It looks like the thunderstorm knocked out the Wi-Fi.', upgrade: 'Everything points to the thunderstorm hitting our internet line.' },
+      { id: 9, domain: 'daily', tag: 'LIFE #9', evidence: 'Nobody has checked if the gas bill was paid.', rung: 'Level 1 · Unknown', hint: 'We don\'t know yet whether ...', core: 'We don\'t know yet whether the gas bill was paid.', upgrade: 'We haven\'t been able to confirm yet if the gas bill went through.' },
+      { id: 10, domain: 'daily', tag: 'LIFE #10', evidence: 'The delivery app map shows the driver isn\'t lost.', rung: 'Ruled Out (Level 4)', hint: 'We\'ve ruled out ...', core: 'We\'ve ruled out the driver being lost.', upgrade: 'Based on the map, we\'ve ruled out a wrong address—he\'s stuck in traffic.' },
+      { id: 11, domain: 'daily', tag: 'LIFE #11', evidence: 'Could be dead remote batteries or a broken TV sensor.', rung: 'Level 2 · Possible', hint: 'It might be ...', core: 'It might be dead batteries or the TV sensor.', upgrade: 'We can\'t rule out dead batteries or a broken TV sensor.' },
+      { id: 12, domain: 'daily', tag: 'LIFE #12', evidence: 'Still not sure if it\'s the blender motor or the wall outlet.', rung: 'Next Check', hint: 'To confirm, we need to ...', core: 'To confirm, we need to test another wall outlet.', upgrade: 'To confirm, we need to plug the blender into a different outlet.' }
+    ];
+
+    // Part 6B: 6 Rotating New Joiner Recap Checkpoints (3 WORK + 3 DAILY LIFE)
+    const RECAP_CHECKPOINTS = [
+      {
+        id: 1, domain: 'work', label: 'SAP DB Outage (PDF)', time: '09:15 KST', joiner: 'Senior DB Engineer',
+        context: 'She knows nothing yet.',
+        timeline: [
+          { t: '07:05', e: 'Production DB startup fails after Sunday maintenance (Error 4031)' },
+          { t: '07:20', e: 'Very High incident logged (~300 users cannot log in)' },
+          { t: '07:45', e: 'Disk checked: fine' },
+          { t: '08:10', e: 'Memory setting changed Sunday found' },
+          { t: '08:40', e: 'Raj joins; startup trace analysis starts' }
+        ],
+        challengeTwist: 'Deliver in 4 crisp sentences and hand over smoothly: "Over to you."'
+      },
+      {
+        id: 2, domain: 'daily', label: 'Morning Commute Chaos', time: '08:50 AM', joiner: 'Team Manager on the Phone',
+        context: 'Your manager just called asking why you\'re not at the client site yet.',
+        timeline: [
+          { t: '07:30', e: 'Phone updated overnight and alarm didn\'t ring' },
+          { t: '08:05', e: 'Rushed to Subway Line 2; major train delay at Gangnam' },
+          { t: '08:25', e: 'Checked bus routes: traffic completely gridlocked' },
+          { t: '08:35', e: 'Booked a Kakao Taxi; driver moving steadily on Olympic-daero' },
+          { t: '08:50', e: 'Current ETA to client office: 09:10 AM; slides already sent to teammate' }
+        ],
+        challengeTwist: 'Sound calm and professional—don\'t ramble about the phone update!'
+      },
+      {
+        id: 3, domain: 'work', label: 'Billing Batch Freeze', time: '10:30 KST', joiner: 'Finance Operations Lead',
+        context: 'She cares most about invoice impact and next check.',
+        timeline: [
+          { t: '09:00', e: 'Month-end billing batch froze at 40% completion' },
+          { t: '09:20', e: '120 finance users blocked from posting customer invoices' },
+          { t: '09:45', e: 'Network and storage confirmed healthy' },
+          { t: '10:05', e: 'Suspect: overnight security patch applied at 03:00' },
+          { t: '10:25', e: 'Global Support reviewing the batch error trace now' }
+        ],
+        challengeTwist: 'Avoid heavy jargon—focus on impact, what\'s ruled out, and current action.'
+      },
+      {
+        id: 4, domain: 'daily', label: 'Dinner Party Oven Crisis', time: '05:45 PM', joiner: 'Your Partner (Just Walked In)',
+        context: '8 hungry guests arrive at 7:00 PM and the kitchen smells like nothing.',
+        timeline: [
+          { t: '05:00', e: 'Turned oven on to roast chicken for 8 guests; no heat at all' },
+          { t: '05:15', e: 'Checked breaker box in hallway: electricity is fine' },
+          { t: '05:25', e: 'Suspect: broken heating element inside the oven' },
+          { t: '05:35', e: 'Ruled out delivery chicken (90-minute wait tonight)' },
+          { t: '05:45', e: 'Currently moving chicken to the air fryer + stovetop as a workaround' }
+        ],
+        challengeTwist: 'End with one clear urgent action request for your partner right now.'
+      },
+      {
+        id: 5, domain: 'work', label: 'Cloud Portal Slowdown', time: '14:20 KST', joiner: 'Global Support Manager',
+        context: 'Joining to decide whether to escalate to Tier 3.',
+        timeline: [
+          { t: '13:10', e: 'Partner portal pages taking 30+ seconds to load (degraded state)' },
+          { t: '13:30', e: '80 external logistics partners struggling to print shipping labels' },
+          { t: '13:50', e: 'Database CPU ruled out—running below 20%' },
+          { t: '14:05', e: 'Suspect: API gateway connection pool limit' },
+          { t: '14:15', e: 'Cloud team pulling gateway logs; next update at 14:45 KST' }
+        ],
+        challengeTwist: 'Use "degraded state", "ruled out", and "touch base" naturally.'
+      },
+      {
+        id: 6, domain: 'daily', label: 'Pre-Presentation Wi-Fi Crisis', time: '09:40 AM', joiner: 'Co-Presenter on Phone',
+        context: 'Your big Zoom presentation starts in 20 minutes from home.',
+        timeline: [
+          { t: '09:15', e: 'Home internet dropped completely; Zoom froze mid-rehearsal' },
+          { t: '09:22', e: 'Checked building notice: no apartment-wide outage' },
+          { t: '09:28', e: 'Found the root cause: dog chewed through the router power cable' },
+          { t: '09:33', e: 'Switched laptop to 5G phone hotspot as a workaround' },
+          { t: '09:40', e: 'Testing screen-share speed now; backup slides uploaded to Slack' }
+        ],
+        challengeTwist: 'Reassure your co-presenter that everything is "on track" using calm incident English.'
+      }
+    ];
+
+    // Part 7: Model Call Q&A + 6 Curveball Hot-Seat Prompts (3 WORK + 3 DAILY LIFE)
+    const MODEL_CALL_QA = [
+      { q: 'Q1', title: 'What is the Situation and Impact?', a: 'Production DB won\'t start after Sunday\'s maintenance. ~300 users can\'t log in and order entry is stopped (Very High).' },
+      { q: 'Q2', title: 'How sure is Minsu about the cause?', a: 'Disk is ruled out (Confirmed). Memory setting is Level 3 Likely ("It looks like the memory setting we changed on Sunday").' },
+      { q: 'Q3', title: 'What exactly does he request?', a: '"Could your team check the startup trace now? I can share it immediately."' },
+      { q: 'Q4', title: 'How is the next update set?', a: 'Minsu owns the rhythm early: "Let\'s update every 30 minutes. Next update at 09:30 Korea time?"' }
+    ];
+
+    const CURVEBALL_PROMPTS = [
+      {
+        id: 1, domain: 'work', type: 'New Joiner', speaker: 'Priya (Senior DB Engineer)',
+        prompt: '"Hi everyone, I\'m Priya taking over from Raj. I just joined—where are we?"',
+        supportFrame: '1. Signal: "Let me quickly bring you up to speed." → 2. SIIA in 3 lines → 3. Hand back: "Over to you, Priya."',
+        challengeTwist: 'Priya interrupts: "Wait, did you check the disk already?" Answer with Level 4 certainty.'
+      },
+      {
+        id: 2, domain: 'daily', type: 'New Joiner', speaker: 'Your Mom (Family Group Call)',
+        prompt: '"Hello? I just joined the call! Wait—why is our Jeju flight delayed? What happened?"',
+        supportFrame: '1. Signal: "Let me quickly bring you up to speed, Mom." → 2. Situation + Impact + Cause → 3. Current status & next update.',
+        challengeTwist: 'Mom panics: "Should we just cancel the whole hotel?!" Calm her down with facts.'
+      },
+      {
+        id: 3, domain: 'work', type: 'More Data Needed', speaker: 'Global Support',
+        prompt: '"We need the logs from Sunday maintenance too, as soon as possible."',
+        supportFrame: '1. Clarify first: "Which logs exactly, and from when?" → 2. Give a clear time: "You\'ll have them by 09:20 KST."',
+        challengeTwist: 'Support pushes: "Can you send them in 3 minutes?" Negotiate a realistic time.'
+      },
+      {
+        id: 4, domain: 'daily', type: 'More Data Needed', speaker: 'Your Friend (Trip Planner)',
+        prompt: '"Hey, can you check three different hotel apps and send me screenshots right now?"',
+        supportFrame: '1. Clarify: "Which dates and budget exactly?" → 2. Promise a realistic time: "I\'ll send the top two options by 8:30 PM."',
+        challengeTwist: 'Friend says: "Send me ten options just in case!" Push back politely and confirm scope.'
+      },
+      {
+        id: 5, domain: 'work', type: 'Restart Request', speaker: 'Global Support',
+        prompt: '"Can we restart the whole ERP server right now at 11:10 AM to test the fix?"',
+        supportFrame: '1. Acknowledge → 2. Impact ("would cut off users still working") → 3. Option ("restart at 12:00 during lunch?") → 4. Agree.',
+        challengeTwist: 'Support says: "Waiting until 12:00 delays our test by 50 minutes." Hold firm professionally.'
+      },
+      {
+        id: 6, domain: 'daily', type: 'Restart / Cancel Request', speaker: 'Your Friend (Camping Trip)',
+        prompt: '"There\'s a 20% chance of light rain on Saturday. Let\'s just cancel the whole camping trip right now!"',
+        supportFrame: '1. Acknowledge ("I understand you don\'t want to get wet...") → 2. Impact ("We lose the deposit & everyone packed") → 3. Option ("Check forecast Friday at 6 PM or bring a tarp?") → 4. Agree.',
+        challengeTwist: 'Friend insists: "What if it pours?" Offer a backup failover plan (cafe/pension nearby).'
+      }
+    ];
+
+    // Part 8: 6 Fishbowl Scenarios (3 WORK + 3 DAILY LIFE)
+    const FISHBOWL_SCENARIOS = [
+      {
+        id: 1, domain: 'work', short: '1 · SAP HANA DB (PDF)',
+        title: 'Production SAP HANA DB Won\'t Start',
+        roleALabel: 'Role A · Ops Lead', roleBLabel: 'Role B · Global Support',
+        roleA: {
+          system: 'Production SAP HANA DB',
+          since: '07:05 KST, after Sunday maintenance',
+          impact: '~300 users cannot log in; order entry stopped (Very High)',
+          evidence: 'Error 4031 at startup; disk checked & confirmed fine',
+          suspect: 'Memory setting changed on Sunday',
+          goal: 'Request startup trace check now; set 30-min updates'
+        },
+        roleB: {
+          first: 'Ask what is down and since when',
+          then: 'Ask for business impact in numbers',
+          ask: 'Request startup trace and recent Sunday changes',
+          suggest: 'Suggest rolling back the memory setting'
+        }
+      },
+      {
+        id: 2, domain: 'daily', short: '2 · Big Dinner Disaster',
+        title: 'The Big Dinner Disaster (Dead Oven)',
+        roleALabel: 'Role A · Host in Kitchen', roleBLabel: 'Role B · Partner at Supermarket',
+        roleA: {
+          system: 'Kitchen Oven',
+          since: '5:30 PM (90 minutes before dinner)',
+          impact: '8 guests arrive at 7:00 PM; main roast chicken isn\'t cooking',
+          evidence: 'Oven light is off; wall outlet tested with toaster and works fine',
+          suspect: 'Tripped kitchen circuit breaker or blown oven fuse',
+          goal: 'Ask partner to buy backup rotisserie chicken/sides at supermarket; agree next update at 6:00 PM'
+        },
+        roleB: {
+          first: 'Ask what broke and how much time until guests arrive',
+          then: 'Ask if the stovetop or air fryer still works (degraded state?)',
+          ask: 'Ask for a photo of the breaker box and what groceries are still needed',
+          suggest: 'Suggest canceling the dinner or ordering delivery pizza right now'
+        }
+      },
+      {
+        id: 3, domain: 'work', short: '3 · Billing Freeze',
+        title: 'ERP Billing Interface Freeze',
+        roleALabel: 'Role A · Ops Lead', roleBLabel: 'Role B · Global Support',
+        roleA: {
+          system: 'ERP Billing & Invoice Interface',
+          since: '09:15 KST, right after morning batch',
+          impact: '120 finance users cannot post month-end invoices (Very High)',
+          evidence: 'Queue hangs at step 2; network ruled out',
+          suspect: 'Overnight security patch applied at 03:00',
+          goal: 'Request interface trace analysis now; set update at 10:00 KST'
+        },
+        roleB: {
+          first: 'Ask if the whole ERP is down or only billing',
+          then: 'Confirm how many users and invoices are blocked',
+          ask: 'Request the interface log and patch ID',
+          suggest: 'Suggest restarting the billing service immediately'
+        }
+      },
+      {
+        id: 4, domain: 'daily', short: '4 · Airport Chaos',
+        title: 'Airport Bus & Flight Chaos',
+        roleALabel: 'Role A · Stuck on Airport Bus', roleBLabel: 'Role B · Travel Buddy at Terminal 2',
+        roleA: {
+          system: 'Airport Limousine Bus #6002',
+          since: 'Stopped on highway for 25 minutes',
+          impact: 'Bag drop closes in 60 minutes; we could miss our Tokyo flight',
+          evidence: 'Navigation map shows an accident 2 km ahead; Airport Railroad is running fine',
+          suspect: 'Highway lane closure causing 30-minute delay',
+          goal: 'Ask buddy to check airline desk for late bag-drop cutoff; agree next update in 15 minutes'
+        },
+        roleB: {
+          first: 'Ask exact location and current ETA to Terminal 2',
+          then: 'Ask if you have checked-in luggage or only carry-on',
+          ask: 'Request your booking code and passport photo to check with the desk',
+          suggest: 'Suggest getting off the bus at the next stop and taking the express train'
+        }
+      },
+      {
+        id: 5, domain: 'work', short: '5 · SSO Login Outage',
+        title: 'Corporate SSO Login Outage',
+        roleALabel: 'Role A · Ops Lead', roleBLabel: 'Role B · Global Support',
+        roleA: {
+          system: 'External Partner SSO Portal',
+          since: '10:00 KST',
+          impact: '200 external partners locked out of order portal (Very High)',
+          evidence: 'HTTP 503 error on login; internal employees can still log in fine',
+          suspect: 'Overnight security certificate update pushed at 02:00',
+          goal: 'Request auth server certificate check now; agree update at 10:30 KST'
+        },
+        roleB: {
+          first: 'Clarify whether internal staff or only external partners are affected',
+          then: 'Ask for user count and priority justification',
+          ask: 'Request the auth server log and certificate expiry date',
+          suggest: 'Suggest rolling back the security certificate immediately'
+        }
+      },
+      {
+        id: 6, domain: 'daily', short: '6 · Big Match Wi-Fi',
+        title: 'Big Match Home Wi-Fi Outage',
+        roleALabel: 'Role A · Host at Home', roleBLabel: 'Role B · Tech-Savvy Friend on Phone',
+        roleA: {
+          system: 'Living Room Wi-Fi & Smart TV Stream',
+          since: '15 minutes before kickoff',
+          impact: '5 friends are arriving with chicken & beer and we can\'t stream the match',
+          evidence: 'Red blinking light on router; TV power and HDMI cable confirmed fine',
+          suspect: 'Router glitch or ISP neighborhood outage',
+          goal: 'Ask friend to walk you through router reset / bring a USB-C to HDMI adapter; update in 10 min'
+        },
+        roleB: {
+          first: 'Ask which lights are blinking on the router and since when',
+          then: 'Ask if mobile 5G works inside the living room (workaround?)',
+          ask: 'Ask for the router model name and ISP outage check',
+          suggest: 'Suggest failing over to the sports bar downstairs instead'
+        }
+      }
+    ];
+
+    // Part 8: 8 Inject Cards (4 WORK from PDF + 4 DAILY LIFE)
+    const INJECT_CARDS = [
+      // 4 Work (PDF)
+      { id: 1, domain: 'work', tag: 'WORK #1', title: 'A new engineer joins', say: 'Hi, I\'m Priya, taking over from Raj. Where are we?', hint: 'Recap in SIIA order (3 lines), then hand back: "Over to you, Priya."' },
+      { id: 2, domain: 'work', tag: 'WORK #2', title: 'More data needed', say: 'We need the logs from Sunday maintenance too.', hint: 'Clarify first ("Which logs exactly, and from when?"), then promise a time.' },
+      { id: 3, domain: 'work', tag: 'WORK #3', title: 'Hypothesis changes', say: 'Actually, the trace points to the patch, not the memory.', hint: 'Paraphrase the new direction ("So we\'re now looking at the patch, not...") and update next check.' },
+      { id: 4, domain: 'work', tag: 'WORK #4', title: 'Restart now?', say: 'Can we restart the whole system right now?', hint: 'Acknowledge → State business impact → Offer lunch/window option → Agree.' },
+      // 4 Daily Life
+      { id: 5, domain: 'daily', tag: 'LIFE #1', title: 'Another friend joins call', say: 'Hey! I just hopped on the group call—wait, what\'s happening right now?', hint: 'Signal ("Let me quickly bring you up to speed"), give 3-line SIIA recap, then hand back.' },
+      { id: 6, domain: 'daily', tag: 'LIFE #2', title: 'Need more details', say: 'Send me a video, two photos, and the receipt right now!', hint: 'Clarify which item they actually need first, then promise a realistic time.' },
+      { id: 7, domain: 'daily', tag: 'LIFE #3', title: 'Plan / Cause changes', say: 'Wait—it\'s not the router at all, our streaming subscription actually expired!', hint: 'Paraphrase the new cause so nobody wastes time on the old one, and set the next step.' },
+      { id: 8, domain: 'daily', tag: 'LIFE #4', title: 'Cancel everything now?', say: 'This is too stressful—let\'s just cancel the whole event right now!', hint: 'Acknowledge → State impact → Offer a practical workaround/option → Agree.' }
+    ];
+
+    const PHRASE_CARD_COLS = [
+      {
+        title: 'OPEN · SIIA',
+        subtitle: 'The first 60 seconds',
+        phrases: [
+          'The ___ won\'t start.',
+          'Since ___, ___ users can\'t ___.',
+          'That\'s why we logged it as Very High.',
+          'Could your team ___ now?',
+          'Let\'s update every 30 minutes.'
+        ]
+      },
+      {
+        title: 'CAUSE · CERTAINTY',
+        subtitle: 'How sure we are',
+        phrases: [
+          'We\'ve confirmed that ___.',
+          'It looks like ___.',
+          'It might be ___.',
+          'We\'ve ruled out ___.',
+          'To confirm, we need to ___.'
+        ]
+      },
+      {
+        title: 'UPDATE · RECAP',
+        subtitle: 'Keep it on track',
+        phrases: [
+          'As of ___, ___.',
+          'Let me quickly bring you up to speed.',
+          'So we\'re now looking at ___?',
+          'What\'s the ETA for ___?',
+          'Let\'s touch base at ___ KST.'
+        ]
+      }
+    ];
+
+    const CANDO_ITEMS = [
+      'give the situation and impact in 20 seconds',
+      'state a cause at the right level of certainty',
+      'make one clear, urgent request',
+      'recap the call for a new joiner',
+      'set and give regular updates'
+    ];
+
+    /* =====================================================================
+     * 2. APPLICATION STATE
+     * ===================================================================== */
+    const state = {
+      currentPart: 1,
+      mode: 'support', // 'support' | 'challenge'
+      // Part 1
+      p1SelectedCase: 1,
+      // Part 2
+      p2Domain: 'work', // 'work' | 'daily'
+      p2RevealedMissing: {},
+      p2ActiveRelay: 0,
+      // Part 3
+      p3Domain: 'work', // 'work' | 'daily'
+      p3ActiveSiia: 0,
+      p3ActiveRung: 4,
+      p3RefTab: 'recap', // 'recap' | 'escalate'
+      // Part 4
+      p4Tab: 'state', // 'state' | 'certainty' | 'urgency'
+      p4HideUpgrades: false,
+      p4RevealedRows: {},
+      // Part 5
+      p5StoryMode: 'work', // 'work' | 'daily'
+      p5ExpandedWords: {},
+      p5UsedWords: {},
+      p5Quiz1Open: false,
+      p5Quiz2Open: false,
+      // Part 6
+      p6Tab: 'ladder', // 'ladder' | 'recap'
+      p6Filter: 'all', // 'all' | 'work' | 'daily'
+      p6RevealedCards: {},
+      p6Checkpoint: 1,
+      // Part 7
+      p7Tab: 'model', // 'model' | 'playbook' | 'curveball'
+      p7BlurScript: false,
+      p7RevealedQA: {},
+      p7SelectedCurveball: 1,
+      // Part 8
+      p8Scenario: 1,
+      p8InjectFilter: 'all', // 'all' | 'work' | 'daily'
+      p8ActiveInject: null,
+      p8PlayedInjects: {},
+      p8ObserverChecks: [false, false, false, false],
+      p8KeepText: '',
+      p8TryText: '',
+      // Part 9
+      p9Ratings: {}
+    };
+
+    /* =====================================================================
+     * 3. CORE NAVIGATION & HELPERS
+     * ===================================================================== */
+    function setPart(partId) {
+      state.currentPart = Math.max(1, Math.min(9, partId));
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigatePart(delta) {
+      setPart(state.currentPart + delta);
+    }
+
+    function setMode(newMode) {
+      state.mode = newMode;
+      if (newMode === 'challenge') {
+        state.p4HideUpgrades = true;
+        state.p4RevealedRows = {};
+      } else {
+        state.p4HideUpgrades = false;
+      }
+      renderAll();
+    }
+
+    function togglePhraseModal(open) {
+      const modal = document.getElementById('phrase-modal');
+      if (open) {
+        document.getElementById('modal-phrase-grid').innerHTML = renderPhraseCardHTML();
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') togglePhraseModal(false);
+    });
+
+    // Clean WORK vs DAILY LIFE badge helper
+    function renderBadge(domain) {
+      if (domain === 'daily') {
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-dailymint text-daily border border-teal-200">DAILY LIFE</span>`;
+      }
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-lgblush text-lgred border border-rose-200">WORK</span>`;
+    }
+
+    // Work / Daily Life segmented toggle helper
+    function renderDomainToggle(current, onWork, onDaily) {
+      return `
+        <div class="inline-flex bg-surface p-1 rounded-xl border border-borderline">
+          <button onclick="${onWork}" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${current === 'work' ? 'bg-lgred text-white shadow-sm' : 'text-muted hover:text-ink'}">
+            WORK · LG CNS
+          </button>
+          <button onclick="${onDaily}" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${current === 'daily' ? 'bg-daily text-white shadow-sm' : 'text-muted hover:text-ink'}">
+            DAILY LIFE · Fun Parallel
+          </button>
+        </div>
+      `;
+    }
+
+    function renderSectionHeader(part) {
+      const isSupport = state.mode === 'support';
+      return `
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <div class="flex items-center flex-wrap gap-2 mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-md bg-lgred text-white text-xs font-extrabold tracking-wider">PART ${part.code}</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-white border border-borderline text-muted text-xs font-semibold">${part.duration}</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-lgblush text-lgred text-xs font-bold">${part.format}</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">${part.fullTitle}</h2>
+          </div>
+          <div class="text-xs font-semibold px-3 py-1.5 rounded-lg border ${isSupport ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-lgblush border-rose-200 text-lgred'}">
+            ${isSupport ? 'Support Mode · Sentence frames & hints visible' : 'Challenge Mode · Frames hidden & twists active'}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPhraseCardHTML() {
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          ${PHRASE_CARD_COLS.map(col => `
+            <div class="bg-surface border border-borderline rounded-2xl p-5 flex flex-col">
+              <div class="pb-3 mb-3 border-b border-borderline">
+                <div class="text-xs font-extrabold tracking-wider text-lgred uppercase">${col.title}</div>
+                <div class="text-xs text-muted mt-0.5">${col.subtitle}</div>
+              </div>
+              <ul class="space-y-2.5 flex-1">
+                ${col.phrases.map((p, idx) => `
+                  <li class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-borderline text-sm sm:text-base font-semibold text-ink leading-snug">
+                    <span class="text-xs font-bold text-lgred bg-lgblush w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                    <span>${p}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+     * 4. PART RENDERERS (PARTS 01 – 09)
+     * ===================================================================== */
+
+    // --- PART 01: OVERVIEW & MISSION SHARE ---
+    function renderPart1() {
+      const part = PARTS[0];
+      const activeCase = BACKUP_CASES.find(c => c.id === state.p1SelectedCase) || BACKUP_CASES[0];
+      const isSupport = state.mode === 'support';
+
+      return `
+        ${renderSectionHeader(part)}
+
+        <!-- Today's Can-Do Hero Banner -->
+        <div class="bg-white border border-borderline rounded-2xl p-6 sm:p-8 shadow-sm mb-6 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-2 h-full bg-lgred"></div>
+          <div class="pl-3">
+            <div class="text-xs font-extrabold uppercase tracking-widest text-lgred mb-2">TODAY'S CAN-DO · #6 URGENT INCIDENT CALL</div>
+            <p class="text-xl sm:text-2xl font-bold text-ink leading-snug max-w-4xl">
+              "On an urgent incident call, explain the problem and its impact, check the cause, request action and agree on updates."
+            </p>
+            <div class="mt-5 flex flex-wrap items-center gap-2">
+              ${['Situation', 'Symptoms', 'Impact', 'Possible cause', 'Action', 'Update'].map((step, i, arr) => `
+                <span class="px-3 py-1.5 rounded-lg bg-surface border border-borderline text-xs sm:text-sm font-bold text-ink">${step}</span>
+                ${i < arr.length - 1 ? '<span class="text-lgred font-bold">→</span>' : ''}
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 5 Five-Line Frame + 6 Backup Mini-Case Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white border border-borderline rounded-2xl p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-lg font-extrabold text-ink">Day 5 Follow-Up Frame</h3>
+              <span class="text-xs font-bold text-lgred bg-lgblush px-2.5 py-1 rounded-md">Round-Robin</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-surface border border-borderline text-sm text-ink mb-4">
+              <strong>Whole-Group Rule:</strong> Go around the table. Each student shares 1–2 lines from their Day 5 follow-up (or picks a card on the right). The <strong>next student</strong> asks: <span class="text-lgred font-bold">"By when, your time?"</span> (or <span class="text-daily font-bold">"By when?"</span>) before taking their turn.
+            </div>
+            <div class="space-y-2.5">
+              ${DAY5_LINES.map(l => `
+                <div class="p-3 rounded-xl border border-borderline bg-white flex items-start gap-3">
+                  <span class="text-xs font-extrabold text-lgred bg-lgblush px-2 py-1 rounded-md shrink-0">${l.num}</span>
+                  <div>
+                    <div class="text-xs font-bold uppercase text-muted">${l.tag}</div>
+                    <div class="text-sm sm:text-base font-semibold text-ink mt-0.5">${isSupport ? l.text : l.tag + ' — say it naturally in your own words'}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white border border-borderline rounded-2xl p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <h3 class="text-lg font-extrabold text-ink">Backup Mini-Case Cards (6 Students)</h3>
+              <div class="flex items-center gap-1.5">${renderBadge('work')} ${renderBadge('daily')}</div>
+            </div>
+            <p class="text-sm text-muted mb-4">No real follow-up this week? Pick a Work or Daily Life card and deliver a quick follow-up aloud.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mb-5">
+              ${BACKUP_CASES.map(c => {
+                const active = state.p1SelectedCase === c.id;
+                const activeBg = c.domain === 'daily' ? 'bg-daily text-white border-daily' : 'bg-lgred text-white border-lgred';
+                return `
+                  <button
+                    onclick="state.p1SelectedCase=${c.id}; renderAll();"
+                    class="p-3 rounded-xl border text-left transition-all ${active ? activeBg + ' shadow-sm' : 'bg-surface border-borderline text-ink hover:border-slate-400'}"
+                  >
+                    <div class="flex items-center justify-between gap-1 mb-1">
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider ${active ? 'text-white/90' : (c.domain === 'daily' ? 'text-daily' : 'text-lgred')}">
+                        ${c.domain === 'daily' ? 'DAILY LIFE' : 'WORK'}
+                      </span>
+                      <span class="text-[10px] font-bold opacity-75">#${c.id}</span>
+                    </div>
+                    <div class="text-sm font-bold leading-snug">${c.title}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Active Mini-Case Card -->
+            <div class="p-5 rounded-2xl bg-surface border-2 ${activeCase.domain === 'daily' ? 'border-teal-300' : 'border-rose-300'}">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                  ${renderBadge(activeCase.domain)}
+                  <span class="text-xs font-bold text-muted">${activeCase.ref}</span>
+                </div>
+                <span class="text-xs font-bold text-ink bg-white px-2.5 py-1 rounded-md border border-borderline">Target: ${activeCase.deadline}</span>
+              </div>
+              <h4 class="text-xl font-extrabold text-ink mb-3">${activeCase.title}</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div class="bg-white p-3.5 rounded-xl border border-borderline">
+                  <div class="text-xs font-bold text-muted uppercase">Impact</div>
+                  <div class="font-semibold text-ink mt-1">${activeCase.impact}</div>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-borderline">
+                  <div class="text-xs font-bold text-muted uppercase">Action Needed</div>
+                  <div class="font-semibold text-ink mt-1">${activeCase.ask} (${activeCase.deadline})</div>
+                </div>
+              </div>
+              ${isSupport ? `
+                <div class="mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-950">
+                  <strong class="text-emerald-800">Support Starter:</strong> "${activeCase.starter}"
+                </div>
+              ` : `
+                <div class="mt-4 p-3.5 rounded-xl bg-lgblush border border-rose-200 text-sm text-lgdark">
+                  <strong>Challenge Twist:</strong> Deliver the reminder, impact, and polite push for urgency in 2 natural sentences—no template!
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- PART 02: MEETING ESSENTIALS ---
+    function renderPart2() {
+      const part = PARTS[1];
+      const activeWall = WALL_CASES[state.p2Domain];
+      const revealedCount = activeWall.missing.filter(m => state.p2RevealedMissing[state.p2Domain + '-' + m.id]).length;
+
+      return `
+        ${renderSectionHeader(part)}
+
+        <!-- Top Mode Toggle -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 bg-white border border-borderline rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center gap-2.5">
+            ${renderBadge(state.p2Domain)}
+            <span class="text-sm font-bold text-ink">Compare the PDF Work Case with our fun Daily Life Parallel!</span>
+          </div>
+          ${renderDomainToggle(
+            state.p2Domain,
+            "state.p2Domain='work'; renderAll();",
+            "state.p2Domain='daily'; renderAll();"
+          )}
+        </div>
+
+        <!-- Wall of Detail Transcript + What's Missing Checklist -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+          <div class="lg:col-span-7 bg-white border border-borderline rounded-2xl p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase ${state.p2Domain === 'daily' ? 'text-daily' : 'text-lgred'}">TABLE READ · 2 STUDENTS</span>
+                <h3 class="text-xl font-extrabold text-ink">${activeWall.title}</h3>
+              </div>
+              <span class="text-xs font-semibold text-muted bg-surface px-3 py-1 rounded-lg border border-borderline">${activeWall.meta}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-muted mb-4">${activeWall.context}</p>
+
+            <div class="space-y-3 text-sm sm:text-base">
+              ${activeWall.lines.map(l => `
+                <div class="p-3.5 rounded-xl border ${l.role === 'A' ? (state.p2Domain === 'daily' ? 'bg-dailymint border-teal-200' : 'bg-lgblush/60 border-rose-200') : 'bg-surface border-borderline'}">
+                  <span class="text-xs font-extrabold uppercase block mb-1 ${l.role === 'A' ? (state.p2Domain === 'daily' ? 'text-daily' : 'text-lgred') : 'text-blue-700'}">${l.speaker}</span>
+                  <p class="text-ink font-medium">"${l.text}"</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950">
+              <strong>Result:</strong> ${activeWall.result}
+            </div>
+          </div>
+
+          <!-- Click-to-Reveal Diagnosis Checklist -->
+          <div class="lg:col-span-5 bg-white border border-borderline rounded-2xl p-6 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-lg font-extrabold text-ink">What's Missing?</h3>
+              <span class="text-xs font-bold ${state.p2Domain === 'daily' ? 'text-daily' : 'text-lgred'}">${revealedCount} / 5</span>
+            </div>
+            <p class="text-xs text-muted mb-4">Non-reading students call out what Speaker A left out. Click each box to check.</p>
+
+            <div class="space-y-2.5 flex-1">
+              ${activeWall.missing.map(item => {
+                const key = state.p2Domain + '-' + item.id;
+                const isOpen = !!state.p2RevealedMissing[key];
+                const openStyle = state.p2Domain === 'daily' ? 'bg-dailymint border-daily' : 'bg-lgblush border-lgred';
+                const labelColor = state.p2Domain === 'daily' ? 'text-daily' : 'text-lgred';
+                return `
+                  <button
+                    onclick="state.p2RevealedMissing['${key}'] = !state.p2RevealedMissing['${key}']; renderAll();"
+                    class="w-full text-left p-3.5 rounded-xl border transition-all ${isOpen ? openStyle : 'bg-surface border-borderline hover:border-slate-400'}"
+                  >
+                    <div class="flex items-center justify-between">
+                      <span class="text-sm font-bold ${isOpen ? labelColor : 'text-ink'}">${item.id}. ${isOpen ? item.label : 'Click to reveal missing detail #' + item.id}</span>
+                      <span class="text-xs font-bold ${isOpen ? labelColor : 'text-muted'}">${isOpen ? '✓' : 'Reveal'}</span>
+                    </div>
+                    ${isOpen ? `<p class="text-xs sm:text-sm text-ink mt-1.5">${item.detail}</p>` : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <button
+              onclick="const all = WALL_CASES[state.p2Domain].missing.every(m => state.p2RevealedMissing[state.p2Domain + '-' + m.id]); WALL_CASES[state.p2Domain].missing.forEach(m => state.p2RevealedMissing[state.p2Domain + '-' + m.id] = !all); renderAll();"
+              class="mt-4 w-full py-2.5 rounded-xl bg-surface hover:bg-borderline text-xs font-bold text-ink transition-colors"
+            >
+              ${revealedCount === 5 ? 'Hide All' : 'Reveal All 5'}
+            </button>
+          </div>
+        </div>
+
+        <!-- The First 60 Seconds 5-Step Relay -->
+        <div class="bg-white border border-borderline rounded-2xl p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              ${renderBadge(state.p2Domain)}
+              <h3 class="text-xl font-extrabold text-ink">The First 60 Seconds · 5-Step Relay</h3>
+            </div>
+            <span class="text-xs text-muted font-semibold">Click each step as students pass the mic around the table.</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            ${activeWall.relay60.map((s, idx) => {
+              const active = state.p2ActiveRelay === idx;
+              const activeCls = state.p2Domain === 'daily'
+                ? 'bg-daily text-white border-daily shadow-md'
+                : 'bg-lgred text-white border-lgred shadow-md';
+              return `
+                <button
+                  onclick="state.p2ActiveRelay=${idx}; renderAll();"
+                  class="text-left p-4 rounded-2xl border-2 transition-all flex flex-col justify-between ${active ? activeCls : 'bg-surface border-borderline text-ink hover:border-slate-400'}"
+                >
+                  <div>
+                    <div class="flex items-center justify-between text-xs font-bold mb-2 ${active ? 'text-white/80' : (state.p2Domain === 'daily' ? 'text-daily' : 'text-lgred')}">
+                      <span>${s.time}</span>
+                      <span>${s.role}</span>
+                    </div>
+                    <div class="text-base font-extrabold mb-2">${s.step}</div>
+                    <p class="text-sm font-medium leading-snug ${active ? 'text-white' : 'text-muted'}">"${s.line}"</p>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <div class="mt-4 p-3.5 rounded-xl bg-surface border border-borderline text-xs sm:text-sm font-semibold text-ink">
+            <strong class="text-lgred">WHY:</strong> Details can wait 60 seconds. The situation, the impact, and the request cannot—whether it's a database or a coffee machine!
+          </div>
+        </div>
+      `;
+    }
+
+    // --- PART 03: KEY STRATEGIES ---
+    function renderPart3() {
+      const part = PARTS[2];
+      const activeSiiaList = SIIA_SETS[state.p3Domain];
+      const activeRung = CERTAINTY_RUNGS.find(r => r.level === state.p3ActiveRung) || CERTAINTY_RUNGS[0];
+
+      return `
+        ${renderSectionHeader(part)}
+
+        <!-- 6-Step SIIA + Cause + Update Relay Builder -->
+        <div class="bg-white border border-borderline rounded-2xl p-6 shadow-sm mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              ${renderBadge(state.p3Domain)}
+              <div>
+                <h3 class="text-xl font-extrabold text-ink">SIIA + Cause + Update (6-Step Relay)</h3>
+                <p class="text-xs text-muted">Assign 1 step per student to build one continuous briefing around the room.</p>
+              </div>
+            </div>
+            ${renderDomainToggle(
+              state.p3Domain,
+              "state.p3Domain='work'; renderAll();",
+              "state.p3Domain='daily'; renderAll();"
+            )}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${activeSiiaList.map((s, idx) => {
+              const active = state.p3ActiveSiia === idx;
+              const activeCls = state.p3Domain === 'daily'
+                ? 'bg-dailymint border-daily shadow-sm'
+                : 'bg-lgblush border-lgred shadow-sm';
+              const numCls = state.p3Domain === 'daily'
+                ? (active ? 'bg-daily text-white' : 'bg-white text-daily border border-borderline')
+                : (active ? 'bg-lgred text-white' : 'bg-white text-lgred border border-borderline');
+              return `
+                <button
+                  onclick="state.p3ActiveSiia=${idx}; renderAll();"
+                  class="text-left p-4 rounded-2xl border-2 transition-all ${active ? activeCls : 'bg-surface border-borderline hover:border-slate-400'}"
+                >
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-extrabold px-2 py-0.5 rounded-md ${numCls}">${s.num} · ${s.name}</span>
+                    <span class="text-xs text-muted font-medium">${s.prompt}</span>
+                  </div>
+                  <p class="text-sm sm:text-base font-bold text-ink mt-2">"${s.example}"</p>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Certainty Ladder + New Joiner Recap / Escalating -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Interactive 4-Rung Certainty Ladder -->
+          <div class="lg:col-span-7 bg-white border border-borderline rounded-2xl p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-xs font-extrabold uppercase text-lgred">COLD-CALL PRACTICE</span>
+                <h3 class="text-xl font-extrabold text-ink">The Certainty Ladder</h3>
+              </div>
+              <span class="text-xs font-bold text-muted bg-surface px-2.5 py-1 rounded-lg border border-borderline">Click any rung</span>
+            </div>
+
+            <div class="space-y-2.5">
+              ${CERTAINTY_RUNGS.map(r => {
+                const active = state.p3ActiveRung === r.level;
+                return `
+                  <button
+                    onclick="state.p3ActiveRung=${r.level}; renderAll();"
+                    class="w-full text-left p-3.5 rounded-xl border-2 transition-all flex items-center justify-between gap-4 ${active ? 'bg-ink text-white border-ink shadow-md' : 'bg-surface border-borderline text-ink hover:border-lgred'}"
+                  >
+                    <div class="flex items-center gap-3">
+                      <span class="w-8 h-8 rounded-lg ${r.badgeColor} text-white font-extrabold text-sm flex items-center justify-center shrink-0">${r.level}</span>
+                      <div>
+                        <div class="text-sm font-extrabold">${r.label}</div>
+                        <div class="text-xs sm:text-sm font-semibold ${active ? 'text-rose-200' : 'text-lgred'}">${r.stem}</div>
+                      </div>
+                    </div>
+                    <span class="text-xs hidden sm:block max-w-[200px] text-right ${active ? 'text-slate-300' : 'text-muted'}">${r.meaning}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Dual Work + Daily Life Examples for Active Rung -->
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-lgblush border border-rose-200">
+                <div class="mb-1.5">${renderBadge('work')}</div>
+                <div class="text-sm font-bold text-ink">"${activeRung.workEx}"</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-dailymint border border-teal-200">
+                <div class="mb-1.5">${renderBadge('daily')}</div>
+                <div class="text-sm font-bold text-ink">"${activeRung.dailyEx}"</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Toggleable Reference: New Joiner Recap vs Escalating -->
+          <div class="lg:col-span-5 bg-white border border-borderline rounded-2xl p-6 shadow-sm flex flex-col">
+            <h3 class="text-xl font-extrabold text-ink mb-3">Keep Everyone Aligned</h3>
+            <div class="grid grid-cols-2 gap-2 mb-4">
+              <button onclick="state.p3RefTab='recap'; renderAll();" class="py-2.5 rounded-xl text-sm font-bold transition-all ${state.p3RefTab === 'recap' ? 'bg-lgred text-white' : 'bg-surface text-muted hover:text-ink'}">
+                New Joiner Recap
+              </button>
+              <button onclick="state.p3RefTab='escalate'; renderAll();" class="py-2.5 rounded-xl text-sm font-bold transition-all ${state.p3RefTab === 'escalate' ? 'bg-lgred text-white' : 'bg-surface text-muted hover:text-ink'}">
+                Escalating
+              </button>
+            </div>
+
+            ${state.p3RefTab === 'recap' ? `
+              <div class="space-y-3 flex-1">
+                <div class="p-3.5 rounded-xl bg-surface border border-borderline">
+                  <div class="text-xs font-extrabold text-lgred uppercase mb-1">1 · SIGNAL</div>
+                  <div class="text-sm font-bold text-ink">"Let me quickly bring you up to speed."</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-surface border border-borderline">
+                  <div class="text-xs font-extrabold text-lgred uppercase mb-1.5">2 · SIIA IN THREE LINES</div>
+                  <div class="text-xs sm:text-sm font-semibold text-ink mb-2"><span class="text-lgred font-bold">Work:</span> "The DB won't start, 300 users are affected, we suspect the memory setting."</div>
+                  <div class="text-xs sm:text-sm font-semibold text-ink"><span class="text-daily font-bold">Daily:</span> "The oven died, 8 guests arrive at 7, we suspect the breaker."</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-surface border border-borderline">
+                  <div class="text-xs font-extrabold text-lgred uppercase mb-1.5">3 · WHERE WE ARE</div>
+                  <div class="text-xs sm:text-sm font-semibold text-ink mb-1"><span class="text-lgred font-bold">Work:</span> "Raj's team is checking the trace now."</div>
+                  <div class="text-xs sm:text-sm font-semibold text-ink"><span class="text-daily font-bold">Daily:</span> "Minho is picking up backup chicken right now."</div>
+                </div>
+              </div>
+            ` : `
+              <div class="space-y-3 flex-1">
+                <div class="p-3.5 rounded-xl bg-surface border border-borderline">
+                  <div class="text-xs font-extrabold text-lgred uppercase mb-1.5">1 · STATE THE TRIGGER</div>
+                  <div class="text-xs sm:text-sm font-semibold text-ink mb-1"><span class="text-lgred font-bold">Work:</span> "It's been an hour with no progress."</div>
+                  <div class="text-xs sm:text-sm font-semibold text-ink"><span class="text-daily font-bold">Daily:</span> "We've waited 40 minutes and the taxi still hasn't moved."</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-surface border border-borderline">
+                  <div class="text-xs font-extrabold text-lgred uppercase mb-1.5">2 · ASK CLEARLY</div>
+                  <div class="text-xs sm:text-sm font-semibold text-ink mb-1"><span class="text-lgred font-bold">Work:</span> "Could we bring in a senior DB engineer?"</div>
+                  <div class="text-xs sm:text-sm font-semibold text-ink"><span class="text-daily font-bold">Daily:</span> "Could I speak with the store manager please?"</div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-surface border border-borderline">
+                  <div class="text-xs font-extrabold text-lgred uppercase mb-1">3 · CONFIRM</div>
+                  <div class="text-sm font-bold text-ink">"Who will join, and when?"</div>
+                </div>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- PART 04: KEY EXPRESSIONS ---
+    function renderPart4() {
+      const part = PARTS[3];
+      const cat = EXPRESSIONS_DATA[state.p4Tab];
+      const isSupport = state.mode === 'support';
+
+      return `
+        ${renderSectionHeader(part)}
+
+        <!-- Category Tabs + Hide Upgrades Drill Toggle -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div class="flex flex-wrap items-center gap-2">
+            ${[
+              { key: 'state', label: '1 · System State' },
+              { key: 'certainty', label: '2 · Speculating Carefully' },
+              { key: 'urgency', label: '3 · Urgency & Updates' }
+            ].map(t => `
+              <button
+                onclick="state.p4Tab='${t.key}'; renderAll();"
+                class="px-4 py-2.5 rounded-xl text-sm font-bold transition-all ${state.p4Tab === t.key ? 'bg-lgred text-white shadow-sm' : 'bg-white border border-borderline text-muted hover:text-ink'}"
+              >
+                ${t.label}
+              </button>
+            `).join('')}
+          </div>
+
+          <button
+            onclick="state.p4HideUpgrades = !state.p4HideUpgrades; state.p4RevealedRows = {}; renderAll();"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold border transition-all ${state.p4HideUpgrades ? 'bg-ink text-white border-ink' : 'bg-white text-ink border-borderline hover:bg-surface'}"
+          >
+            ${state.p4HideUpgrades ? 'Show All Upgrades' : 'Hide Upgrades (Pass-the-Mic)'}
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Main Core + Upgrade + Daily Life Twist Table -->
+          <div class="lg:col-span-9 bg-white border border-borderline rounded-2xl p-6 shadow-sm">
+            <div class="mb-4">
+              <h3 class="text-xl font-extrabold text-ink">${cat.title}</h3>
+              <p class="text-xs sm:text-sm text-muted">Pass-the-Mic: Student A reads <strong>Core</strong> → Student B speaks <strong>Upgrade</strong> → Student C reads or invents a <strong>Daily Life Twist</strong>!</p>
+            </div>
+
+            <div class="space-y-3">
+              ${cat.rows.map((row, idx) => {
+                const rowKey = state.p4Tab + '-' + idx;
+                const isHidden = state.p4HideUpgrades && !state.p4RevealedRows[rowKey];
+                return `
+                  <div class="p-4 rounded-2xl border border-borderline bg-surface/60">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                      <div class="md:col-span-2">
+                        <span class="inline-block text-xs font-extrabold text-lgred bg-lgblush px-2.5 py-1 rounded-md">${row.label}</span>
+                      </div>
+                      <div class="md:col-span-5">
+                        <div class="text-[10px] font-extrabold uppercase text-muted mb-0.5">Core ${isSupport ? '(Focus)' : ''}</div>
+                        <div class="text-sm sm:text-base font-bold text-ink ${isSupport ? 'bg-white p-2 rounded-lg border border-emerald-200' : ''}">${row.core}</div>
+                      </div>
+                      <div class="md:col-span-5">
+                        <div class="text-[10px] font-extrabold uppercase text-lgred mb-0.5">Upgrade ${!isSupport ? '(Focus)' : ''}</div>
+                        <button
+                          onclick="state.p4RevealedRows['${rowKey}'] = !state.p4RevealedRows['${rowKey}']; renderAll();"
+                          class="w-full text-left p-2 rounded-lg border transition-all text-sm sm:text-base font-bold ${
+                            isHidden
+                              ? 'bg-ink text-white border-ink hover:bg-slate-800 text-center'
+                              : !isSupport
+                                ? 'bg-lgblush border-lgred text-ink'
+                                : 'bg-white border-borderline text-ink hover:border-lgred'
+                          }"
+                        >
+                          ${isHidden ? 'Click to Reveal Upgrade' : row.upgrade}
+                        </button>
+                      </div>
+                    </div>
+                    <!-- Daily Life Twist Row -->
+                    <div class="mt-2.5 pt-2.5 border-t border-borderline/80 flex flex-wrap items-center gap-2">
+                      ${renderBadge('daily')}
+                      <span class="text-xs sm:text-sm font-semibold text-dailydark italic">"${row.daily}"</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Key Sentence & Coach Tip -->
+          <div class="lg:col-span-3 flex flex-col gap-4">
+            <div class="bg-lgred text-white rounded-2xl p-6 shadow-sm">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-rose-200 mb-2">KEY SENTENCE</div>
+              <div class="text-xl font-extrabold leading-snug mb-3">"${cat.keySentence}"</div>
+              <p class="text-xs sm:text-sm text-rose-100 leading-relaxed">${cat.note}</p>
+            </div>
+            <div class="bg-white border border-borderline rounded-2xl p-5 shadow-sm flex-1">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-lgred mb-1.5">COACH TIP</div>
+              <p class="text-sm font-bold text-ink mb-3">${cat.tip}</p>
+              <div class="p-3 rounded-xl bg-dailymint border border-teal-200 text-xs text-dailydark">
+                <strong>Fun Speaking Prompt:</strong> After practicing the work phrase, challenge the next student to use the exact same structure about their morning commute or weekend!
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- PART 05: WORD NETWORK ---
+    function renderPart5() {
+      const part = PARTS[4];
+      const usedCount = Object.values(state.p5UsedWords).filter(Boolean).length;
+
+      const renderWordGrid = (title, list) => `
+        <div class="bg-white border border-borderline rounded-2xl p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-extrabold text-ink">${title}</h3>
+            <span class="text-xs text-muted">Click any card to expand Work & Daily Life examples</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${list.map(item => {
+              const used = !!state.p5UsedWords[item.word];
+              const expanded = !!state.p5ExpandedWords[item.word];
+              return `
+                <div class="rounded-xl border-2 transition-all flex flex-col justify-between ${used ? 'bg-emerald-50/70 border-emerald-500' : 'bg-surface border-borderline hover:border-slate-400'}">
+                  <button
+                    onclick="state.p5ExpandedWords['${item.word}'] = !state.p5ExpandedWords['${item.word}']; renderAll();"
+                    class="p-4 text-left w-full flex-1"
+                  >
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="text-base font-extrabold ${used ? 'text-emerald-800' : 'text-lgred'}">${item.word}</span>
+                      <span class="text-xs font-bold text-muted">${expanded ? '▲' : '▼'}</span>
+                    </div>
+                    <div class="text-xs font-semibold text-ink">${item.def}</div>
+
+                    ${expanded ? `
+                      <div class="mt-3 pt-2.5 border-t border-borderline space-y-2 animate-view">
+                        <div class="text-xs text-ink">
+                          <span class="font-extrabold text-lgred uppercase text-[10px] mr-1">WORK:</span> "${item.work}"
+                        </div>
+                        <div class="text-xs text-dailydark">
+                          <span class="font-extrabold text-daily uppercase text-[10px] mr-1">DAILY:</span> "${item.daily}"
+                        </div>
+                      </div>
+                    ` : ''}
+                  </button>
+                  <div class="px-4 pb-3 pt-1 flex items-center justify-between border-t border-borderline/50">
+                    <button
+                      onclick="state.p5UsedWords['${item.word}'] = !state.p5UsedWords['${item.word}']; renderAll();"
+                      class="text-xs font-bold px-2.5 py-1 rounded-md transition-colors ${used ? 'bg-emerald-600 text-white' : 'bg-white border border-borderline text-muted hover:text-ink'}"
+                    >
+                      ${used ? 'Marked Used ✓' : 'Mark Used'}
+                    </button>
+                    <span class="text-[11px] text-muted">${expanded ? 'Hide ex.' : 'Examples'}</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      return `
+        ${renderSectionHeader(part)}
+
+        <!-- Story Chain Mode Picker Bar -->
+        <div class="bg-white border border-borderline rounded-2xl p-4 sm:p-5 mb-6 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <strong class="text-sm sm:text-base text-ink">Outage Story Chain</strong>
+              ${renderBadge(state.p5StoryMode)}
+            </div>
+            <p class="text-xs sm:text-sm text-muted">
+              ${state.p5StoryMode === 'work'
+                ? 'Tell a Work Outage Story: Each student claims 2 unused words to build a live ERP incident story.'
+                : 'Tell a Daily Life Disaster Story: Each student claims 2 unused words to narrate a hilarious weekend disaster!'}
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            ${renderDomainToggle(
+              state.p5StoryMode,
+              "state.p5StoryMode='work'; renderAll();",
+              "state.p5StoryMode='daily'; renderAll();"
+            )}
+            <span class="text-xs font-extrabold bg-surface border border-borderline px-3 py-2 rounded-lg text-ink">${usedCount} / 16 Used</span>
+            <button onclick="state.p5UsedWords = {}; renderAll();" class="px-3 py-2 rounded-lg bg-surface border border-borderline hover:bg-borderline text-xs font-bold text-ink">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-6 mb-6">
+          ${renderWordGrid('Incident Words (8)', INCIDENT_WORDS)}
+          ${renderWordGrid('Update Words (8)', UPDATE_WORDS)}
+        </div>
+
+        <!-- Two Interactive Quick Quizzes -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-ink text-white rounded-2xl p-6 shadow-sm">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-rose-300 mb-1">QUICK QUIZ #1</div>
+            <div class="text-lg font-extrabold mb-3">"Restore first, root cause later." — What does it mean on the call?</div>
+            <button onclick="state.p5Quiz1Open = !state.p5Quiz1Open; renderAll();" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition-colors">
+              ${state.p5Quiz1Open ? 'Hide Answer' : 'Reveal Answer'}
+            </button>
+            ${state.p5Quiz1Open ? `
+              <p class="mt-3 pt-3 border-t border-white/15 text-sm text-emerald-200 font-medium">
+                Get users working again first (or feed your hungry dinner guests first!); analyze why it happened once things are back to normal.
+              </p>
+            ` : ''}
+          </div>
+
+          <div class="bg-ink text-white rounded-2xl p-6 shadow-sm">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-rose-300 mb-1">QUICK QUIZ #2</div>
+            <div class="text-lg font-extrabold mb-3">"The investigation is ongoing." — Is the problem solved?</div>
+            <button onclick="state.p5Quiz2Open = !state.p5Quiz2Open; renderAll();" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition-colors">
+              ${state.p5Quiz2Open ? 'Hide Answer' : 'Reveal Answer'}
+            </button>
+            ${state.p5Quiz2Open ? `
+              <p class="mt-3 pt-3 border-t border-white/15 text-sm text-emerald-200 font-medium">
+                No. Work is still in progress. Always follow up by asking for an ETA or the next update time.
+              </p>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- PART 06: PRACTICE DRILL #1 ---
+    function renderPart6() {
+      const part = PARTS[5];
+      const isSupport = state.mode === 'support';
+      const filteredCards = EVIDENCE_CARDS.filter(c => state.p6Filter === 'all' || c.domain === state.p6Filter);
+      const activeCP = RECAP_CHECKPOINTS.find(c => c.id === state.p6Checkpoint) || RECAP_CHECKPOINTS[0];
+
+      return `
+        ${renderSectionHeader(part)}
+
+        <!-- Sub-tabs -->
+        <div class="flex flex-wrap items-center gap-2 mb-6">
+          <button onclick="state.p6Tab='ladder'; renderAll();" class="px-4 py-2.5 rounded-xl text-sm font-bold transition-all ${state.p6Tab === 'ladder' ? 'bg-lgred text-white shadow-sm' : 'bg-white border border-borderline text-muted hover:text-ink'}">
+            Drill A · Hot-Seat Certainty Ladder (12 Cards)
+          </button>
+          <button onclick="state.p6Tab='recap'; renderAll();" class="px-4 py-2.5 rounded-xl text-sm font-bold transition-all ${state.p6Tab === 'recap' ? 'bg-lgred text-white shadow-sm' : 'bg-white border border-borderline text-muted hover:text-ink'}">
+            Drill B · Rotating New Joiner Recap (6 Timelines)
+          </button>
+        </div>
+
+        ${state.p6Tab === 'ladder' ? `
+          <!-- Filter Bar -->
+          <div class="bg-white border border-borderline rounded-2xl p-4 sm:p-5 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-extrabold uppercase text-muted mr-1">Filter:</span>
+              ${[
+                { id: 'all', label: 'All (12)' },
+                { id: 'work', label: 'Work (6)' },
+                { id: 'daily', label: 'Daily Life (6)' }
+              ].map(f => `
+                <button
+                  onclick="state.p6Filter='${f.id}'; renderAll();"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                    state.p6Filter === f.id
+                      ? (f.id === 'daily' ? 'bg-daily text-white' : 'bg-lgred text-white')
+                      : 'bg-surface border border-borderline text-muted hover:text-ink'
+                  }"
+                >
+                  ${f.label}
+                </button>
+              `).join('')}
+            </div>
+            <button onclick="state.p6RevealedCards = {}; renderAll();" class="px-3.5 py-1.5 rounded-lg bg-surface border border-borderline hover:bg-borderline text-xs font-bold text-ink">
+              Hide All Answers
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${filteredCards.map(card => {
+              const revealed = !!state.p6RevealedCards[card.id];
+              return `
+                <div class="bg-white border border-borderline rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <div class="flex items-center gap-1.5">
+                        ${renderBadge(card.domain)}
+                        <span class="text-xs font-bold text-muted">${card.tag}</span>
+                      </div>
+                      ${isSupport ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">${card.rung}</span>` : ''}
+                    </div>
+                    <p class="text-base font-extrabold text-ink leading-snug mb-3">${card.evidence}</p>
+                    ${isSupport ? `
+                      <div class="text-xs text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 mb-3">
+                        <strong>Hint:</strong> ${card.hint}
+                      </div>
+                    ` : ''}
+                  </div>
+
+                  <div>
+                    ${revealed ? `
+                      <div class="space-y-2 mb-3 animate-view">
+                        <div class="p-2.5 rounded-xl bg-surface border border-borderline text-xs sm:text-sm">
+                          <span class="font-extrabold text-muted uppercase text-[10px] block">Core</span>
+                          <span class="font-bold text-ink">"${card.core}"</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl ${card.domain === 'daily' ? 'bg-dailymint border-teal-200' : 'bg-lgblush border-rose-200'} border text-xs sm:text-sm">
+                          <span class="font-extrabold ${card.domain === 'daily' ? 'text-daily' : 'text-lgred'} uppercase text-[10px] block">Upgrade</span>
+                          <span class="font-bold text-ink">"${card.upgrade}"</span>
+                        </div>
+                      </div>
+                    ` : ''}
+                    <button
+                      onclick="state.p6RevealedCards[${card.id}] = !state.p6RevealedCards[${card.id}]; renderAll();"
+                      class="w-full py-2.5 rounded-xl text-xs font-bold transition-colors ${revealed ? 'bg-surface text-muted hover:bg-borderline' : 'bg-ink text-white hover:bg-slate-800'}"
+                    >
+                      ${revealed ? 'Hide Model Answer' : 'Reveal Model Answer'}
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : `
+          <!-- Rotating New Joiner Recap (6 Timelines: 3 Work + 3 Daily Life) -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6">
+            ${RECAP_CHECKPOINTS.map(cp => {
+              const active = state.p6Checkpoint === cp.id;
+              const activeCls = cp.domain === 'daily' ? 'bg-daily text-white border-daily shadow-sm' : 'bg-lgred text-white border-lgred shadow-sm';
+              return `
+                <button
+                  onclick="state.p6Checkpoint=${cp.id}; renderAll();"
+                  class="p-3 rounded-xl border text-left transition-all ${active ? activeCls : 'bg-white border-borderline text-ink hover:border-slate-400'}"
+                >
+                  <div class="flex items-center justify-between text-[10px] font-extrabold uppercase mb-1 ${active ? 'text-white/90' : (cp.domain === 'daily' ? 'text-daily' : 'text-lgred')}">
+                    <span>${cp.domain === 'daily' ? 'DAILY LIFE' : 'WORK'}</span>
+                    <span>#${cp.id}</span>
+                  </div>
+                  <div class="text-xs sm:text-sm font-extrabold leading-snug">${cp.label}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white border border-borderline rounded-2xl p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-borderline">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    ${renderBadge(activeCP.domain)}
+                    <span class="text-xs font-bold text-muted">${activeCP.time}</span>
+                  </div>
+                  <h3 class="text-xl font-extrabold text-ink">New Joiner: ${activeCP.joiner}</h3>
+                </div>
+                <span class="text-xs font-semibold text-muted bg-surface px-3 py-1.5 rounded-lg border border-borderline">${activeCP.context}</span>
+              </div>
+
+              <div class="space-y-2.5">
+                ${activeCP.timeline.map(row => `
+                  <div class="flex items-start gap-3 p-3 rounded-xl bg-surface border border-borderline">
+                    <span class="text-xs font-extrabold ${activeCP.domain === 'daily' ? 'text-daily' : 'text-lgred'} bg-white px-2.5 py-1 rounded-md border border-borderline shrink-0">${row.t}</span>
+                    <span class="text-sm sm:text-base font-semibold text-ink">${row.e}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white border border-borderline rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg font-extrabold text-ink mb-3">Your 4-Line Recap</h3>
+                ${isSupport ? `
+                  <div class="space-y-2.5">
+                    <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-bold text-emerald-950">
+                      1. "Let me quickly bring you up to speed."
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-bold text-emerald-950">
+                      2. "Since ____, [Situation & Impact]."
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-bold text-emerald-950">
+                      3. "We suspect ____; we have ruled out ____."
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-bold text-emerald-950">
+                      4. "Right now, ____ is ____."
+                    </div>
+                  </div>
+                ` : `
+                  <div class="p-5 rounded-xl bg-lgblush border border-rose-200">
+                    <div class="text-xs font-extrabold uppercase text-lgred mb-2">CHALLENGE MODE · NO TEMPLATE</div>
+                    <p class="text-sm sm:text-base font-bold text-ink mb-3">Deliver a crisp 4-sentence recap from the timeline without reading a frame.</p>
+                    <p class="text-sm text-lgdark font-semibold"><strong>Extra Twist:</strong> ${activeCP.challengeTwist}</p>
+                  </div>
+                `}
+              </div>
+              <div class="mt-4 p-3.5 rounded-xl bg-surface border border-borderline text-xs text-muted">
+                <strong>Listening Check:</strong> The next student in the circle confirms: <em>"Did I hear the impact, what's ruled out, and what's happening right now?"</em>
+              </div>
+            </div>
+          </div>
+        `}
+      `;
+    }
+
+    // --- PART 07: REAL-WORLD STRATEGIES ---
+    function renderPart7() {
+      const part = PARTS[6];
+      const isSupport = state.mode === 'support';
+      const activeCB = CURVEBALL_PROMPTS.find(c => c.id === state.p7SelectedCurveball) || CURVEBALL_PROMPTS[0];
+
+      return `
+        ${renderSectionHeader(part)}
+
+        <!-- Sub-tabs -->
+        <div class="flex flex-wrap items-center gap-2 mb-6">
+          <button onclick="state.p7Tab='model'; renderAll();" class="px-4 py-2.5 rounded-xl text-sm font-bold transition-all ${state.p7Tab === 'model' ? 'bg-lgred text-white shadow-sm' : 'bg-white border border-borderline text-muted hover:text-ink'}">
+            A · Model Incident Call
+          </button>
+          <button onclick="state.p7Tab='playbook'; renderAll();" class="px-4 py-2.5 rounded-xl text-sm font-bold transition-all ${state.p7Tab === 'playbook' ? 'bg-lgred text-white shadow-sm' : 'bg-white border border-borderline text-muted hover:text-ink'}">
+            B · Mid-call Changes & Restart Playbook
+          </button>
+          <button onclick="state.p7Tab='curveball'; renderAll();" class="px-4 py-2.5 rounded-xl text-sm font-bold transition-all ${state.p7Tab === 'curveball' ? 'bg-lgred text-white shadow-sm' : 'bg-white border border-borderline text-muted hover:text-ink'}">
+            C · Curveball Hot-Seat (6 Prompts)
+          </button>
+        </div>
+
+        ${state.p7Tab === 'model' ? `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white border border-borderline rounded-2xl p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    ${renderBadge('work')}
+                    <span class="text-xs font-extrabold uppercase text-muted">TABLE READ · 2 STUDENTS</span>
+                  </div>
+                  <h3 class="text-xl font-extrabold text-ink">Model Incident Call (Minsu & Raj)</h3>
+                </div>
+                <button
+                  onclick="state.p7BlurScript = !state.p7BlurScript; renderAll();"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors ${state.p7BlurScript ? 'bg-lgred text-white border-lgred' : 'bg-surface text-ink border-borderline hover:bg-borderline'}"
+                >
+                  ${state.p7BlurScript ? 'Reveal Script (2nd Listen)' : 'Blur Script (1st Listen)'}
+                </button>
+              </div>
+
+              <div class="space-y-3 text-sm sm:text-base ${state.p7BlurScript ? 'script-blur' : 'script-clear'}">
+                <div class="p-3.5 rounded-xl bg-surface border border-borderline">
+                  <span class="text-xs font-extrabold text-blue-700 uppercase block mb-1">Raj</span>
+                  "Hi Minsu, I've just joined. What's going on?"
+                </div>
+                <div class="p-3.5 rounded-xl bg-lgblush/60 border border-rose-200">
+                  <span class="text-xs font-extrabold text-lgred uppercase block mb-1">Minsu</span>
+                  "Thanks for joining. The production DB won't start after Sunday's maintenance. About 300 users can't log in, so order entry is stopped. That's why we logged it as Very High."
+                </div>
+                <div class="p-3.5 rounded-xl bg-lgblush/60 border border-rose-200">
+                  <span class="text-xs font-extrabold text-lgred uppercase block mb-1">Minsu</span>
+                  "Startup fails with error 4031. We've ruled out the disk. It looks like the memory setting we changed on Sunday. Could your team check the startup trace now? I can share it immediately."
+                </div>
+                <div class="p-3.5 rounded-xl bg-surface border border-borderline">
+                  <span class="text-xs font-extrabold text-blue-700 uppercase block mb-1">Raj</span>
+                  "Yes, send it over. We may suggest rolling back the setting."
+                </div>
+                <div class="p-3.5 rounded-xl bg-lgblush/60 border border-rose-200">
+                  <span class="text-xs font-extrabold text-lgred uppercase block mb-1">Minsu</span>
+                  "Understood. Let's update every 30 minutes. Next update at 09:30 Korea time?"
+                </div>
+                <div class="p-3.5 rounded-xl bg-surface border border-borderline">
+                  <span class="text-xs font-extrabold text-blue-700 uppercase block mb-1">Raj</span>
+                  "Agreed."
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white border border-borderline rounded-2xl p-6 shadow-sm">
+              <h3 class="text-lg font-extrabold text-ink mb-1">Listening Check (Q1–Q4)</h3>
+              <p class="text-xs text-muted mb-4">Assign one question to each non-reading student. Click to verify.</p>
+              <div class="space-y-3">
+                ${MODEL_CALL_QA.map((item, idx) => {
+                  const open = !!state.p7RevealedQA[idx];
+                  return `
+                    <button
+                      onclick="state.p7RevealedQA[${idx}] = !state.p7RevealedQA[${idx}]; renderAll();"
+                      class="w-full text-left p-4 rounded-xl border transition-all ${open ? 'bg-lgblush border-lgred' : 'bg-surface border-borderline hover:border-slate-400'}"
+                    >
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-sm font-extrabold text-ink"><span class="text-lgred mr-1.5">${item.q}</span> ${item.title}</span>
+                        <span class="text-xs font-bold text-muted shrink-0">${open ? 'Hide' : 'Answer'}</span>
+                      </div>
+                      ${open ? `<p class="text-xs sm:text-sm text-ink mt-2 pt-2 border-t border-rose-200 font-medium">${item.a}</p>` : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        ` : state.p7Tab === 'playbook' ? `
+          <div class="space-y-6">
+            <div class="bg-white border border-borderline rounded-2xl p-6 shadow-sm">
+              <h3 class="text-xl font-extrabold text-ink mb-4">When Things Change Mid-call</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-5 rounded-2xl bg-surface border border-borderline">
+                  <span class="text-xs font-extrabold text-lgred uppercase">01 · A NEW ENGINEER JOINS</span>
+                  <div class="text-base font-extrabold text-ink mt-2">"Let me quickly bring you up to speed."</div>
+                  <p class="text-xs text-muted mt-2">Recap in SIIA order. Hand back: <strong>"Over to you, Priya."</strong></p>
+                </div>
+                <div class="p-5 rounded-2xl bg-surface border border-borderline">
+                  <span class="text-xs font-extrabold text-lgred uppercase">02 · THEY ASK FOR MORE DATA</span>
+                  <div class="text-base font-extrabold text-ink mt-2">"Which logs exactly, and from when?"</div>
+                  <p class="text-xs text-muted mt-2">Clarify before you promise. Then give a time: <strong>"You'll have them by 09:20 KST."</strong></p>
+                </div>
+                <div class="p-5 rounded-2xl bg-surface border border-borderline">
+                  <span class="text-xs font-extrabold text-lgred uppercase">03 · HYPOTHESIS CHANGES</span>
+                  <div class="text-base font-extrabold text-ink mt-2">"So we're now looking at the patch, not the memory?"</div>
+                  <p class="text-xs text-muted mt-2">Paraphrase the new direction so nobody chases the old guess. Update owner & next check.</p>
+                </div>
+              </div>
+              <div class="mt-4 p-3.5 rounded-xl bg-ink text-white text-sm font-semibold">
+                <strong class="text-rose-300">RULE:</strong> When anything changes, restate where we are. A call can drift in minutes.
+              </div>
+            </div>
+
+            <div class="bg-white border border-borderline rounded-2xl p-6 shadow-sm">
+              <h3 class="text-xl font-extrabold text-ink mb-4">The Restart Request (4-Step Pushback)</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                ${[
+                  { n: '1', t: 'ACKNOWLEDGE', line: 'I understand a restart is the fastest way to test this.' },
+                  { n: '2', t: 'IMPACT', line: 'A restart now would also cut off the users who are still working.' },
+                  { n: '3', t: 'OPTION', line: 'Could we restart at 12:00, during lunch?' },
+                  { n: '4', t: 'AGREE', line: 'So, a restart at 12:00 KST, with your engineer on the bridge. Agreed?' }
+                ].map(step => `
+                  <div class="p-4 rounded-2xl bg-lgblush/60 border border-rose-200">
+                    <div class="text-xs font-extrabold text-lgred mb-1.5">${step.n} · ${step.t}</div>
+                    <p class="text-sm font-bold text-ink">"${step.line}"</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        ` : `
+          <!-- Curveball Hot-Seat (3 WORK + 3 DAILY LIFE) -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6">
+            ${CURVEBALL_PROMPTS.map(cb => {
+              const active = state.p7SelectedCurveball === cb.id;
+              const activeCls = cb.domain === 'daily' ? 'bg-daily text-white border-daily shadow-sm' : 'bg-lgred text-white border-lgred shadow-sm';
+              return `
+                <button
+                  onclick="state.p7SelectedCurveball=${cb.id}; renderAll();"
+                  class="p-3 rounded-xl border text-left transition-all ${active ? activeCls : 'bg-white border-borderline text-ink hover:border-slate-400'}"
+                >
+                  <div class="flex items-center justify-between text-[10px] font-extrabold uppercase mb-1 ${active ? 'text-white/90' : (cb.domain === 'daily' ? 'text-daily' : 'text-lgred')}">
+                    <span>${cb.domain === 'daily' ? 'DAILY LIFE' : 'WORK'}</span>
+                    <span>#${cb.id}</span>
+                  </div>
+                  <div class="text-xs sm:text-sm font-extrabold leading-snug">${cb.type}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="bg-white border-2 ${activeCB.domain === 'daily' ? 'border-teal-300' : 'border-rose-300'} rounded-2xl p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                ${renderBadge(activeCB.domain)}
+                <span class="text-xs font-extrabold uppercase tracking-wider text-muted">${activeCB.type} · ${activeCB.speaker}</span>
+              </div>
+              <span class="text-xs font-semibold text-muted">1 student handles this curveball live</span>
+            </div>
+            <p class="text-xl sm:text-2xl font-extrabold text-ink leading-snug mb-6">${activeCB.prompt}</p>
+
+            ${isSupport ? `
+              <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm sm:text-base text-emerald-950">
+                <strong class="text-emerald-800 block mb-1">Support Response Hint:</strong>
+                ${activeCB.supportFrame}
+              </div>
+            ` : `
+              <div class="p-4 rounded-xl bg-lgblush border border-rose-200 text-sm sm:text-base text-lgdark">
+                <strong class="text-lgred block mb-1">Challenge Follow-Up Pushback (Instructor reads after student responds):</strong>
+                ${activeCB.challengeTwist}
+              </div>
+            `}
+          </div>
+        `}
+      `;
+    }
+
+    // --- PART 08: PRACTICE DRILL #2 (FISHBOWL SIMULATION) ---
+    function renderPart8() {
+      const part = PARTS[7];
+      const isSupport = state.mode === 'support';
+      const sc = FISHBOWL_SCENARIOS.find(s => s.id === state.p8Scenario) || FISHBOWL_SCENARIOS[0];
+      const activeInject = state.p8ActiveInject ? INJECT_CARDS.find(i => i.id === state.p8ActiveInject) : null;
+      const filteredInjects = INJECT_CARDS.filter(i => state.p8InjectFilter === 'all' || i.domain === state.p8InjectFilter);
+
+      return `
+        ${renderSectionHeader(part)}
+
+        <!-- 6 Scenario Selector (3 WORK + 3 DAILY LIFE) -->
+        <div class="mb-5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-muted mb-2">SELECT FISHBOWL SCENARIO (3 WORK + 3 DAILY LIFE · 1 CALL AT A TIME)</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+            ${FISHBOWL_SCENARIOS.map(s => {
+              const active = state.p8Scenario === s.id;
+              const activeCls = s.domain === 'daily' ? 'bg-daily text-white border-daily shadow-sm' : 'bg-lgred text-white border-lgred shadow-sm';
+              return `
+                <button
+                  onclick="state.p8Scenario=${s.id}; state.p8ActiveInject=null; state.p8ObserverChecks=[false,false,false,false]; renderAll();"
+                  class="px-3 py-2.5 rounded-xl text-xs font-bold border text-left transition-all ${active ? activeCls : 'bg-white border-borderline text-ink hover:border-slate-400'}"
+                >
+                  <div class="text-[10px] font-extrabold uppercase mb-0.5 ${active ? 'text-white/85' : (s.domain === 'daily' ? 'text-daily' : 'text-lgred')}">
+                    ${s.domain === 'daily' ? 'DAILY LIFE' : 'WORK'}
+                  </div>
+                  <div class="leading-snug">${s.short}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- PROMINENT LIVE INJECT BANNER -->
+        ${activeInject ? `
+          <div class="mb-6 ${activeInject.domain === 'daily' ? 'bg-daily border-dailydark' : 'bg-lgred border-lgdark'} text-white rounded-2xl p-5 sm:p-6 shadow-lg border-2 animate-view">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full bg-white ${activeInject.domain === 'daily' ? 'text-daily' : 'text-lgred'} text-xs font-extrabold uppercase tracking-wider">ACTIVE INJECT · ${activeInject.tag}</span>
+                  <span class="text-xs font-bold text-white/90 uppercase">${activeInject.title}</span>
+                </div>
+                <p class="text-xl sm:text-2xl font-extrabold leading-snug mt-1">Partner / Support says: "${activeInject.say}"</p>
+                ${isSupport ? `
+                  <div class="mt-3 p-3 rounded-xl bg-white/15 text-sm text-white font-medium">
+                    <strong>Support Response Strategy:</strong> ${activeInject.hint}
+                  </div>
+                ` : `
+                  <div class="mt-3 p-3 rounded-xl bg-black/20 text-sm text-amber-200 font-semibold">
+                    <strong>Challenge Twist:</strong> Speak faster and ask TWO follow-up questions at once!
+                  </div>
+                `}
+              </div>
+              <button onclick="state.p8ActiveInject=null; renderAll();" class="px-3.5 py-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-xs font-bold shrink-0">
+                Dismiss
+              </button>
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Split Role A & Role B Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+          <!-- Role A Card -->
+          <div class="bg-white border-2 ${sc.domain === 'daily' ? 'border-teal-200' : 'border-rose-200'} rounded-2xl p-6 shadow-sm">
+            <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-borderline">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  ${renderBadge(sc.domain)}
+                  <span class="text-xs font-extrabold uppercase ${sc.domain === 'daily' ? 'text-daily' : 'text-lgred'}">${sc.roleALabel}</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-ink">${sc.title}</h3>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm mb-3">
+              <div class="p-3 rounded-xl bg-surface border border-borderline"><span class="text-[11px] font-bold text-muted uppercase block">System / Item</span><strong class="text-ink">${sc.roleA.system}</strong></div>
+              <div class="p-3 rounded-xl bg-surface border border-borderline"><span class="text-[11px] font-bold text-muted uppercase block">Since</span><strong class="text-ink">${sc.roleA.since}</strong></div>
+              <div class="p-3 rounded-xl bg-surface border border-borderline sm:col-span-2"><span class="text-[11px] font-bold text-muted uppercase block">Impact</span><strong class="text-ink">${sc.roleA.impact}</strong></div>
+              <div class="p-3 rounded-xl bg-surface border border-borderline"><span class="text-[11px] font-bold text-muted uppercase block">Evidence (Confirmed)</span><strong class="text-ink">${sc.roleA.evidence}</strong></div>
+              <div class="p-3 rounded-xl bg-surface border border-borderline"><span class="text-[11px] font-bold text-muted uppercase block">Suspect (Hypothesis)</span><strong class="text-ink">${sc.roleA.suspect}</strong></div>
+            </div>
+            <div class="p-3 rounded-xl ${sc.domain === 'daily' ? 'bg-dailymint border-teal-200 text-dailydark' : 'bg-lgblush border-rose-200 text-lgdark'} border text-sm font-bold">
+              GOAL: ${sc.roleA.goal}
+            </div>
+            ${isSupport ? `
+              <div class="mt-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 space-y-1">
+                <div class="font-extrabold text-emerald-800 uppercase">Support Opening Starters</div>
+                <div>• "Thanks for picking up. <strong>[System]</strong> won't start / is down since <strong>[Since]</strong>."</div>
+                <div>• "<strong>[Impact]</strong>. We've confirmed <strong>[Evidence]</strong>. It looks like <strong>[Suspect]</strong>."</div>
+                <div>• "Could you <strong>[Action]</strong> now? Let's touch base at <strong>[Time]</strong>."</div>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Role B Card -->
+          <div class="bg-white border border-borderline rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="pb-3 mb-4 border-b border-borderline">
+                <span class="text-xs font-extrabold uppercase text-blue-700">${sc.roleBLabel}</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-ink mt-0.5">What You Want & Ask</h3>
+              </div>
+              <div class="space-y-2.5 text-sm">
+                <div class="p-3 rounded-xl bg-surface border border-borderline"><span class="text-[11px] font-bold text-blue-700 uppercase block">1 · First Ask</span><strong class="text-ink">${sc.roleB.first}</strong></div>
+                <div class="p-3 rounded-xl bg-surface border border-borderline"><span class="text-[11px] font-bold text-blue-700 uppercase block">2 · Then Clarify</span><strong class="text-ink">${sc.roleB.then}</strong></div>
+                <div class="p-3 rounded-xl bg-surface border border-borderline"><span class="text-[11px] font-bold text-blue-700 uppercase block">3 · Ask For Data</span><strong class="text-ink">${sc.roleB.ask}</strong></div>
+                <div class="p-3 rounded-xl bg-surface border border-borderline"><span class="text-[11px] font-bold text-blue-700 uppercase block">4 · Suggest Action</span><strong class="text-ink">${sc.roleB.suggest}</strong></div>
+              </div>
+            </div>
+            <div class="mt-4 p-3.5 rounded-xl ${!isSupport ? 'bg-lgblush border border-rose-200 text-lgdark' : 'bg-surface border border-borderline text-muted'} text-xs sm:text-sm font-semibold">
+              ${!isSupport
+                ? '<strong>CHALLENGE MODE:</strong> Speak faster, interrupt once, and ask two questions at the same time!'
+                : '<strong>FISHBOWL TIP:</strong> Instructor or a second student plays Role B while Roles C–F observe.'}
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Instructor Inject Launcher + Observer Checklist -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+          <div class="lg:col-span-7 bg-white border border-borderline rounded-2xl p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="text-xs font-extrabold uppercase text-lgred">INSTRUCTOR LAUNCHER</span>
+                <h3 class="text-lg font-extrabold text-ink">Live Inject Cards (8)</h3>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${[
+                  { id: 'all', label: 'All' },
+                  { id: 'work', label: 'Work (4)' },
+                  { id: 'daily', label: 'Daily (4)' }
+                ].map(f => `
+                  <button
+                    onclick="state.p8InjectFilter='${f.id}'; renderAll();"
+                    class="px-2.5 py-1 rounded-lg text-xs font-bold ${
+                      state.p8InjectFilter === f.id
+                        ? (f.id === 'daily' ? 'bg-daily text-white' : 'bg-lgred text-white')
+                        : 'bg-surface text-muted hover:text-ink border border-borderline'
+                    }"
+                  >
+                    ${f.label}
+                  </button>
+                `).join('')}
+                <button onclick="state.p8PlayedInjects={}; state.p8ActiveInject=null; renderAll();" class="ml-1 text-xs font-bold text-muted hover:text-ink underline">Reset</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${filteredInjects.map(inj => {
+                const played = !!state.p8PlayedInjects[inj.id];
+                const isLive = state.p8ActiveInject === inj.id;
+                const liveCls = inj.domain === 'daily' ? 'bg-daily text-white border-daily shadow-md' : 'bg-lgred text-white border-lgred shadow-md';
+                return `
+                  <button
+                    onclick="state.p8ActiveInject=${inj.id}; state.p8PlayedInjects[${inj.id}]=true; renderAll();"
+                    class="text-left p-3 rounded-xl border transition-all ${isLive ? liveCls : played ? 'bg-surface border-emerald-300 text-muted' : 'bg-surface border-borderline text-ink hover:border-slate-400'}"
+                  >
+                    <div class="flex items-center justify-between text-[10px] font-extrabold uppercase mb-1">
+                      <span class="${isLive ? 'text-white/90' : (inj.domain === 'daily' ? 'text-daily' : 'text-lgred')}">${inj.tag}</span>
+                      ${played && !isLive ? '<span class="text-emerald-600">Played ✓</span>' : ''}
+                    </div>
+                    <div class="text-xs sm:text-sm font-extrabold leading-snug">${inj.title}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Observer Checklist (Roles C–F) -->
+          <div class="lg:col-span-5 bg-white border border-borderline rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-muted">ROLES C–F · ACTIVE OBSERVERS</span>
+              <h3 class="text-lg font-extrabold text-ink mb-3">Observer's Checklist</h3>
+              <div class="space-y-2.5">
+                ${[
+                  'Situation and Impact given in the first 20 seconds?',
+                  'Cause stated at the right level of certainty?',
+                  'One clear, urgent action request made?',
+                  'Next update time agreed, with time zone (or exact time)?'
+                ].map((label, idx) => {
+                  const checked = state.p8ObserverChecks[idx];
+                  return `
+                    <button
+                      onclick="state.p8ObserverChecks[${idx}] = !state.p8ObserverChecks[${idx}]; renderAll();"
+                      class="w-full text-left p-3 rounded-xl border-2 flex items-center gap-3 transition-all ${checked ? 'bg-emerald-50 border-emerald-500 text-emerald-950' : 'bg-surface border-borderline text-ink hover:border-slate-400'}"
+                    >
+                      <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-extrabold shrink-0 ${checked ? 'bg-emerald-600 text-white' : 'bg-white border border-borderline text-transparent'}">✓</span>
+                      <span class="text-xs sm:text-sm font-bold">${label}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+            <button onclick="state.p8ObserverChecks=[false,false,false,false]; renderAll();" class="mt-4 py-2 rounded-xl bg-surface hover:bg-borderline text-xs font-bold text-muted">
+              Clear Checklist for Next Round
+            </button>
+          </div>
+        </div>
+
+        <!-- Keep 1, Try 1 Debrief Board -->
+        <div class="bg-white border border-borderline rounded-2xl p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-lg font-extrabold text-ink">Whole-Class Debrief · Keep 1, Try 1</h3>
+            <span class="text-xs font-bold text-lgred bg-lgblush px-2.5 py-1 rounded-md">Feedback Rule: Quote the exact opening words</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+              <label class="block text-xs font-extrabold uppercase text-emerald-800 mb-1.5">KEEP · What was clear</label>
+              <input
+                type="text"
+                value="${state.p8KeepText.replace(/"/g, '&quot;')}"
+                oninput="state.p8KeepText = this.value"
+                placeholder='Your opening "..." worked really well.'
+                class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-emerald-300 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+            <div class="p-4 rounded-xl bg-lgblush border border-rose-200">
+              <label class="block text-xs font-extrabold uppercase text-lgred mb-1.5">TRY · One step to add next time</label>
+              <input
+                type="text"
+                value="${state.p8TryText.replace(/"/g, '&quot;')}"
+                oninput="state.p8TryText = this.value"
+                placeholder='Next time, add "..."'
+                class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-rose-300 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-lgred"
+              />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm font-semibold text-ink">
+            <div class="p-3 rounded-xl bg-surface border border-borderline"><span class="text-lgred font-extrabold mr-1.5">01</span> Which inject was hardest to handle?</div>
+            <div class="p-3 rounded-xl bg-surface border border-borderline"><span class="text-lgred font-extrabold mr-1.5">02</span> Where did the call start to drift?</div>
+            <div class="p-3 rounded-xl bg-surface border border-borderline"><span class="text-lgred font-extrabold mr-1.5">03</span> How did you set the next update?</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- PART 09: WRAP-UP ---
+    function renderPart9() {
+      const part = PARTS[8];
+
+      return `
+        ${renderSectionHeader(part)}
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+          <!-- Can-Do Self-Check -->
+          <div class="lg:col-span-8 bg-white border border-borderline rounded-2xl p-6 shadow-sm">
+            <h3 class="text-xl font-extrabold text-ink mb-1">Today's Can-Do Self-Check</h3>
+            <p class="text-xs text-muted mb-4">Roundtable Checkout: Each student shares one skill to practice next and reads one Phrase Card line aloud.</p>
+
+            <div class="space-y-2.5">
+              ${CANDO_ITEMS.map((item, idx) => {
+                const current = state.p9Ratings[idx] || '';
+                const buttons = ['Not yet', 'Partly', 'Yes'].map(opt => {
+                  const active = current === opt;
+                  const activeCls = opt === 'Yes'
+                    ? 'bg-emerald-600 text-white border-emerald-600'
+                    : opt === 'Partly'
+                      ? 'bg-amber-500 text-white border-amber-500'
+                      : 'bg-lgred text-white border-lgred';
+                  return `
+                    <button
+                      onclick="state.p9Ratings[${idx}]='${opt}'; renderAll();"
+                      class="px-3 py-1.5 rounded-lg text-xs font-bold border transition-all ${active ? activeCls : 'bg-white border-borderline text-muted hover:text-ink'}"
+                    >
+                      ${opt}
+                    </button>
+                  `;
+                }).join('');
+                return `
+                  <div class="p-3.5 rounded-xl bg-surface border border-borderline flex flex-wrap items-center justify-between gap-3">
+                    <span class="text-sm sm:text-base font-bold text-ink">I can now ${item}</span>
+                    <div class="inline-flex gap-1.5">${buttons}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Takeaways, Dual Mission & Day 7 Preview -->
+          <div class="lg:col-span-4 flex flex-col gap-4">
+            <div class="bg-ink text-white rounded-2xl p-6 shadow-sm">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-rose-300 mb-3">TODAY'S 3 TAKEAWAYS</div>
+              <ol class="space-y-2.5 text-base font-bold">
+                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-md bg-lgred text-xs flex items-center justify-center">1</span> SIIA + Cause + Update</li>
+                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-md bg-lgred text-xs flex items-center justify-center">2</span> Say how sure you are</li>
+                <li class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-md bg-lgred text-xs flex items-center justify-center">3</span> Own the update rhythm</li>
+              </ol>
+            </div>
+
+            <div class="bg-white border border-borderline rounded-2xl p-5 shadow-sm">
+              <div class="flex items-center gap-1.5 mb-2">${renderBadge('work')} ${renderBadge('daily')}</div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-lgred mb-1">ON-THE-JOB & DAILY-LIFE MISSION</div>
+              <p class="text-sm font-bold text-ink mb-2">Use the first 60 seconds once before next session.</p>
+              <p class="text-xs text-muted">Try it in a real work incident/status update <strong>OR</strong> during a real-life weekend hiccup (delayed delivery, dinner prep, or travel change) and share it next class!</p>
+            </div>
+
+            <div class="bg-surface border border-borderline rounded-2xl p-5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-muted mb-1">NEXT SESSION · DAY 7</div>
+              <div class="text-base font-extrabold text-ink">Difficult Moments & Capstone</div>
+              <div class="text-xs text-muted mt-1">Scenario: Post-incident review · Keep the conversation going through tough questions.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embedded Full-Width Day 6 Phrase Card -->
+        <div class="bg-white border border-borderline rounded-2xl p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-lgred">ONE PAGE FOR YOUR DESK · 15 PHRASES</span>
+              <h3 class="text-xl font-extrabold text-ink">Day 6 Phrase Card</h3>
+            </div>
+            <span class="text-xs text-muted hidden sm:block">Read this page aloud once before your next meeting.</span>
+          </div>
+          ${renderPhraseCardHTML()}
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+     * 5. MASTER RENDER FUNCTION
+     * ===================================================================== */
+    function renderAll() {
+      // 1. Level Scaffolding Mode Toggle
+      const btnSup = document.getElementById('btn-mode-support');
+      const btnChal = document.getElementById('btn-mode-challenge');
+      if (state.mode === 'support') {
+        btnSup.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-ink shadow-sm border border-borderline flex items-center gap-1.5';
+        btnChal.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-muted hover:text-ink flex items-center gap-1.5';
+      } else {
+        btnSup.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-muted hover:text-ink flex items-center gap-1.5';
+        btnChal.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-lgred text-white shadow-sm flex items-center gap-1.5';
+      }
+
+      // 2. Persistent 9-Step Navigation Bar
+      const navBar = document.getElementById('nav-bar');
+      navBar.innerHTML = PARTS.map(p => {
+        const active = state.currentPart === p.id;
+        return `
+          <button
+            onclick="setPart(${p.id})"
+            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 ${
+              active
+                ? 'bg-lgred text-white shadow-sm'
+                : 'bg-white border border-borderline text-muted hover:text-ink hover:border-slate-300'
+            }"
+          >
+            <span class="${active ? 'text-rose-200' : 'text-lgred'} font-extrabold">${p.code}</span>
+            <span>${p.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      // 3. Active Part View
+      const container = document.getElementById('app-content');
+      const renderers = {
+        1: renderPart1, 2: renderPart2, 3: renderPart3,
+        4: renderPart4, 5: renderPart5, 6: renderPart6,
+        7: renderPart7, 8: renderPart8, 9: renderPart9
+      };
+      container.innerHTML = renderers[state.currentPart]();
+
+      // 4. Bottom Prev / Next Buttons
+      const prevBtn = document.getElementById('btn-prev-part');
+      const nextBtn = document.getElementById('btn-next-part');
+      prevBtn.disabled = state.currentPart === 1;
+      nextBtn.disabled = state.currentPart === 9;
+      document.getElementById('prev-label').textContent = state.currentPart > 1 ? `${PARTS[state.currentPart - 2].code} ${PARTS[state.currentPart - 2].label}` : 'Start';
+      document.getElementById('next-label').textContent = state.currentPart < 9 ? `${PARTS[state.currentPart].code} ${PARTS[state.currentPart].label}` : 'Finish';
+      document.getElementById('bottom-progress-text').textContent = `Part ${PARTS[state.currentPart - 1].code} of 09 · ${PARTS[state.currentPart - 1].fullTitle}`;
+    }
+
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>
